@@ -1,9 +1,50 @@
 # LAST NIGHT 3D — Survival & Settlement
 
-**Current build: v2.2 — Joystick** (the version badge is shown on the title
+**Current build: v2.3 — Quality** (the version badge is shown on the title
 screen and in the pause menu, so you can always tell which build you are
-running — if you don't see the yellow "★ v2.2 — Joystick ★" badge, hard-refresh
+running — if you don't see the red "V2.3 — QUALITY" badge, hard-refresh
 the page to drop a cached copy).
+
+### v2.3 changes (quality pass)
+
+- **Crisp image:** Auto quality now starts on High on phones too; the FPS
+  watchdog steps shadows/particles/vegetation down before ever touching
+  resolution, and dynamic resolution never drops below a crisp floor
+  (1.5x CSS pixels). MSAA antialiasing, max anisotropic filtering,
+  mipmapped textures, less ground shimmer.
+- **Bow done properly:** full draw -> hold -> release -> quiver reload
+  cycle with bending limbs, moving string, visible nocked arrow, quiver
+  on the back, real arrow flight with a slight arc and trail, and
+  creak/twang/whoosh/thunk sounds. Crossbow likewise. Auto-combat kites
+  while reloading; survivors shoot real arrows too.
+- **Collision everywhere:** hero, survivors, zombies, dog and wildlife
+  collide with buildings, houses, trees, rocks, walls, fences, props,
+  cars, campfire, tent and pond edges, with sliding and unstuck
+  steering. Gates pass for your people; zombies still batter walls and
+  buildings when blocked.
+- **Habitation zones:** camp core, residential NW (houses), work yard E,
+  farm belt S, defense perimeter ring, dog area by the fire — readable
+  via dirt paths, fences, signposts and clearings, with a legend in
+  MENU -> Overview and sectors on the minimap. Survivors follow a daily
+  routine (home -> work -> campfire evening -> home at night; guards
+  patrol the ring / man towers). Build mode shows a soft zone hint.
+  Deer graze meadows and flee to the forest, rabbits keep to bushes,
+  birds flock over fields and roost in trees at night, crows haunt
+  ruins/corpses, fireflies gather at water, wolves circle in the deep
+  forest at night and shun campfire light. Ambient zombies live in
+  ruins/forest/roads, not in the settlement core by day; raids still
+  approach from outside the perimeter.
+- **Compact build menu:** slim bottom strip with Homes / Work / Defense /
+  Decor category tabs, small icon+name+cost cards, horizontal scroll,
+  affordability tint, selected card highlighted, tiny zone hint — the
+  world stays visible, portrait included. New Decor buildings: Lantern
+  Post, Bench & Firepit, Flower Bed.
+- **One art direction:** single ink/paper/amber comic palette across
+  world, title, HUD and panels; flat panels with ink borders and offset
+  shadows instead of generic gradients; drawn line icons and resource
+  dots instead of emoji UI; one display + one text font; redesigned
+  title screen; smoother camera shake; pooled FX (no per-frame geometry
+  allocation); torso breathing pop and hit-flash traversal fixed.
 
 ### v2.2 changes
 
