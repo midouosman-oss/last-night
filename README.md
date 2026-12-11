@@ -2,8 +2,9 @@
 
 A hybrid survival, city-building and survivor-colony management game with a
 **3D top-down presentation in the spirit of Marvel Ultimate Alliance**:
-angled follow camera, hero team fighting beside you, combo counter, damage
-numbers and unlockable special abilities. Runs in any modern browser.
+angled follow camera, hero team fighting beside you and unlockable special
+abilities — with a deliberately clean screen: no reticle, damage numbers,
+labels or overlay clutter. Runs in any modern browser.
 **No install, no build step, no internet needed** — Three.js and all sprite
 art are embedded in the single file.
 
@@ -16,7 +17,7 @@ starting perk), then Day 1 begins. Your progress autosaves to the browser;
 
 You are the main character. Explore, gather, fight and recruit personally —
 while your settlement works, produces and defends itself around you.
-Follow the **objective line** at the top of the screen; it teaches the game.
+One short hint at a time teaches the game; the current objective lives in MENU.
 
 ### Controls
 
@@ -56,9 +57,14 @@ Follow the **objective line** at the top of the screen; it teaches the game.
 | **🏘 MENU button** | Settlement, survivors, jobs, expeditions, research, defense |
 | **Pinch** (phone) / **wheel** (desktop) | Camera zoom |
 
-The HUD is minimal in Simple mode: key resources + clock on top, health and
-weapon bottom-left, big BUILD / MENU buttons bottom-right. WASD still works
-on desktop and overrides the cursor while held.
+The HUD is minimal in Simple mode: four key resources top-left, a small
+clock top-center, a slim health bar bottom-left, and BUILD / MENU / pause
+bottom-right. Hunger, thirst, weapon and every other resource live in MENU.
+The cursor is just a small dot and ring — there is no aiming sight, aim
+line, target label, enemy health bar, damage number, combo counter or
+floating loot text; resource gains pulse quietly in the HUD and hints
+appear one at a time. WASD still works on desktop and overrides the cursor
+while held.
 
 ### Manual modes (Pause → Control mode)
 
@@ -98,9 +104,9 @@ weapons) with antialiased rendering — no more blocky pixel people.
   🔥 Molotov (Lv1, burning ground), 💣 Grenade (Lv2, launches zombies),
   ⚡ Adrenaline Rush (Lv3, speed + damage), 📣 Rally Shout (Lv4, heal + buff
   your team). Click the ability icons or press 3–6.
-- **Combo counter**, floating damage numbers, hit-stop, knockback, screen
-  shake, blood/debris particles, muzzle flash + tracers, damage-direction
-  indicator and a low-health heartbeat vignette.
+- **Clean combat feedback**: knockback and brief hit-stop, with particles,
+  muzzle flash, tracers, screen shake and the hurt vignette kept subtle.
+  No reticle is ever drawn on an enemy.
 - Zombies hear gunfire, see you in a cone (sneaking and rain shrink it),
   separate instead of stacking, runners zigzag, brutes smash structures.
   Corpses and blood decals linger.
@@ -153,8 +159,14 @@ the settlement levels up (population, buildings, technology, defense).
   guards and towers burn ammunition, traps slow and wound. Defense tab shows
   strength vs expected raid size.
 - **Atmosphere & sound:** dynamic sun with soft shadows, dawn/day/dusk/night
-  grading, fog and rain weather, campfire/window/tower lights, smoke, embers,
-  drifting leaves, film grain and vignette. Synthesized WebAudio sound
+  grading, fog and rain weather, campfire/window/tower lights, smoke, embers
+  and drifting leaves. Rendering detail is in the world itself: 512–1024px
+  procedural wood/bark/foliage/shingle/metal/stone/plaster/dirt/ground
+  textures with bump detail, trimmed buildings and houses (corner posts,
+  eaves, ridge beams, framed doors and windows, signs, stone steps, contact
+  shadows), layered tree canopies with branches, mossy rocks, berry bushes,
+  and instanced flowers, fallen logs, stumps and pebbles. Detail-prop
+  density and particle counts scale with the graphics quality setting. Synthesized WebAudio sound
   (gunshots, melee, groans, gathering, building, UI, birds/wind by day,
   tension drone by night, raid horn) — starts on first click, **N** mutes,
   volume in the pause menu.
@@ -174,12 +186,14 @@ the settlement levels up (population, buildings, technology, defense).
 
 ## Files
 
-- `index.html` — the whole game (single self-contained file, ~1.5 MB:
+- `index.html` — the whole game (single self-contained file, ~1.7 MB:
   Three.js + embedded sprite art, works offline).
 - `index-2d.html` — the original 2D canvas version, kept as a fallback.
 - `SPEC.md` — the original design specification.
 - `sprites/` — source sprite sheets (heroes, zombies, weapons, buildings, props).
-- `screenshots/` — 2D version; `screenshots-3d/` — 3D desktop; `screenshots-mobile/` — phone layout; `screenshots-cursor/` — cursor mode; `screenshots-simple/` — Simple mode, alive world, hero close-up.
+- `screenshots/` — 2D version; `screenshots-3d/` — 3D desktop; `screenshots-mobile/` — phone layout; `screenshots-cursor/` — cursor mode; `screenshots-simple/` — Simple mode, alive world, hero close-up;
+  `screenshots-clean/` — clean-screen HUD, combat without a reticle,
+  detailed settlement day/night, build, hero, portrait and desktop.
 
 ## Known limitations
 
