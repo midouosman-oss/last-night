@@ -1,9 +1,35 @@
 # LAST NIGHT 3D — Survival & Settlement
 
-**Current build: v2.3 — Quality** (the version badge is shown on the title
+**Current build: v2.4 — Sprites** (the version badge is shown on the title
 screen and in the pause menu, so you can always tell which build you are
-running — if you don't see the red "V2.3 — QUALITY" badge, hard-refresh
+running — if you don't see the red "V2.4 — SPRITES" badge, hard-refresh
 the page to drop a cached copy).
+
+### v2.4 changes (2.5D sprite characters)
+
+- **Generated comic sprites:** hero, survivors, zombies and the dog are now
+  hand-drawn-style comic artwork (chroma-keyed, trimmed, embedded as
+  compressed WebP) rendered as camera-facing billboards in the 3D world,
+  Don't Starve style — soft blob shadows, crisp filtering, correct scale
+  against houses and trees, horizontal flip by move/aim direction.
+- **Hero poses:** idle with bow, walk, run, bow full draw, bow release,
+  rifle aim, axe chop and pistol aim, switched by state with procedural
+  life on top — step-synced bob/tilt/squash, breathing, footstep dust,
+  hit flash and shake. No sliding statues.
+- **Bow cycle:** nock (reach to quiver, bow lowered) -> raise -> draw ->
+  hold -> release -> reload pause, with a real arrow projectile, arc,
+  trail and recoverable arrows. Crossbow maps to the rifle pose with the
+  same timing. Auto-combat keeps the bow out at range and swaps to melee
+  only when a zombie gets in the hero's face.
+- **Cast:** survivor woman (machete) and farmer (shotgun) sprites with
+  profession tints; shambler / runner / brute / exploder / spitter zombie
+  sprites with tint and scale variation; the boss is the brute sprite
+  scaled huge with a gold crown and mutation tint; German shepherd dog
+  with follow trot, bite lunge and pet hearts. Corpses fall flat and fade.
+- **Editor:** hero choice and outfit tint now wash over the sprite artwork
+  (accent ring under the hero matches), name and perks unchanged.
+- World, buildings, trees, joystick + auto-actions, collisions, zones,
+  clean HUD and crisp rendering are unchanged.
 
 ### v2.3 changes (quality pass)
 
