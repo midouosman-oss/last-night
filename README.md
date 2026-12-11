@@ -1,3 +1,57 @@
+# LAST NIGHT — Waves & Colony
+
+**Current build: v3.0 — Waves** (badge on the title screen; hard-refresh if
+you don't see "★ V3.0 — WAVES ★").
+
+## v3.0 — overnight redesign: wave + level-up roguelite × colony
+
+Modi's brief: the old game wasn't fun. v3.0 rebuilds the core around the
+addictive loop — **wave of enemies → level up a skill → next wave → add
+another weapon** — fused with the colony system.
+
+- **DAY (3.5 min, calm):** colony time. Walk near trees/rocks/bushes/scrap
+  to gather automatically; survivors work and haul resources; tap BUILD
+  (compact bottom bar, Homes/Work/Defense/Decor) to place buildings.
+  Countdown to night is always visible; **NIGHT ▸** starts it early for
+  bonus XP. Trader and SOS-rescue events happen by day.
+- **NIGHT = WAVES:** escalating zombie waves (3 waves night 1, up to 6),
+  wave banner + counter + zombies-left. Shamblers, runners, spitters,
+  exploders, brutes, golden elites (treasure chest) and a **boss every
+  5th wave** (The Hollow King: summons, slam, charge, boss bar).
+- **LEVEL UP:** zombies drop XP gems (magnet vacuum). Level up pauses the
+  game: **choose 1 of 3 cards** — new weapon, weapon upgrade, or passive.
+  Reroll (Workshop adds more) or skip to heal. Weapons stack and ALL fire
+  automatically; you only move with the corner joystick and kite.
+- **9 weapons × 5 levels:** Recurve Bow (pierce), Pistol, Rifle (burst),
+  Shotgun (pellet cone), Orbit Axes, Molotov (fire pools), Storm Coil
+  (chain lightning), Turret Drone, Spike Nova, plus War Dog upgrades.
+  **8 passives:** speed, armor, regen, magnet, crit, luck, vitality,
+  fire rate. Synergies: nova spreads molotov fire; drones conduct
+  lightning. Max 6 weapons + 6 passives per run.
+- **Colony = power:** Forge +9% damage each, Farm regen + dawn food,
+  Watchtower auto-turret, Walls funnel zombies (they must break them),
+  Barracks survivors fight harder, Workshop +rerolls, Infirmary heal aura
+  + revive once per night, Warehouse +gathering, House +population
+  (a survivor moves in), Dog House buffs the dog, Lanterns slow zombies.
+  Survivors gather by day and shoot beside you at night; the dog bites
+  and fetches gems.
+- **Death:** run summary (nights, waves, level, kills, build). The colony,
+  buildings and **Zombie Cores** persist; you wake next morning with your
+  bow. Cores (elites/bosses) buy 5 permanent meta-upgrade tracks in
+  COLONY → Permanent Upgrades.
+- **Controls:** one thumb — corner joystick (edge = sprint), pinch zoom,
+  WASD/arrows + mouse on desktop. Clean comic HUD: HP, XP bar + level,
+  day/wave pill, resources, weapon icons with level pips. No reticle, no
+  damage-number spam (crit pops only), no music, no transport.
+- **Saves:** colony + run auto-save (localStorage `ln3-save`), meta/cores
+  in `ln3-meta`. A v2.x save is remembered with +6 bonus Cores.
+  Character editor: name, outfit tint, starting perk (Hunter/Medic/
+  Scavenger/Sprinter). Quality Auto/High/Medium/Low in pause.
+
+---
+
+## Previous versions
+
 # LAST NIGHT 3D — Survival & Settlement
 
 **Current build: v2.4 — Sprites** (the version badge is shown on the title
