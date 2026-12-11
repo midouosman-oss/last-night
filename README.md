@@ -1,5 +1,28 @@
 # LAST NIGHT 3D — Survival & Settlement
 
+**Current build: v2.1 — Comic** (the version badge is shown on the title
+screen and in the pause menu, so you can always tell which build you are
+running — if you don't see the yellow "★ v2.1 — Comic ★" badge, hard-refresh
+the page to drop a cached copy).
+
+### v2.1 changes
+
+- **Characters rescaled to the world:** hero/survivors are now ~56 units
+  tall instead of ~96 (house walls 52, doors raised to 42, roofs ~86,
+  trees ~110) — the hero stands at the eaves and is dwarfed by trees and
+  roofs, Marvel Ultimate Alliance framing. Zombies match (shambler ≈ hero
+  height; the boss still towers at ~134), the dog's back is at the hero's
+  waist, deer/rabbits scaled to match. Weapon, muzzle flash, tracers,
+  swing arc, name tags and the guiding circle were resized consistently;
+  movement speed and combat ranges are unchanged.
+- **Camera pulled back:** default zoom 810 → 900 with a slightly lower
+  pitch (58° → 53°), zoom range widened to 480–2100 (pinch / mouse
+  wheel), so the settlement and surroundings are readable and the hero
+  occupies a modest part of the screen (~5% of screen height in landscape,
+  down from ~8%).
+- **Version badge** on the title screen and in pause; title screen made
+  unmistakably comic (ink-framed hero art, halftone, bold outlined logo).
+
 A hybrid survival, city-building and survivor-colony management game with a
 **3D top-down presentation in the spirit of Marvel Ultimate Alliance**:
 angled follow camera, hero team fighting beside you and unlockable special

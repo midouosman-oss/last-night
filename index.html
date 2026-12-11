@@ -766,6 +766,8 @@ function angleTo(x1,y1,x2,y2){return Math.atan2(y2-y1,x2-x1)}
 function angDiff(a,b){let d=a-b;while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)d+=Math.PI*2;return d}
 
 const WORLD=3400, CENTER=WORLD/2, BUILD_RADIUS=560, GRID=40;
+const GAME_VERSION='v2.1 — Comic'; // shown on title + pause so the build is unmistakable
+const CHAR_SCALE=0.58; // hero/survivor model scale: ~56u tall vs 52u house walls / 42u doors / ~110u trees (was ~96u)
 const DAY_LENGTH=240; // real seconds per game day
 const RES_KEYS=['food','water','wood','stone','metal','scrap','medicine','fuel','ammo'];
 const RES_META={food:['🍖','Food'],water:['💧','Water'],wood:['🪵','Wood'],stone:['🪨','Stone'],
@@ -2709,7 +2711,7 @@ function distVol(x,y,max){const d=dist(x,y,G.player.x,G.player.y);
    All settlement/survival logic from the original build is preserved.
    ================================================================ */
 const V3={parts:[],corpses:[],props:[],shake:0,hitstop:0,hurt:0,hurtDir:0,flashT:0,
-  weather:'clear',weatherT:80,rainAmt:0,fogAmt:0,zoom:810,zoomT:810,
+  weather:'clear',weatherT:80,rainAmt:0,fogAmt:0,zoom:900,zoomT:900,
   muted:localStorage.getItem('ln-muted')==='1',vol:parseFloat(localStorage.getItem('ln-vol')||'0.8'),
   flashlight:false,reloadT:0,bloom:0,ambT:0,combo:0,comboT:0,bestCombo:0,energy:100,
   cds:{molotov:0,grenade:0,adrenaline:0,rally:0},adrenT:0,rallyT:0,fires:[],aim:{x:CENTER,y:CENTER},
@@ -3190,7 +3192,7 @@ function updatePlayer(dt){
   const k=1-Math.pow(0.0022,dt);
   G.cam.x=lerp(G.cam.x,clamp(tx,0,WORLD),k);
   G.cam.y=lerp(G.cam.y,clamp(ty,0,WORLD),k);
-  V3.zoomT=clamp(V3.zoomT,560,1650);
+  V3.zoomT=clamp(V3.zoomT,480,2100);
   const zt=V3.zoomT*(sprint?1.09:1);
   V3.zoom=lerp(V3.zoom,zt,1-Math.pow(0.01,dt));
   updatePrompt();
@@ -3474,7 +3476,7 @@ function togglePause(force){
   $('pauseBtn').innerHTML=G.paused?'▶ Resume <kbd>P</kbd>':'⏸ Pause <kbd>P</kbd>';
   $('pauseBtn').classList.toggle('active',G.paused);
   if(G.paused){
-    showModal('<h2>⏸ Paused</h2><p>The settlement waits. Day '+G.day+', population '+
+    showModal('<h2>⏸ Paused</h2><p class="verSmall">LAST NIGHT · '+GAME_VERSION+'</p><p>The settlement waits. Day '+G.day+', population '+
       population()+', best combo x'+V3.bestCombo+'.</p>'+
       '<label class="edLabel">🔊 Volume</label>'+
       '<input id="volRange" type="range" min="0" max="100" value="'+Math.round(V3.vol*100)+
@@ -3507,7 +3509,8 @@ function showStartScreen(){
   const hasSave=!!localStorage.getItem('lastnight-save');
   showModal('<div class="titleArt"><img src="'+SPRITES.rifleman+'"><img src="'+SPRITES.medic+
     '"><img src="'+SPRITES.axewoman+'"><img src="'+SPRITES.soldier+'"></div>'+
-    '<h1>LAST <span>NIGHT</span></h1><p class="sub">SURVIVE · BUILD · COMMAND — 3D</p>'+
+    '<h1>LAST <span>NIGHT</span></h1><p class="sub">SURVIVE · BUILD · COMMAND — COMIC 3D</p>'+
+    '<div class="verWrap"><span class="verBadge">★ '+GAME_VERSION+' ★</span></div>'+
     '<p>The world ended. You did not. Lead your hero team by day — gather, build, recruit, '+
     'send expeditions — and when darkness falls, defend the settlement against the horde. '+
     'Unlock an arsenal from Glock to AK-117 and unleash special abilities.</p>'+
@@ -3561,7 +3564,7 @@ addEventListener('keydown',e=>{
 canvas.addEventListener('mousedown',e=>{if(typeof MOBILE!=='undefined'&&Date.now()<MOBILE.suppressMouseUntil)return;
   if(e.button===0)V3.mouseEdge=true});
 canvas.addEventListener('wheel',e=>{e.preventDefault();
-  V3.zoomT=clamp(V3.zoomT*(e.deltaY>0?1.12:0.89),560,1650);},{passive:false});
+  V3.zoomT=clamp(V3.zoomT*(e.deltaY>0?1.12:0.89),480,2100);},{passive:false});
 document.addEventListener('click',e=>{
   if(e.target.closest('button,.tab,.bcard'))sfx('click',0.6);});
 /* raid horn + build sounds via wrappers */
@@ -4243,10 +4246,10 @@ function makeBuildingMesh(b){
     g.add(box(w+24,4,5,MAT.woodDark,0,wallH+1,dep/2+8));
     g.add(box(w+24,4,5,MAT.woodDark,0,wallH+1,-dep/2-8));
     // framed door, handle, step and a small painted sign
-    g.add(box(28,39,3.4,MAT.woodDark,0,19.5,dep/2+0.8));
-    g.add(box(22,34,3,MAT.door,0,17,dep/2+2.2));
-    g.add(box(1.8,30,1,MAT.woodDark,0,17,dep/2+3.9));
-    g.add(sph(2.1,MAT.metal,7.5,17,dep/2+4.6));
+    g.add(box(28,47,3.4,MAT.woodDark,0,23.5,dep/2+0.8));
+    g.add(box(22,42,3,MAT.door,0,21,dep/2+2.2));
+    g.add(box(1.8,38,1,MAT.woodDark,0,21,dep/2+3.9));
+    g.add(sph(2.1,MAT.metal,7.5,21,dep/2+4.6));
     g.add(box(38,5,17,MAT.stone,0,2.5,dep/2+9));
     const signCols={house:0xd88a1e,barracks:0xa83226,medical:0xe8e0cc,workshop:0x24365e,
       warehouse:0xd8a018,blacksmith:0xc4501e,weaponprod:0x0e6e62,research:0x3e2a6e};
@@ -4618,6 +4621,7 @@ function makeCharacterModel(look,job,seed){
     prevAngle:0,turnLean:0};
   g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
   if(typeof addInk==='function')addInk(g,1);
+  g.scale.setScalar(CHAR_SCALE); // ~56u tall: at the eaves, dwarfed by trees and roofs
   return g;
 }
 function setModelWeapon(model,weaponId){
@@ -4783,9 +4787,9 @@ function buildHouses(){
     const hole=box(h.w*0.34,3,h.h*0.4,MAT.char,h.w*0.16,82,0);hole.rotation.z=0.5;g.add(hole);
     for(let i=0;i<4;i++){const rafter=box(4,4,h.h*0.5,MAT.trunk,
       h.w*0.16-16+i*11,80,0);rafter.rotation.z=0.5;g.add(rafter);}
-    g.add(box(30,42,3.4,MAT.woodDark,0,21,h.h/2+0.8));
-    g.add(box(24,38,3,MAT.door,0,19,h.h/2+2.2));
-    g.add(sph(2.2,MAT.metal,8,19,h.h/2+4.4));
+    g.add(box(30,48,3.4,MAT.woodDark,0,24,h.h/2+0.8));
+    g.add(box(24,44,3,MAT.door,0,22,h.h/2+2.2));
+    g.add(sph(2.2,MAT.metal,8,22,h.h/2+4.4));
     g.add(box(42,5,18,MAT.stone,0,2.5,h.h/2+10));
     // boarded windows
     [-h.w/3.4,h.w/3.4].forEach(x=>{
@@ -4853,7 +4857,7 @@ function syncZombies(){
   list.forEach((z,i)=>{
     const brute=z.type==='brute',runner=z.type==='runner';
     const puff=z.type==='exploder'&&z.fuseT>=0?1+Math.sin(G.time*26)*0.16+(0.95-z.fuseT)*0.35:1;
-    const S=(z.type==='boss'?2.55:brute?1.62:runner?0.8:z.type==='exploder'?1.18:z.type==='spitter'?1.02:1.04)*puff;
+    const S=(z.type==='boss'?2.55:brute?1.62:runner?0.8:z.type==='exploder'?1.18:z.type==='spitter'?1.02:1.04)*puff*0.74; // shambler ~55u, boss ~134u still towers over roofs
     const sway=Math.sin(z.walkT||0)*(runner?0.1:0.17);
     const bob=Math.abs(Math.sin(z.walkT||0))*(runner?4.4:2.6);
     const lean=runner?0.34:0.2;
@@ -4912,7 +4916,7 @@ function syncZombies(){
     c.visible=!!corpse;
     if(corpse){c.position.set(corpse.x,0,corpse.y);
       c.rotation.y=-corpse.angle+Math.PI/2;
-      const s=corpse.type==='brute'?1.6:1;
+      const s=(corpse.type==='brute'?1.6:1)*0.74;
       c.scale.set(s,s,s);
       c.traverse(o=>{if(o.isMesh){o.material.transparent=true;
         o.material.opacity=clamp(1-(corpse.t-14)/7,0,1)*0.92;}});}});
@@ -5120,7 +5124,7 @@ function syncCharacters(dt){
   const p=G.player;
   let pm=charMeshes.get('player');
   if(!pm){pm=makeCharacterModel(p.look,null,1);charMeshes.set('player',pm);scene.add(pm);
-    const ring=new THREE.Mesh(new THREE.RingGeometry(22,24,36),
+    const ring=new THREE.Mesh(new THREE.RingGeometry(46,51,36),
       new THREE.MeshBasicMaterial({color:0xfff3c4,transparent:true,opacity:0.16,side:THREE.DoubleSide,depthWrite:false}));
     ring.rotation.x=-Math.PI/2;ring.position.y=1.6;ring.name='heroRing';pm.add(ring);}
   pm.position.set(p.x,0,p.y);pm.rotation.y=-p.angle+Math.PI/2;
@@ -5158,7 +5162,7 @@ function syncFx(){
       const mat=new THREE.MeshBasicMaterial({color:f.type==='arrow'?0xe8d8a8:0xffd98a,
         transparent:true,opacity:clamp(0.72-f.t*6,0,0.72)});
       const beam=new THREE.Mesh(new THREE.BoxGeometry(1.05,1.05,len),mat);
-      beam.position.set((f.x+f.x2)/2,42,(f.y+f.y2)/2);
+      beam.position.set((f.x+f.x2)/2,36,(f.y+f.y2)/2);
       beam.rotation.y=-angleTo(f.x,f.y,f.x2,f.y2)+Math.PI/2;
       beam.userData.fx=true;fxGroup.add(beam);
 
@@ -5167,7 +5171,7 @@ function syncFx(){
         new THREE.MeshBasicMaterial({color:0xfff2cc,transparent:true,
           opacity:clamp(0.28-f.t*1.8,0,0.28),side:THREE.DoubleSide,depthWrite:false}));
       arc.rotation.x=-Math.PI/2;arc.rotation.z=-(f.angle)+0.95;
-      arc.position.set(f.x,34,f.y);arc.userData.fx=true;fxGroup.add(arc);
+      arc.position.set(f.x,30,f.y);arc.userData.fx=true;fxGroup.add(arc);
     }
   }
   // fire zones
@@ -5183,11 +5187,11 @@ function syncFx(){
   }
   // muzzle flash sprite
   if(V3.flashT>0){
-    const fl=sph(7,new THREE.MeshBasicMaterial({color:0xffd23a,transparent:true,opacity:0.72}),
-      V3.flashX,46,V3.flashY);
+    const fl=sph(5,new THREE.MeshBasicMaterial({color:0xffd23a,transparent:true,opacity:0.72}),
+      V3.flashX,38,V3.flashY);
     fl.castShadow=false;fl.userData.fx=true;fxGroup.add(fl);
-    const fl2=sph(11,new THREE.MeshBasicMaterial({color:0xff8a2a,transparent:true,opacity:0.2}),
-      V3.flashX,46,V3.flashY);
+    const fl2=sph(8,new THREE.MeshBasicMaterial({color:0xff8a2a,transparent:true,opacity:0.2}),
+      V3.flashX,38,V3.flashY);
     fl2.castShadow=false;fl2.userData.fx=true;fxGroup.add(fl2);
   }
 }
@@ -5269,10 +5273,10 @@ function initGuideCircle(){
     m.rotation.x=-Math.PI/2;m.position.y=y;m.renderOrder=9;m.castShadow=false;
     m.receiveShadow=false;g.add(m);return m;};
   // soft warm glow disc + main ring + inner ring + centre dot
-  GUIDE.glow=mk(new THREE.CircleGeometry(38,40),0xffd76a,0.22,2.9);
-  GUIDE.outline=mk(new THREE.RingGeometry(30.5,34,48),0x8a5f1e,0.34,3.3);
-  GUIDE.ring=mk(new THREE.RingGeometry(24.5,30.5,48),0xffd76a,0.98,3.6);
-  GUIDE.ring2=mk(new THREE.RingGeometry(17.5,19.2,44),0xfff3c4,0.62,3.8);
+  GUIDE.glow=mk(new THREE.CircleGeometry(34,40),0xffd76a,0.22,2.9);
+  GUIDE.outline=mk(new THREE.RingGeometry(26.5,30,48),0x8a5f1e,0.4,3.3);
+  GUIDE.ring=mk(new THREE.RingGeometry(20.5,26.5,48),0xffd76a,0.98,3.6);
+  GUIDE.ring2=mk(new THREE.RingGeometry(14,15.6,44),0xfff3c4,0.62,3.8);
   GUIDE.dot=mk(new THREE.CircleGeometry(3.6,20),0xffffff,0.98,4.0);
   g.visible=false;scene.add(g);guideCircle=g;GUIDE.group=g;GUIDE.init=true;
 }
@@ -5378,18 +5382,18 @@ function syncLabels(){
   const items=[];
   for(const s of G.wildSurvivors){
     if(dist(s.x,s.y,G.cam.x,G.cam.y)>980)continue;
-    items.push({x:s.x,y:s.y,h:96,html:'🤝 <b>'+s.name+'</b> — press E to recruit',cls:'nameTag'});}
+    items.push({x:s.x,y:s.y,h:66,html:'🤝 <b>'+s.name+'</b> — press E to recruit',cls:'nameTag'});}
   for(const s of G.survivors){if(s.away||s.dead)continue;
     const d=dist(s.x,s.y,G.cam.x,G.cam.y);if(d>980)continue;
-    items.push({x:s.x,y:s.y,h:96,html:(s._chat?'💬 ':'')+'<b>'+s.name+'</b> · '+s.job+
+    items.push({x:s.x,y:s.y,h:66,html:(s._chat?'💬 ':'')+'<b>'+s.name+'</b> · '+s.job+
       (s.hp<s.maxHp*0.55?' <span class="bad">♥'+Math.round(s.hp)+'</span>':''),
       cls:'nameTag'});}
   for(const z of G.zombies){if(z.hp>=z.maxHp)continue;
     if(dist(z.x,z.y,G.cam.x,G.cam.y)>900)continue;
-    items.push({x:z.x,y:z.y,h:z.type==='brute'?118:82,
+    items.push({x:z.x,y:z.y,h:z.type==='boss'?146:z.type==='brute'?96:66,
       html:'<i style="width:'+clamp(z.hp/z.maxHp*100,0,100)+'%"></i>',cls:'zHp'});}
   const p=G.player;
-  items.push({x:p.x,y:p.y,h:104,html:'<b>'+(p.look.name||'You')+'</b> · Lv '+p.level,cls:'nameTag hero'});
+  items.push({x:p.x,y:p.y,h:68,html:'<b>'+(p.look.name||'You')+'</b> · Lv '+p.level,cls:'nameTag hero'});
   while(labelPool.length<items.length){
     const el=document.createElement('div');layer.appendChild(el);labelPool.push(el);}
   labelPool.forEach((el,i)=>{
@@ -5473,7 +5477,7 @@ function draw(){
   if(!renderer)return;
   const now=performance.now();const dt=Math.min(0.05,(now-lastDrawT)/1000);lastDrawT=now;
   // camera: MUA angled top-down, ~58° pitch
-  const pitch=1.01; // rad from horizontal
+  const pitch=0.92; // rad from horizontal (~53 deg, MUA framing; characters read taller)
   const dist3=V3.zoom;
   const shakeX=V3.shake?rand(-V3.shake,V3.shake):0;
   const shakeY=V3.shake?rand(-V3.shake,V3.shake)*0.7:0;
@@ -6027,10 +6031,10 @@ function setupCursorControls(){
       const pts=[...pointers.values()].filter(p=>p.role==='pinch');
       if(pts.length>=2&&MOBILE.cursorPinch){
         const d=Math.max(20,Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y));
-        V3.zoomT=clamp(MOBILE.cursorPinch.zoom*(MOBILE.cursorPinch.dist/d),560,1650);
+        V3.zoomT=clamp(MOBILE.cursorPinch.zoom*(MOBILE.cursorPinch.dist/d),480,2100);
         const mx=(pts[0].x+pts[1].x)/2,my=(pts[0].y+pts[1].y)/2;
         if(G&&G.buildMode){
-          const scale=V3.zoom/760;
+          const scale=V3.zoom/900;
           MOBILE.pan.x=clamp(MOBILE.pan.x-(mx-MOBILE.cursorPinch.mx)*scale,-700,700);
           MOBILE.pan.y=clamp(MOBILE.pan.y-(my-MOBILE.cursorPinch.my)*scale,-700,700);
         }
@@ -6173,10 +6177,10 @@ function setupMobileControls(){
     if(MOBILE.canvasPointers.size>=2&&MOBILE.pinch){
       const pts=[...MOBILE.canvasPointers.values()];
       const d=Math.max(20,Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y));
-      V3.zoomT=clamp(MOBILE.pinch.zoom*(MOBILE.pinch.dist/d),560,1650);
+      V3.zoomT=clamp(MOBILE.pinch.zoom*(MOBILE.pinch.dist/d),480,2100);
       const mx=(pts[0].x+pts[1].x)/2,my=(pts[0].y+pts[1].y)/2;
       if(G&&G.buildMode){
-        const scale=V3.zoom/760;
+        const scale=V3.zoom/900;
         MOBILE.pan.x=clamp(MOBILE.pan.x-(mx-MOBILE.pinch.mx)*scale,-700,700);
         MOBILE.pan.y=clamp(MOBILE.pan.y-(my-MOBILE.pinch.my)*scale,-700,700);
       }
@@ -6452,7 +6456,7 @@ function setupSimpleControls(){
     if(SIMPLE.pointers.size>=2&&SIMPLE.pinch){
       const pts=[...SIMPLE.pointers.values()];
       const d=Math.max(20,Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y));
-      V3.zoomT=clamp(SIMPLE.pinch.zoom*(SIMPLE.pinch.dist/d),560,1650);
+      V3.zoomT=clamp(SIMPLE.pinch.zoom*(SIMPLE.pinch.dist/d),480,2100);
       return;
     }
     if(G&&G.buildMode&&G.buildSel){
@@ -6554,6 +6558,7 @@ function makeRabbit(){
     g.add(ellipsoid(0.9,5,1.2,aliveMat(0xd8a8a0),x,19,8.6))});
   g.add(ellipsoid(3,3,3,aliveMat(0xf0ece2),0,8,-10));
   [[-4,5],[4,5],[-4,-6],[4,-6]].forEach(([x,z])=>g.add(ellipsoid(2.4,2,4,fur,x,2.4,z)));
+  g.scale.setScalar(0.8);
   return g;
 }
 function makeDeer(){
@@ -6575,6 +6580,7 @@ function makeDeer(){
     g.add(cyl(2.6,2,34,coat,x,17,z,10));
     g.add(ellipsoid(3,2.2,4.6,aliveMat(0x3a2c20),x,2,z+1.6));});
   const tail=ellipsoid(3.4,6,3,light,0,40,-24);tail.rotation.x=0.5;g.add(tail);
+  g.scale.setScalar(0.72); // deer head ~52u, antlers above hero but not giant
   g.userData={neck,head,tail};
   return g;
 }
@@ -7791,6 +7797,7 @@ function makeDogMesh(){
     body.add(leg);legs.push(leg);});
   g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
   addInk(g,0.9);
+  g.scale.setScalar(0.66); // back ~26u, head top ~40u vs 56u hero
   g.userData={body,headG,legs,tail};
   return g;
 }
@@ -7799,7 +7806,7 @@ function bubbleSprite(){
   const tex=new THREE.CanvasTexture(c);
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,
     depthTest:false}));
-  sp.scale.set(44,44,1);sp.visible=false;
+  sp.scale.set(34,34,1);sp.visible=false;
   sp.userData={canvas:c,tex,last:''};
   return sp;
 }
@@ -7839,7 +7846,7 @@ function syncDogMesh(dt){
       g.fillStyle='#1a0e14';g.fillText(CONTENT.bubbleText,64,58);
       b.userData.tex.needsUpdate=true;
     }
-    b.position.set(d.x,86+Math.sin(G.time*4)*3,d.y);
+    b.position.set(d.x,64+Math.sin(G.time*4)*3,d.y);
     b.visible=true;
   }else b.visible=false;
 }
@@ -8250,6 +8257,22 @@ function injectComicCss(){
   #bossFill{display:block;height:100%;width:100%;
     background:repeating-linear-gradient(45deg,#e83a1e 0 14px,#b81e2e 14px 28px);
     transition:width .18s}
+  .verBadge{display:inline-block;margin:6px auto 2px;padding:5px 16px;
+    background:#ffd23a;color:#1a0e14;border:3px solid #1a0e14;border-radius:999px;
+    font-weight:900;letter-spacing:2px;font-size:15px;text-transform:uppercase;
+    box-shadow:3px 3px 0 rgba(26,14,20,.6);transform:rotate(-1.2deg)}
+  .verWrap{text-align:center}
+  .verSmall{text-align:center;font-weight:800;letter-spacing:1.5px;opacity:.75;
+    text-transform:uppercase;font-size:12px;margin-top:8px}
+  .titleArt img{border:3px solid #1a0e14!important;border-radius:10px!important;
+    box-shadow:4px 4px 0 rgba(26,14,20,.55)!important;
+    background:radial-gradient(rgba(26,14,20,.16) 1.2px,transparent 1.3px) 0 0/8px 8px,#f7e8c8!important;
+    filter:saturate(1.35) contrast(1.12)}
+  .titleArt img:nth-child(odd){transform:rotate(-2deg)}
+  .titleArt img:nth-child(even){transform:rotate(2deg)}
+  .modal h1{color:#ffd23a!important;
+    text-shadow:3px 3px 0 #1a0e14,-2px -2px 0 #1a0e14,2px -2px 0 #1a0e14,-2px 2px 0 #1a0e14,6px 6px 0 rgba(184,30,46,.75)!important}
+  .modal h1 span{color:#e83a1e!important}
   #halftone{position:absolute;inset:0;pointer-events:none;z-index:13;opacity:.16;
     background-image:radial-gradient(rgba(26,14,20,.55) 1px,transparent 1.35px);
     background-size:7px 7px;
@@ -8456,7 +8479,7 @@ window.__LN={get G(){return G},newGame,startNewGame,saveGame,loadGame,placeBuild
   MOBILE,applyQuality,setQuality,setTouchControls,toggleFullscreen,refreshTouchMode,
   setCursorPos,clickAtCursor,setCursorHold,updateCursorVisual,cursorTargetInfo,GUIDE,updateGuideCircle,
   BUILDINGS,MISSIONS,interact,updateHUD,V3,WEAPONS,ABILITIES,useAbility,giveWeapon,equipWeapon,openEditor,edConfirm,beginPlay,renderer:()=>renderer,scene:()=>scene,camera:()=>camera,resetV3World,SIMPLE,ALIVE,isSimple,simpleBrain,updateSimpleHud,simpleContextAction,
-  CONTENT,QUESTS,currentQuest,spawnBoss,grantDog,petDog,renameDog,startTraderEvent,startSosEvent,startDropEvent,seasonOf,setWeatherContent,explodeExploder,spitAcid,updateContent,openTradePanel,doTrade,goToEvent,placeWallLine};
+  GAME_VERSION,CHAR_SCALE,CONTENT,QUESTS,currentQuest,spawnBoss,grantDog,petDog,renameDog,startTraderEvent,startSosEvent,startDropEvent,seasonOf,setWeatherContent,explodeExploder,spitAcid,updateContent,openTradePanel,doTrade,goToEvent,placeWallLine};
 </script>
 </body>
 </html>
