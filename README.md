@@ -1,9 +1,34 @@
 # LAST NIGHT 3D — Survival & Settlement
 
-**Current build: v2.1 — Comic** (the version badge is shown on the title
+**Current build: v2.2 — Joystick** (the version badge is shown on the title
 screen and in the pause menu, so you can always tell which build you are
-running — if you don't see the yellow "★ v2.1 — Comic ★" badge, hard-refresh
+running — if you don't see the yellow "★ v2.2 — Joystick ★" badge, hard-refresh
 the page to drop a cached copy).
+
+### v2.2 changes
+
+- **Corner joystick control (new default):** a ring with a knob in the
+  bottom-left corner — drag the knob in any direction and the hero moves
+  that way (analog speed, push to the edge to sprint); release and he
+  stops and idles. There is **no guiding circle on the map** in this mode.
+  Chopping, shooting, looting, healing and abilities stay automatic when
+  targets are in range; the hero never wanders or chases on his own.
+  Works with finger on phone and mouse drag on desktop; WASD/arrows also
+  move. Simple cursor / Cursor / Twin-stick remain in Pause → Control mode.
+- **Camp spawn point:** the hero always starts at the same clear spot just
+  south of the campfire, camera framed on him — on New Game and Continue.
+- **Calmer pacing:** a full day now lasts ~11 real minutes (was 4), a
+  season lasts 14 in-game days (was 7); weather, random events, trader
+  visits and node respawns are spaced out to match. The clock pill shows
+  a small day-progress bar.
+- **Fewer trees, more zombies:** scattered trees 240 → 132 (clearings
+  around camp, forest still lush), ambient zombies 26 → 44 with faster
+  top-up, night raids are bigger and arrive in larger batches.
+- **Performance:** Auto quality on phones starts at Medium with aggressive
+  dynamic resolution; pixel-ratio caps, shadow map size/update rate,
+  particle/rain counts and vegetation density all reduced; fewer ink
+  outlines; distance culling for houses/buildings/characters; throttled
+  labels/minimap/props updates; no per-frame allocations in the grass sway.
 
 ### v2.1 changes
 
@@ -32,8 +57,8 @@ labels or overlay clutter. The art is **bold comic book / graphic novel**
 shadow edges, heroic proportions, determined faces, gaunt comic-horror
 zombies with glowing eyes, deep teal nights and warm amber days, subtle
 halftone dots — plus lush instanced vegetation, dawn/dusk god rays and a
-lived-in settlement full of props. A soft glowing
-**guiding circle** on the ground marks where the hero is heading.
+lived-in settlement full of props. Direction comes from the
+**corner joystick**; the old guiding circle only appears in Simple cursor mode.
 Runs in any modern browser.
 **No install, no build step, no internet needed** — Three.js and all sprite
 art are embedded in the single file.
@@ -69,36 +94,38 @@ One short hint at a time teaches the game; the current objective lives in MENU.
 | **F5** or 💾 button | Save (autosaves too) |
 | **Esc** | Close panel / cancel build |
 
-### Simple control — the default (phone + desktop)
+### Joystick control — the default (phone + desktop)
 
-**You only move the cursor. The hero does everything else himself.**
+**Drag the corner ring to move. The hero does everything else himself —
+and stands still when you let go.**
 
 | Input | What happens |
 |---|---|
-| **Drag finger / move mouse** | Hero walks to the glowing guiding circle at the cursor (smooth follow, slows on arrival, sprints when far; the circle dims when he arrives) |
-| **Tap a place** (phone) | Hero walks there — and auto-works on arrival |
-| **Cursor over a tree / rock / bush / scrap / pond** | Hero walks over and chops / mines / picks / salvages / collects automatically |
-| **Zombie nearby** | Hero aims and shoots (or melee-fights) automatically, keeps a safe distance with guns, reloads by himself |
+| **Drag corner knob** (finger or mouse) | Hero moves that way, analog speed; edge = sprint |
+| **Release the knob** | Hero stops and idles — he never moves on his own |
+| **Walk next to a tree / rock / bush / scrap / pond** | Hero chops / mines / picks / salvages / collects automatically |
+| **Zombie in range** | Hero aims and shoots (or melee-fights) automatically and reloads by himself — he does not chase |
 | **Walk over loot crates** | Searched automatically; a better weapon found is equipped automatically |
 | **Abilities** | Fire themselves smartly: Molotov into zombie clusters, Grenade into big packs, Adrenaline at low HP, Rally during raids |
 | **Eat / drink / heal / flashlight** | Automatic when needed (flashlight at night) |
 | **🤝 Recruit button** | Appears when a survivor is near — one tap and they join |
-| **🏗 BUILD button** | Pick a structure card, tap the ground — hero walks to the site and builds |
+| **🏗 BUILD button** | Pick a structure card, tap the ground to place it |
 | **🏘 MENU button** | Settlement, survivors, jobs, expeditions, research, defense |
 | **Pinch** (phone) / **wheel** (desktop) | Camera zoom |
 
-The HUD is minimal in Simple mode: four key resources top-left, a small
-clock top-center, a slim health bar bottom-left, and BUILD / MENU / pause
-bottom-right. Hunger, thirst, weapon and every other resource live in MENU.
-The cursor is just a small dot and ring, and the soft gold guiding
-circle on the ground shows the destination — there is no aiming sight,
+The HUD is minimal in Joystick mode: four key resources top-left, a small
+clock with day-progress bar top-center, the corner joystick bottom-left
+with a slim health bar above it, and BUILD / MENU / pause bottom-right.
+Hunger, thirst, weapon and every other resource live in MENU.
+There is no guiding circle on the map and no aiming sight,
 aim line, target label, enemy health bar, damage number, combo counter
 or floating loot text; resource gains pulse quietly in the HUD and hints
-appear one at a time. WASD still works on desktop and overrides the cursor
-while held.
+appear one at a time. WASD/arrows also move on desktop.
 
 ### Manual modes (Pause → Control mode)
 
+- **Simple cursor** — move the cursor and the hero follows the guiding
+  circle, acting automatically (the pre-v2.2 default).
 - **Cursor** — trackpad-style cursor on the right 2/3 of the screen, tap =
   click/attack, hold = fire, left joystick moves. Full manual control.
 - **Twin-stick** — left joystick moves, right joystick aims + fires with aim

@@ -656,6 +656,44 @@ body.cursor-mode #buildTouch{bottom:calc(14px + var(--sab))}
   body.simple-mode #hpFill{background:linear-gradient(90deg,#ff7a66,#ffb84d)}
   .panel,#buildBar{border-radius:24px;border-color:rgba(255,226,160,.34)}
   .toast{background:rgba(45,78,48,.78);border-color:rgba(255,240,190,.36);border-radius:999px}
+  /* ---------- v2.2 corner joystick (Modi: direction from a corner ring) ---------- */
+  #cornerJoy{position:fixed;z-index:27;left:calc(18px + var(--sal,0px));
+    bottom:calc(28px + var(--sab,0px));width:132px;height:132px;border-radius:50%;
+    border:3px solid rgba(26,14,20,.88);
+    background:radial-gradient(circle,rgba(20,54,54,.30) 0 34%,rgba(13,34,38,.58) 35% 68%,rgba(10,24,28,.72) 69%);
+    box-shadow:0 10px 28px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,240,190,.28);
+    touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+  #cornerJoy:before{content:"";position:absolute;inset:31px;border-radius:50%;
+    border:2px solid rgba(255,240,190,.38);pointer-events:none}
+  #cornerJoy:after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;
+    margin:-4px;border-radius:50%;background:rgba(255,240,190,.55);pointer-events:none}
+  #cornerJoyKnob{position:absolute;left:50%;top:50%;width:56px;height:56px;border-radius:50%;
+    transform:translate(-50%,-50%);pointer-events:none;
+    border:3px solid rgba(26,14,20,.9);
+    background:radial-gradient(circle at 35% 30%,#ffe9a8,#ffb84d 55%,#e07a2a);
+    box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 2px 3px rgba(255,255,255,.65)}
+  #cornerJoy.active{border-color:rgba(255,216,106,.95)}
+  #cornerJoy span{position:absolute;left:0;right:0;bottom:-21px;text-align:center;
+    font-size:10px;font-weight:900;letter-spacing:2.4px;color:rgba(255,246,214,.88);
+    text-shadow:0 1px 3px rgba(0,0,0,.85);pointer-events:none}
+  body.joystick-mode #touchControls,body.joystick-mode #touchCursor{display:none!important}
+  body.joystick-mode #playerHud{left:calc(24px + var(--sal,0px));
+    bottom:calc(172px + var(--sab,0px));width:126px}
+  @media (orientation:portrait) and (max-width:700px){
+    #cornerJoy{width:118px;height:118px;left:calc(14px + var(--sal,0px));
+      bottom:calc(24px + var(--sab,0px))}
+    #cornerJoyKnob{width:50px;height:50px}
+    body.joystick-mode #playerHud{bottom:calc(162px + var(--sab,0px));width:116px}
+  }
+  /* clean day-progress bar inside the clock pill */
+  #dayProgress{display:inline-block;vertical-align:middle;width:64px;height:5px;
+    margin-left:7px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+  #dayProgressFill{display:block;height:100%;width:33%;border-radius:99px;
+    background:linear-gradient(90deg,#ffd76a,#ff9a4d)}
+  body.simple-mode #clockbox{display:flex;align-items:center;
+    background:rgba(38,66,38,.55);border:1px solid rgba(255,240,190,.28);
+    border-radius:999px;padding:3px 10px 3px 4px}
+  body.simple-mode #clock{background:none!important;border:0!important}
 </style>
 </head>
 <body>
@@ -666,7 +704,7 @@ body.cursor-mode #buildTouch{bottom:calc(14px + var(--sab))}
   <div id="logo">LAST <span>NIGHT</span></div>
   <div id="resBar" style="display:contents"></div>
 </div>
-<div id="clockbox" class="hidden"><span id="tierBadge">🏕 Camp</span><span id="clock">Day 1 · 08:00</span></div>
+<div id="clockbox" class="hidden"><span id="tierBadge">🏕 Camp</span><span id="clock">Day 1 · 08:00</span><span id="dayProgress" title="Day progress"><i id="dayProgressFill"></i></span></div>
 
 <div id="objective" class="hidden"><small>OBJECTIVE</small><span id="objectiveText"></span></div>
 <div id="raidBanner" class="hidden">⚠ THE HORDE IS COMING ⚠</div>
@@ -722,6 +760,7 @@ body.cursor-mode #buildTouch{bottom:calc(14px + var(--sab))}
     <button id="buildConfirm">✔ Build here</button>
   </div>
 </div>
+<div id="cornerJoy" class="hidden" aria-label="Move joystick"><div id="cornerJoyKnob"></div><span>MOVE</span></div>
 <div id="touchCursor" aria-hidden="true">
   <svg viewBox="0 0 24 24">
     <circle class="curRing" cx="12" cy="12" r="8.5"></circle>
@@ -766,9 +805,11 @@ function angleTo(x1,y1,x2,y2){return Math.atan2(y2-y1,x2-x1)}
 function angDiff(a,b){let d=a-b;while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)d+=Math.PI*2;return d}
 
 const WORLD=3400, CENTER=WORLD/2, BUILD_RADIUS=560, GRID=40;
-const GAME_VERSION='v2.1 — Comic'; // shown on title + pause so the build is unmistakable
+const GAME_VERSION='v2.2 — Joystick'; // shown on title + pause so the build is unmistakable
 const CHAR_SCALE=0.58; // hero/survivor model scale: ~56u tall vs 52u house walls / 42u doors / ~110u trees (was ~96u)
-const DAY_LENGTH=240; // real seconds per game day
+const DAY_LENGTH=660; // real seconds per game day (11 minutes — calm pacing, Modi v2.2)
+const SEASON_DAYS=14; // in-game days per season
+const SPAWN_X=CENTER,SPAWN_Y=CENTER+86; // clear start point just south of the campfire
 const RES_KEYS=['food','water','wood','stone','metal','scrap','medicine','fuel','ammo'];
 const RES_META={food:['🍖','Food'],water:['💧','Water'],wood:['🪵','Wood'],stone:['🪨','Stone'],
   metal:['🔩','Metal'],scrap:['⚙️','Scrap'],medicine:['💊','Medicine'],fuel:['⛽','Fuel'],ammo:['🔫','Ammo']};
@@ -886,14 +927,27 @@ function newGame(){
     res:{food:25,water:25,wood:45,stone:15,metal:5,scrap:15,medicine:3,fuel:10,ammo:30},
     researchPts:0,researchDone:{},buildings:[],survivors:[],zombies:[],nodes:[],houses:[],lootSpots:[],
     wildSurvivors:[],effects:[],floaters:[],expeditions:[],reports:[],stats:{kills:0,gathered:0,built:0,recruited:0,missions:0,deaths:0},
-    raid:{active:false,spawned:0,total:0,timer:0},eventTimer:rand(120,200),autosave:30,objectiveIdx:0,
-    player:{x:CENTER+30,y:CENTER+90,r:15,hp:100,maxHp:100,stam:100,hunger:100,thirst:100,level:1,xp:0,
+    raid:{active:false,spawned:0,total:0,timer:0},eventTimer:rand(300,520),autosave:30,objectiveIdx:0,
+    player:{x:SPAWN_X,y:SPAWN_Y,vx:0,vy:0,r:15,hp:100,maxHp:100,stam:100,hunger:100,thirst:100,level:1,xp:0,
       melee:0,gun:1,weapon:'gun',angle:0,speed:185,attackCd:0,gatherCd:0,skills:{combat:1,gather:1,survival:1}},
-    cam:{x:CENTER,y:CENTER},buildMode:false,buildSel:null,selectedBuilding:null,panelTab:'overview',
+    cam:{x:SPAWN_X,y:SPAWN_Y},buildMode:false,buildSel:null,selectedBuilding:null,panelTab:'overview',
     flags:{tutorialSeen:false,victory:false},content:defaultContent()};
   genWorld();
   addReport('Day 1. You are alone at the camp. Gather, build, recruit — and survive the night.','');
   return G;
+}
+function placeHeroAtSpawn(){
+  if(!G||!G.player)return;
+  const p=G.player;
+  p.x=SPAWN_X;p.y=SPAWN_Y;p.vx=0;p.vy=0;p.angle=-Math.PI/2; // face the campfire
+  G.cam={x:SPAWN_X,y:SPAWN_Y};
+  if(typeof SIMPLE!=='undefined'){SIMPLE.target=null;SIMPLE.touchActive=false;SIMPLE.engaged=false;}
+  if(typeof MOBILE!=='undefined'&&MOBILE.move){
+    MOBILE.move.x=0;MOBILE.move.y=0;MOBILE.move.mag=0;MOBILE.move.sprint=false;MOBILE.move.id=null;
+    const k=document.getElementById('cornerJoyKnob');
+    if(k)k.style.transform='translate(-50%,-50%)';
+    const cj=document.getElementById('cornerJoy');if(cj)cj.classList.remove('active');}
+  if(typeof V3!=='undefined')V3.aim={x:SPAWN_X,y:SPAWN_Y-160};
 }
 function genWorld(){
   G.nodes=[];G.houses=[];G.lootSpots=[];G.wildSurvivors=[];
@@ -901,11 +955,11 @@ function genWorld(){
   function scatter(n,minD,type){let placed=0,guard=0;
     while(placed<n&&guard++<n*40){const x=rand(90,WORLD-90),y=rand(90,WORLD-90);
       if(!farFromCenter(x,y,minD))continue;
-      if(G.nodes.some(o=>dist(x,y,o.x,o.y)<46))continue;
+      if(G.nodes.some(o=>dist(x,y,o.x,o.y)<58))continue;
       const base={id:uid(),type,x,y,r:type==='tree'?17:15,hp:5,maxHp:5,seed:Math.random()*10};
       if(type==='bush'){base.hp=3;base.maxHp=3} if(type==='water'){base.hp=999;base.maxHp=999;base.r=26}
       G.nodes.push(base);placed++;}}
-  scatter(240,300,'tree');scatter(90,280,'rock');scatter(55,340,'scrap');scatter(45,260,'bush');scatter(7,420,'water');
+  scatter(132,390,'tree');scatter(74,320,'rock');scatter(48,360,'scrap');scatter(38,300,'bush');scatter(7,440,'water');
   // guaranteed starter nodes near camp
   [[-190,-60,'tree'],[-240,40,'tree'],[210,-120,'tree'],[260,60,'rock'],[-150,190,'bush'],[180,220,'scrap'],[-320,-180,'tree'],[340,-40,'tree']]
     .forEach(([dx,dy,t])=>G.nodes.push({id:uid(),type:t,x:CENTER+dx,y:CENTER+dy,r:t==='tree'?17:15,hp:t==='bush'?3:5,maxHp:t==='bush'?3:5,seed:Math.random()*10}));
@@ -923,7 +977,7 @@ function genWorld(){
   campSpots.forEach(([dx,dy])=>{const s=makeSurvivor(CENTER+dx+rand(-30,30),CENTER+dy+rand(-30,30));
     s.wild=true;G.wildSurvivors.push(s);});
   // ambient zombies
-  for(let i=0;i<26;i++)spawnZombie(true);
+  for(let i=0;i<44;i++)spawnZombie(true);
 }
 function makeSurvivor(x,y){
   const used=new Set((G?G.survivors:[]).concat(G?G.wildSurvivors:[]).map(s=>s.name));
@@ -1259,7 +1313,7 @@ function interactV1(){
     G.stats.gathered+=got;gainPlayerXP(3);
     floater(n.x,n.y-30,'+'+got+' '+RES_META[key][0],'#ffe9bb');
     if(n.type==='scrap'&&chance(.3)){addRes('metal',1);floater(n.x,n.y-52,'+1 🔩','#cfd6bd')}
-    if(n.hp<=0){n.respawnT=rand(90,160);floater(n.x,n.y-70,'Depleted','#9aa38a')}
+    if(n.hp<=0){n.respawnT=rand(240,420);floater(n.x,n.y-70,'Depleted','#9aa38a')}
     p.stam=Math.max(0,p.stam-2);
   }
   else if(it.kind==='recruit'){recruitSurvivor(it.obj)}
@@ -1300,7 +1354,7 @@ function updateZombies(dt){
   const p=G.player,rects=solidRectsFor(true);
   // ambient respawn
   const ambient=G.zombies.filter(z=>z.state==='wander').length;
-  if(ambient<24&&chance(dt*0.05))spawnZombie(true);
+  if(ambient<42&&chance(dt*0.16))spawnZombie(true);
   for(const z of G.zombies){
     if(z.dead)continue;
     if(z.flash>0)z.flash-=dt; if(z.slowT>0)z.slowT-=dt;
@@ -1546,7 +1600,7 @@ function doTripJob(s,dt){
       if(s.job==='Collector'&&trip.target.node){const n=trip.target.node;
         if(n.hp>0){n.hp-=2;const key={tree:'wood',rock:'stone',scrap:'scrap'}[n.type];
           trip.carry={[key]:Math.round(irand(4,7)*skill*prod)};
-          if(n.hp<=0)n.respawnT=rand(90,160);}}
+          if(n.hp<=0)n.respawnT=rand(240,420);}}
       else if(s.job==='Hunter'){trip.carry={food:Math.round(irand(4,9)*skill*prod)};
         if(chance(.25))trip.carry.scrap=irand(1,3);}
       else{const t=trip.target;
@@ -1657,7 +1711,7 @@ function updateEconomy(dt){
       else{G.res.water=0;toast('💧 The settlement is out of water!','bad');
         G.survivors.forEach(s=>s.morale=Math.max(0,s.morale-6));}}}
   // node respawn
-  for(const n of G.nodes)if(n.hp<=0&&n.type!=='water'){n.respawnT=(n.respawnT||60)-dt;
+  for(const n of G.nodes)if(n.hp<=0&&n.type!=='water'){n.respawnT=(n.respawnT||150)-dt;
     if(n.respawnT<=0)n.hp=n.maxHp}
 }
 function updateTime(dt){
@@ -1679,13 +1733,13 @@ function updateTime(dt){
   if(G.raid.active)updateRaid(dt);
   // random events
   G.eventTimer-=dt;
-  if(G.eventTimer<=0){G.eventTimer=rand(150,260);randomEvent();}
+  if(G.eventTimer<=0){G.eventTimer=rand(420,720);randomEvent();}
   // autosave
   G.autosave-=dt;if(G.autosave<=0){G.autosave=45;saveGame(false)}
 }
 function startRaid(){
   const pop=population(),nb=G.buildings.length;
-  let total=Math.round(5+G.day*3.5+pop*1.6+nb*0.35);
+  let total=Math.round(10+G.day*4.8+pop*2.1+nb*0.45);
   if(G.day%3===0)total=Math.round(total*1.45); // horde night
   G.raid={active:true,spawned:0,total,timer:0,dir:rand(0,Math.PI*2)};
   $('raidBanner').classList.remove('hidden');
@@ -1696,8 +1750,8 @@ function startRaid(){
 function updateRaid(dt){
   const r=G.raid;r.timer-=dt;
   if(r.spawned<r.total&&r.timer<=0){
-    r.timer=Math.max(.35,2.4-G.day*0.14);
-    const batch=Math.min(r.total-r.spawned,irand(1,3));
+    r.timer=Math.max(.28,1.8-G.day*0.1);
+    const batch=Math.min(r.total-r.spawned,irand(2,4));
     for(let i=0;i<batch;i++){
       const a=r.dir+rand(-0.85,0.85),d=rand(760,920);
       spawnZombie(false,{x:clamp(CENTER+Math.cos(a)*d,60,WORLD-60),y:clamp(CENTER+Math.sin(a)*d,60,WORLD-60)});
@@ -2159,7 +2213,7 @@ function toggleBuild(force){
       MOBILE.buildPoint={x:Math.round((G.player.x+Math.cos(G.player.angle)*150)/GRID)*GRID,
         y:Math.round((G.player.y+Math.sin(G.player.angle)*150)/GRID)*GRID};
       MOBILE.pan={x:0,y:0};
-      $('buildHint').textContent=MOBILE.mode==='simple'?'Pick a structure, then tap the ground to place it — the hero walks to the site.':MOBILE.mode==='cursor'?'Pick a structure, drag to move the cursor, tap to place it. Pinch to zoom; two-finger drag pans.':'Pick a structure, tap or drag on the ground to position it, then tap Build here. Pinch to zoom; two-finger drag pans.';
+      $('buildHint').textContent=MOBILE.mode==='joystick'?'Pick a structure, then tap the ground to place it.':MOBILE.mode==='simple'?'Pick a structure, then tap the ground to place it — the hero walks to the site.':MOBILE.mode==='cursor'?'Pick a structure, drag to move the cursor, tap to place it. Pinch to zoom; two-finger drag pans.':'Pick a structure, tap or drag on the ground to position it, then tap Build here. Pinch to zoom; two-finger drag pans.';
     }}
   else{G.buildSel=null;if(typeof MOBILE!=='undefined'){MOBILE.buildPoint=null;MOBILE.pan={x:0,y:0};}}
   try{if(typeof updateTouchVisibility==='function')updateTouchVisibility();}catch(e){}
@@ -2299,6 +2353,7 @@ function updateHUDV1(){
   const _seas=(typeof seasonOf==='function')?seasonOf(G.day):{icon:''};
   const _wx=(typeof V3!=='undefined')?({rain:' 🌧',storm:' ⛈',fog:' 🌫',overcast:' ☁'}[V3.weather]||''):'' ;
   $('clock').textContent=(isNight()?'🌙':'☀')+' Day '+G.day+' '+_seas.icon+_wx+' · '+String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
+  const _dp=$('dayProgressFill');if(_dp)_dp.style.width=(G.hour/24*100).toFixed(1)+'%';
   $('tierBadge').textContent=settlementTier().name;
   const p=G.player;
   $('pLevel').textContent='Lv '+p.level;
@@ -2551,7 +2606,7 @@ function panelDefense(){
   const destroyed=G.buildings.filter(b=>b.state==='destroyed');
   const strength=Math.round(guards.length*14+soldiers.length*20+towers.length*26+walls*2+gates*4+traps*6+
     Math.min(30,G.res.ammo/4));
-  const nextRaid=Math.round(5+(G.day+(isNight()?0:1))*3.5+population()*1.6+G.buildings.length*0.35);
+  const nextRaid=Math.round(10+(G.day+(isNight()?0:1))*4.8+population()*2.1+G.buildings.length*0.45);
   return '<div class="statGrid">'+
     '<div class="statBox"><b>'+strength+'</b><span>DEFENSE STRENGTH</span></div>'+
     '<div class="statBox"><b>~'+nextRaid+'</b><span>NEXT RAID SIZE</span></div>'+
@@ -2658,7 +2713,7 @@ function loadGameV1(){
       content:migrateContent(d.content)});
     UID=d.uid||1000;G.over=false;G.zombies=[];G.effects=[];G.floaters=[];
     G.cam={x:G.player.x,y:G.player.y};
-    for(let i=0;i<22;i++)spawnZombie(true);
+    for(let i=0;i<40;i++)spawnZombie(true);
     closeModal();beginPlay();
     toast('📂 Loaded — Day '+G.day+', population '+population()+'.','good');
     return true;
@@ -2711,7 +2766,7 @@ function distVol(x,y,max){const d=dist(x,y,G.player.x,G.player.y);
    All settlement/survival logic from the original build is preserved.
    ================================================================ */
 const V3={parts:[],corpses:[],props:[],shake:0,hitstop:0,hurt:0,hurtDir:0,flashT:0,
-  weather:'clear',weatherT:80,rainAmt:0,fogAmt:0,zoom:900,zoomT:900,
+  weather:'clear',weatherT:320,rainAmt:0,fogAmt:0,zoom:900,zoomT:900,
   muted:localStorage.getItem('ln-muted')==='1',vol:parseFloat(localStorage.getItem('ln-vol')||'0.8'),
   flashlight:false,reloadT:0,bloom:0,ambT:0,combo:0,comboT:0,bestCombo:0,energy:100,
   cds:{molotov:0,grenade:0,adrenaline:0,rally:0},adrenT:0,rallyT:0,fires:[],aim:{x:CENTER,y:CENTER},
@@ -3129,10 +3184,10 @@ function updatePlayer(dt){
   if(keys['w']||keys['arrowup'])my-=1; if(keys['s']||keys['arrowdown'])my+=1;
   if(keys['a']||keys['arrowleft'])mx-=1; if(keys['d']||keys['arrowright'])mx+=1;
   const kbMove=(mx!==0||my!==0);
-  const brain=(typeof simpleBrain==='function'&&isSimple()&&!kbMove)?simpleBrain(dt):null;
-  if(brain){mx=brain.mx;my=brain.my;}
+  const brain=(typeof simpleBrain==='function'&&isAutoMode())?simpleBrain(dt):null;
+  if(brain&&!kbMove){mx=brain.mx;my=brain.my;} // keyboard always wins; brain still auto-attacks
   const touchOn=typeof MOBILE!=='undefined'&&MOBILE.enabled;
-  if(touchOn){mx+=MOBILE.move.x;my+=MOBILE.move.y;}
+  if(touchOn||isJoystick()){mx+=MOBILE.move.x;my+=MOBILE.move.y;}
   let cursorMoveDist=0;
   if(touchOn&&MOBILE.mode==='cursor'&&MOBILE.cursorMoveHeld&&V3.aim){
     const dx=V3.aim.x-p.x,dy=V3.aim.y-p.y;cursorMoveDist=Math.hypot(dx,dy);
@@ -3142,13 +3197,13 @@ function updatePlayer(dt){
   const moving=inputMag>0.12;
   const sneak=((keys['c']||keys['control'])||(touchOn&&MOBILE.sneak))&&moving;
   p.sneaking=sneak;
-  const sprint=(keys['shift']||(brain&&brain.sprint)||(touchOn&&(MOBILE.move.sprint||(MOBILE.cursorMoveHeld&&cursorMoveDist>320))))&&p.stam>1&&moving&&!sneak;
+  const sprint=(keys['shift']||(brain&&brain.sprint)||((touchOn||isJoystick())&&(MOBILE.move.sprint||(MOBILE.cursorMoveHeld&&cursorMoveDist>320))))&&p.stam>1&&moving&&!sneak;
   p.sprinting=sprint;
   let maxSp=p.speed*(sprint?1.55:1)*(sneak?0.46:1)*(V3.adrenT>0?1.45:1)
     *(perkIs('athlete')?1.13:1)*(p.hunger<=0||p.thirst<=0?0.72:1);
-  if(touchOn&&!keys['w']&&!keys['a']&&!keys['s']&&!keys['d'])
+  if((touchOn||isJoystick())&&!kbMove)
     maxSp*=0.38+0.62*inputMag; // analog stick speed
-  if(brain)maxSp*=clamp(brain.dist/300,0.3,1); // arrival slowdown
+  if(brain&&isSimple())maxSp*=clamp(brain.dist/300,0.3,1); // arrival slowdown
   if(lowHpSlow(p))maxSp*=0.82;
   if(moving){const l=Math.hypot(mx,my);mx/=l;my/=l;
     const acc=sprint?1500:1150;
@@ -3158,12 +3213,15 @@ function updatePlayer(dt){
     p.walkT=(p.walkT||0)+dt*(sprint?12.5:sneak?5:8.5);
     if(sprint){p.stam=Math.max(0,p.stam-16*(perkIs('athlete')?0.7:1)*dt);
       if(chance(dt*7))dust3(p.x-Math.sign(p.vx)*10,p.y+12,1);}
-  }else{const fr=Math.exp(-9*dt);p.vx*=fr;p.vy*=fr;
+  }else{const fr=Math.exp(-14*dt);p.vx*=fr;p.vy*=fr;
+    if(Math.hypot(p.vx,p.vy)<5){p.vx=0;p.vy=0;} // released = full stop, idle
     p.stam=Math.min(100,p.stam+13*dt);}
   if(!sprint&&moving)p.stam=Math.min(100,p.stam+6*dt);
   p.x+=p.vx*dt;p.y+=p.vy*dt;
   collideCircle(p,solidRectsFor(false));
-  p.angle=(brain&&brain.face!==null)?brain.face:angleTo(p.x,p.y,V3.aim.x,V3.aim.y);
+  p.angle=(brain&&brain.face!==null&&brain.face!==undefined)?brain.face:
+    isJoystick()?(moving?Math.atan2(my,mx):p.angle)
+    :angleTo(p.x,p.y,V3.aim.x,V3.aim.y);
   p.attackCd-=dt;p.gatherCd-=dt;if(p.flash>0)p.flash-=dt;
   if(p.swingT>0)p.swingT-=dt;
   V3.bloom=Math.max(0,V3.bloom-dt*0.16);
@@ -3172,7 +3230,7 @@ function updatePlayer(dt){
       const take=Math.min(need,G.res.ammo);p.mag+=take;G.res.ammo-=take;updateHUD();}}
   const w=curWeapon();
   if(brain&&brain.attack&&p.attackCd<=0)playerAttack();
-  else if((mouse.down||(touchOn&&MOBILE.fire))&&p.attackCd<=0&&(w.auto||w.kind==='melee'||V3.mouseEdge||(touchOn&&MOBILE.fire)))playerAttack();
+  else if(!isJoystick()&&(mouse.down||(touchOn&&MOBILE.fire))&&p.attackCd<=0&&(w.auto||w.kind==='melee'||V3.mouseEdge||(touchOn&&MOBILE.fire)))playerAttack();
   // footstep dust + soft steps while running
   if(moving&&typeof SIMPLE!=='undefined'){SIMPLE.stepT-=dt;
     if(SIMPLE.stepT<=0){SIMPLE.stepT=sprint?0.27:0.38;
@@ -3188,7 +3246,8 @@ function updatePlayer(dt){
   const look=0.16;
   if(touchOn&&!G.buildMode){MOBILE.pan.x*=Math.exp(-5*dt);MOBILE.pan.y*=Math.exp(-5*dt);}
   const panX=touchOn?MOBILE.pan.x:0,panY=touchOn?MOBILE.pan.y:0;
-  const tx=p.x+(V3.aim.x-p.x)*look+panX,ty=p.y+(V3.aim.y-p.y)*look+panY;
+  const tx=isJoystick()?p.x+panX:p.x+(V3.aim.x-p.x)*look+panX;
+  const ty=isJoystick()?p.y+panY:p.y+(V3.aim.y-p.y)*look+panY;
   const k=1-Math.pow(0.0022,dt);
   G.cam.x=lerp(G.cam.x,clamp(tx,0,WORLD),k);
   G.cam.y=lerp(G.cam.y,clamp(ty,0,WORLD),k);
@@ -3201,7 +3260,7 @@ function updatePlayer(dt){
 function updateZombies(dt){
   const p=G.player,rects=solidRectsFor(true);
   const ambient=G.zombies.filter(z=>z.state==='wander').length;
-  if(ambient<24&&chance(dt*0.05))spawnZombie(true);
+  if(ambient<42&&chance(dt*0.16))spawnZombie(true);
   // separation pass
   const zs=G.zombies;
   for(let i=0;i<zs.length;i++){const a=zs[i];if(a.dead)continue;
@@ -3487,13 +3546,13 @@ function togglePause(force){
         q[0].toUpperCase()+q.slice(1)+(q==='auto'?' (recommended)':'')+'</option>').join('')+'</select>'+
       '<label class="edLabel">🎮 Control mode</label>'+
       '<select id="touchSel" style="width:100%" onchange="setTouchControls(this.value)">'+
-      [['simple','Simple — move cursor, hero acts alone (recommended)'],['cursor','Cursor (manual)'],['twin','Twin-stick'],['off','Off / keyboard+mouse']].map(([q,label])=>'<option value="'+q+'"'+(MOBILE.setting===q?' selected':'')+'>'+label+'</option>').join('')+'</select>'+
+      [['joystick','Joystick — corner ring moves, hero acts alone (recommended)'],['simple','Simple cursor — hero follows cursor'],['cursor','Cursor (manual)'],['twin','Twin-stick'],['off','Off / keyboard+mouse']].map(([q,label])=>'<option value="'+q+'"'+(MOBILE.setting===q?' selected':'')+'>'+label+'</option>').join('')+'</select>'+
       '<div class="rowFlex" style="margin:10px 0">'+
       '<button class="btn" onclick="setMuted(!V3.muted)">'+(V3.muted?'🔊 Unmute':'🔇 Mute')+' (N)</button>'+
       '<button class="btn" onclick="closeModal();openEditor(false)">🧬 Character Editor</button>'+
       '<button class="btn" onclick="toggleFullscreen()">⛶ Fullscreen</button>'+
       '<button class="btn" onclick="saveGame(true)">💾 Save</button></div>'+
-      '<p class="muted">🎮 Simple mode: just move the cursor (mouse or finger) — the hero follows, chops, shoots, loots and uses abilities automatically. Tap a place to walk there. Cursor and Twin-stick manual modes are available above.</p>'+
+      '<p class="muted">🕹 Joystick mode: drag the ring in the bottom-left corner — the hero moves that way and stops when you release. Chopping, shooting, looting and abilities are automatic. WASD also moves. Simple cursor and manual modes are available above.</p>'+
       '<div class="keys"><kbd>W A S D</kbd><span>Move · Mouse aim · Click attack</span>'+
       '<kbd>Shift</kbd><span>Sprint</span><kbd>C</kbd><span>Sneak (harder to detect)</span>'+
       '<kbd>1 / 2 / Q / Tab</kbd><span>Melee / ranged / swap / cycle weapons</span>'+
@@ -3515,13 +3574,13 @@ function showStartScreen(){
     'send expeditions — and when darkness falls, defend the settlement against the horde. '+
     'Unlock an arsenal from Glock to AK-117 and unleash special abilities.</p>'+
     '<div class="keys">'+
-    '<kbd>🖱 Mouse</kbd><span>Move cursor — hero follows & acts alone · <b>Wheel</b> zoom · WASD still works</span>'+
+    '<kbd>🕹 Joystick</kbd><span>Drag the corner ring to move · release to stop · hero acts alone · WASD works too</span>'+
     '<kbd>E</kbd><span>Gather, search, recruit</span><kbd>Shift / C</kbd><span>Sprint / sneak</span>'+
     '<kbd>1 2 Q Tab</kbd><span>Weapons</span><kbd>R</kbd><span>Reload</span><kbd>L</kbd><span>Flashlight</span>'+
     '<kbd>3 4 5 6</kbd><span>Molotov · Grenade · Adrenaline · Rally</span>'+
     '<kbd>B M X</kbd><span>Build · Settlement · Expeditions</span>'+
-    '<kbd>🎮 Simple</kbd><span>Move mouse / drag finger — hero follows, chops, shoots & loots automatically</span>'+
-    '<kbd>📱 Touch</kbd><span>Tap = walk there · pinch zoom · BUILD / MENU buttons</span></div>'+
+    '<kbd>🎮 Auto</kbd><span>Walk near a tree / zombie / loot — hero chops, shoots & loots automatically</span>'+
+    '<kbd>📱 Touch</kbd><span>Corner joystick · pinch zoom · BUILD / MENU buttons</span></div>'+
     (hasSave?'<button class="bigBtn" onclick="continueGame()">▶ Continue Settlement</button>':'')+
     '<button class="bigBtn'+(hasSave?' alt':'')+'" onclick="startNewGame()">🧬 New Game — Create Character</button>'+
     '<p class="muted" style="text-align:center">Autosaves to this browser. Sound on recommended 🔊</p>');
@@ -3531,6 +3590,7 @@ function startNewGame(){
   openEditor(true);
 }
 function beginPlay(){
+  placeHeroAtSpawn(); // same clear camp start on New Game and Continue
   beginPlayV1();migratePlayer();resetV3World();
   $('pName').textContent=G.player.look.name||'You';
   $('abilityBar').classList.remove('hidden');
@@ -3592,7 +3652,7 @@ function updateV3(dt){
   V3.fires=V3.fires.filter(f=>f.t>0);
   // weather
   V3.weatherT-=dt;
-  if(V3.weatherT<=0){V3.weatherT=rand(85,170);
+  if(V3.weatherT<=0){V3.weatherT=rand(300,520);
     const night=isNight();
     V3.weather=pick(night?['clear','clear','fog','rain','storm']:['clear','clear','clear','overcast','rain','fog','storm']);
     if(V3.weather==='rain')toast('🌧 Rain rolls over the settlement…');
@@ -3894,7 +3954,7 @@ function initThree(){
     try{applyQuality();}catch(e){}});
 }
 function buildGround(){
-  const seg=150,size=WORLD+900;
+  const seg=110,size=WORLD+900;
   const geo=new THREE.PlaneGeometry(size,size,seg,seg);
   geo.rotateX(-Math.PI/2);
   const pos=geo.attributes.position,colors=[];
@@ -3950,17 +4010,17 @@ function buildDecor(){
   const rnd=mulberry(1337);
   // grass tufts (instanced crossed cones)
   const tuftGeo=new THREE.ConeGeometry(7,20,5);
-  const tufts=new THREE.InstancedMesh(tuftGeo,std(0x63c74d),850);
+  const tufts=new THREE.InstancedMesh(tuftGeo,std(0x63c74d),480);
   const dummy=new THREE.Object3D();let ti=0;
-  for(let i=0;i<850;i++){const x=60+rnd()*(WORLD-120),z=60+rnd()*(WORLD-120);
+  for(let i=0;i<480;i++){const x=60+rnd()*(WORLD-120),z=60+rnd()*(WORLD-120);
     if(dist(x,z,CENTER,CENTER)<BUILD_RADIUS-90&&rnd()<0.75)continue;
     dummy.position.set(x,8,z);dummy.rotation.set(rand(-.14,.14),rand(0,6.28),rand(-.14,.14));
     const s=rand(0.7,1.7);dummy.scale.set(s,s*rand(0.8,1.4),s);dummy.updateMatrix();
     tufts.setMatrixAt(ti++,dummy.matrix);}
   tufts.count=ti;tufts.receiveShadow=true;decorGroup.add(tufts);
   // scattered stones
-  const stones=new THREE.InstancedMesh(new THREE.SphereGeometry(7,14,10),MAT.rock,320);
-  let si=0;for(let i=0;i<320;i++){const x=60+rnd()*(WORLD-120),z=60+rnd()*(WORLD-120);
+  const stones=new THREE.InstancedMesh(new THREE.SphereGeometry(7,10,8),MAT.rock,190);
+  let si=0;for(let i=0;i<190;i++){const x=60+rnd()*(WORLD-120),z=60+rnd()*(WORLD-120);
     dummy.position.set(x,2.5,z);dummy.rotation.set(rnd()*3,rnd()*3,rnd()*3);
     const s=rand(0.4,1.6);dummy.scale.set(s,s*0.65,s);dummy.updateMatrix();
     stones.setMatrixAt(si++,dummy.matrix);}
@@ -3985,11 +4045,11 @@ function buildDecor(){
     const m=new THREE.InstancedMesh(geo,mat,count);
     m.receiveShadow=true;m.castShadow=!!shadow;m.name='detailProps';
     m.userData.fullCount=count;decorGroup.add(m);return m;};
-  const flowerStem=detailMesh(new THREE.CylinderGeometry(.55,.8,13,5),std(0x4d7438),300,false);
+  const flowerStem=detailMesh(new THREE.CylinderGeometry(.55,.8,13,5),std(0x4d7438),180,false);
   const flowerHead=detailMesh(new THREE.SphereGeometry(3.1,9,7),
-    std(0xffffff,{smooth:true,roughness:.62}),300,false);
+    std(0xffffff,{smooth:true,roughness:.62}),180,false);
   const flowerCols=[0xffd23a,0xff7ac4,0xffffff,0x9a7aff,0xff7a66,0x4dd8ff];
-  for(let i=0;i<300;i++){
+  for(let i=0;i<180;i++){
     let x=70+rnd()*(WORLD-140),z=70+rnd()*(WORLD-140);
     if(dist(x,z,CENTER,CENTER)<300){x+=rand(-420,420);z+=rand(-420,420);}
     const sc=rand(.72,1.35);
@@ -3999,18 +4059,18 @@ function buildDecor(){
     flowerHead.setMatrixAt(i,dummy.matrix);
     flowerHead.setColorAt(i,new THREE.Color(flowerCols[i%flowerCols.length]).convertSRGBToLinear());
   }
-  const logs=detailMesh(new THREE.CylinderGeometry(7,9,72,11),MAT.trunk,84,true);
-  for(let i=0;i<84;i++){
+  const logs=detailMesh(new THREE.CylinderGeometry(7,9,72,9),MAT.trunk,52,true);
+  for(let i=0;i<52;i++){
     let x=90+rnd()*(WORLD-180),z=90+rnd()*(WORLD-180);
     if(dist(x,z,CENTER,CENTER)<380){x+=rand(-520,520);z+=rand(-520,520);}
     dummy.position.set(x,7,z);dummy.rotation.set(0,rnd()*6.28,Math.PI/2+rand(-.06,.06));
     const sc=rand(.65,1.35);dummy.scale.set(sc,rand(.7,1.25),sc);dummy.updateMatrix();
     logs.setMatrixAt(i,dummy.matrix);
   }
-  const stumps=detailMesh(new THREE.CylinderGeometry(13,16,17,13),MAT.trunk,96,true);
+  const stumps=detailMesh(new THREE.CylinderGeometry(13,16,17,11),MAT.trunk,60,true);
   const stumpTops=detailMesh(new THREE.CylinderGeometry(12.4,12.4,2,13),
-    std(0xc7a878,{map:TEX.wood,bumpMap:TEX.wood,bumpScale:.5}),96,false);
-  for(let i=0;i<96;i++){
+    std(0xc7a878,{map:TEX.wood,bumpMap:TEX.wood,bumpScale:.5}),60,false);
+  for(let i=0;i<60;i++){
     let x=80+rnd()*(WORLD-160),z=80+rnd()*(WORLD-160);
     if(dist(x,z,CENTER,CENTER)<330){x+=rand(-460,460);z+=rand(-460,460);}
     const sc=rand(.65,1.3);
@@ -4018,8 +4078,8 @@ function buildDecor(){
     dummy.scale.set(sc,sc,sc);dummy.updateMatrix();stumps.setMatrixAt(i,dummy.matrix);
     dummy.position.y=17.4*sc;dummy.updateMatrix();stumpTops.setMatrixAt(i,dummy.matrix);
   }
-  const pebbles=detailMesh(new THREE.SphereGeometry(4.6,11,8),MAT.rock,620,false);
-  for(let i=0;i<620;i++){
+  const pebbles=detailMesh(new THREE.SphereGeometry(4.6,8,6),MAT.rock,340,false);
+  for(let i=0;i<340;i++){
     const x=50+rnd()*(WORLD-100),z=50+rnd()*(WORLD-100),sc=rand(.35,1.25);
     dummy.position.set(x,1.8*sc,z);dummy.rotation.set(rnd()*3,rnd()*3,rnd()*3);
     dummy.scale.set(sc,sc*.58,sc);dummy.updateMatrix();pebbles.setMatrixAt(i,dummy.matrix);
@@ -4331,6 +4391,8 @@ function syncBuildings(){
       m=makeBuildingMesh(b);buildingMeshes.set(b.id,m);scene.add(m);
     }
     m.position.set(b.x,0,b.y);
+    m.visible=dist(b.x,b.y,G.cam.x,G.cam.y)<1550;
+    if(!m.visible)continue;
     const blink=m.getObjectByName('blink');
     if(blink)blink.visible=Math.sin(G.time*4+b.id)>0;
     const flag=m.getObjectByName('flag');
@@ -4339,6 +4401,8 @@ function syncBuildings(){
     if(th)th.rotation.y=-(b.aimA||0)+Math.PI/2;
   }
   for(const [id,m] of buildingMeshes)if(!seen.has(id)){scene.remove(m);buildingMeshes.delete(id)}
+  if(houseGroup&&V3.frame%10===0)for(const g of houseGroup.children)
+    g.visible=dist(g.position.x,g.position.z,G.cam.x,G.cam.y)<1500;
   // selection ring
   let ring=scene.getObjectByName('selRing');
   if(G.selectedBuilding){const b=G.selectedBuilding;
@@ -4925,7 +4989,7 @@ function syncZombies(){
 let partPoints,partData=[];
 function initParticles3(){
   const geo=new THREE.BufferGeometry();
-  const N=900;
+  const N=420;
   geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(N*3),3));
   geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(N*3),3));
   const mat=new THREE.PointsMaterial({size:3.1,vertexColors:true,transparent:true,
@@ -5140,15 +5204,17 @@ function syncCharacters(dt){
     if(!m){m=makeCharacterModel({sprite:'hooded',hat:'hood',pack:true,tint:null},null,s.id);
       charMeshes.set('wild'+s.id,m);scene.add(m);}
     m.position.set(s.x,0,s.y);m.rotation.y=-s.angle+Math.PI/2;
-    setModelWeapon(m,'pipe');animateModel(m,s,dt,false);}
+    m.visible=dist(s.x,s.y,G.cam.x,G.cam.y)<1250;
+    if(m.visible){setModelWeapon(m,'pipe');animateModel(m,s,dt,false);}}
   for(const s of G.survivors){
     if(s.away||s.dead)continue;seen.add(s.id);
     let m=charMeshes.get(s.id);
     if(!m){const look={sprite:JOB_HERO[s.job]||'hooded',hat:null,pack:true,tint:null};
       m=makeCharacterModel(look,s.job,s.id);charMeshes.set(s.id,m);scene.add(m);}
     m.position.set(s.x,0,s.y);m.rotation.y=-s.angle+Math.PI/2;
-    survivorWeapon(s);setModelWeapon(m,s.weaponId);
-    animateModel(m,s,dt,false);
+    m.visible=dist(s.x,s.y,G.cam.x,G.cam.y)<1250;
+    if(m.visible){survivorWeapon(s);setModelWeapon(m,s.weaponId);
+      animateModel(m,s,dt,false);}
   }
   for(const [id,m] of charMeshes)if(!seen.has(id)){scene.remove(m);charMeshes.delete(id)}
 }
@@ -5283,7 +5349,8 @@ function initGuideCircle(){
 function guideTargetPoint(){
   if(!G||!G.started||G.over||G.paused||modalOpen()||panelOpen||G.buildMode)return null;
   const p=G.player;if(!p)return null;
-  const mode=(typeof MOBILE!=='undefined'&&MOBILE.setting)||'simple';
+  const mode=(typeof MOBILE!=='undefined'&&MOBILE.setting)||'joystick';
+  if(mode==='joystick')return null; // Modi: no direction circle on the map
   if(mode==='simple'){
     if(SIMPLE.target&&!SIMPLE.touchActive)
       return{x:SIMPLE.target.x,y:SIMPLE.target.y,arrived:false};
@@ -5308,6 +5375,8 @@ function updateGuideCircle(dt){
   initGuideCircle();if(!guideCircle)return;
   const target=guideTargetPoint();
   const p=G&&G.player;
+  if(typeof isJoystick==='function'&&isJoystick()){
+    GUIDE.opacity=0;GUIDE.visible=false;guideCircle.visible=false;return;}
   if(!target||!p){
     GUIDE.opacity=Math.max(0,GUIDE.opacity-dt*3.2);
     guideCircle.visible=GUIDE.opacity>0.02;GUIDE.visible=guideCircle.visible;
@@ -5458,7 +5527,7 @@ function resetV3World(){
   for(const[,m] of buildingMeshes)scene.remove(m);buildingMeshes.clear();
   for(const[,m] of charMeshes)scene.remove(m);charMeshes.clear();
   for(const[,m] of lootMeshes)scene.remove(m);lootMeshes.clear();
-  V3.corpses=[];V3.fires=[];V3.combo=0;V3.energy=100;V3.weather='clear';V3.weatherT=90;
+  V3.corpses=[];V3.fires=[];V3.combo=0;V3.energy=100;V3.weather='clear';V3.weatherT=340;
   partData=[];
   if(V3.decals){V3.decals.forEach(m=>scene.remove(m));V3.decals=[];}
   buildGroundRefresh();buildDecor();buildProps();buildHouses();
@@ -5493,7 +5562,8 @@ function draw(){
   syncBuildings();syncNodes();syncCharacters(dt);syncZombies();syncLoot();
   syncFx();syncParticles3();updateLighting(dt);
   renderer.render(scene,camera);
-  syncLabels();drawMinimap();
+  if(V3.frame%6===0)syncLabels();
+  if(V3.frame%12===0&&!minimap.classList.contains('hidden'))drawMinimap();
 }
 
 
@@ -5503,9 +5573,14 @@ function draw(){
    ================================================================ */
 const MOBILE={
   enabled:false,
-  setting:(()=>{const v=localStorage.getItem('ln-control-mode');
-    return ['simple','cursor','twin','off'].includes(v)?v:'simple';})(),
-  mode:'simple',
+  setting:(()=>{ // v2.2: corner joystick becomes the default once, for everyone
+    if(localStorage.getItem('ln-control-v22')!=='1'){
+      localStorage.setItem('ln-control-v22','1');
+      localStorage.setItem('ln-control-mode','joystick');
+      return 'joystick';}
+    const v=localStorage.getItem('ln-control-mode');
+    return ['joystick','simple','cursor','twin','off'].includes(v)?v:'joystick';})(),
+  mode:'joystick',
   qualitySetting:localStorage.getItem('ln-quality')||'auto',
   quality:'high',dynamicScale:1,shadowEvery:2,particleCap:880,particleScale:1,
   move:{x:0,y:0,mag:0,sprint:false,id:null},
@@ -5526,12 +5601,14 @@ function isTouchDevice(){
     navigator.maxTouchPoints>0||'ontouchstart' in window;
 }
 function refreshTouchMode(){
-  if(MOBILE.setting==='auto'||MOBILE.setting==='on')MOBILE.setting='simple';
-  if(!['simple','cursor','twin','off'].includes(MOBILE.setting))MOBILE.setting='simple';
+  if(MOBILE.setting==='auto'||MOBILE.setting==='on')MOBILE.setting='joystick';
+  if(!['joystick','simple','cursor','twin','off'].includes(MOBILE.setting))MOBILE.setting='joystick';
   MOBILE.mode=MOBILE.setting;
-  MOBILE.enabled=MOBILE.setting!=='off'&&isTouchDevice();
-  document.body.classList.toggle('touch-mode',MOBILE.enabled);
-  document.body.classList.toggle('simple-mode',MOBILE.setting==='simple');
+  // corner joystick also works with a mouse on desktop
+  MOBILE.enabled=MOBILE.setting!=='off'&&(isTouchDevice()||MOBILE.setting==='joystick');
+  document.body.classList.toggle('touch-mode',MOBILE.enabled&&isTouchDevice());
+  document.body.classList.toggle('simple-mode',MOBILE.setting==='simple'||MOBILE.setting==='joystick');
+  document.body.classList.toggle('joystick-mode',MOBILE.setting==='joystick');
   document.body.classList.toggle('cursor-mode',MOBILE.enabled&&MOBILE.mode==='cursor');
   document.body.classList.toggle('twin-mode',MOBILE.enabled&&MOBILE.mode==='twin');
   if(!MOBILE.enabled||MOBILE.mode!=='cursor'){
@@ -5541,7 +5618,8 @@ function refreshTouchMode(){
   if(!MOBILE.enabled||MOBILE.mode!=='twin'){
     MOBILE.aim.active=false;MOBILE.aim.mag=0;MOBILE.fire=false;
   }
-  if(!MOBILE.enabled){resetTouchSticks();}
+  if(!MOBILE.enabled||MOBILE.mode==='joystick'){
+    if(MOBILE.mode!=='twin'&&MOBILE.mode!=='cursor')resetTouchSticks();}
   if(MOBILE.enabled&&(MOBILE.mode==='cursor'||MOBILE.mode==='simple')){
     clampCursor();mouse.x=MOBILE.cursor.x;mouse.y=MOBILE.cursor.y;
   }
@@ -5550,15 +5628,17 @@ function refreshTouchMode(){
   if(typeof updateCursorVisual==='function')updateCursorVisual();
 }
 function setTouchControls(v){
-  if(v==='auto'||v==='on')v='simple';
-  if(!['simple','cursor','twin','off'].includes(v))v='simple';
+  if(v==='auto'||v==='on')v='joystick';
+  if(!['joystick','simple','cursor','twin','off'].includes(v))v='joystick';
+  localStorage.setItem('ln-control-v22','1');
   MOBILE.setting=v;
   localStorage.setItem('ln-control-mode',v);
   localStorage.setItem('ln-touch-mode',v);
   localStorage.setItem('ln-touch',v==='off'?'off':'on');
   if(typeof SIMPLE!=='undefined'){SIMPLE.target=null;SIMPLE.touchActive=false;}
   refreshTouchMode();
-  toast('🎮 Control mode: '+(v==='simple'?'Simple — hero acts automatically':
+  toast('🎮 Control mode: '+(v==='joystick'?'Joystick — corner ring moves, hero acts automatically':
+    v==='simple'?'Simple cursor — hero acts automatically':
     v==='cursor'?'Cursor':v==='twin'?'Twin-stick':'Off'));
 }
 function modalOpen(){return !!$('modalHost').children.length;}
@@ -5570,6 +5650,8 @@ function updateTouchVisibility(){
   document.body.classList.toggle('panel-open',!!panelOpen);
   document.body.classList.toggle('modal-open',modalOpen());
   document.body.classList.toggle('building',!!(G&&G.buildMode));
+  const cj=$('cornerJoy');
+  if(cj)cj.classList.toggle('hidden',!(MOBILE.setting==='joystick'&&playing&&!G.buildMode));
   const bt=$('buildTouch');
   if(bt)bt.classList.toggle('hidden',!(MOBILE.enabled&&playing&&G.buildMode));
   if(rh){
@@ -5648,7 +5730,7 @@ function setupJoystick(id,kind){
     else{MOBILE.aim.mag=0;MOBILE.aim.active=false;MOBILE.fire=false;}
   }
   el.addEventListener('pointerdown',e=>{
-    if(!MOBILE.enabled||MOBILE.mode==='simple'||(kind==='aim'&&MOBILE.mode==='cursor'))return;
+    if(!MOBILE.enabled||MOBILE.mode==='simple'||MOBILE.mode==='joystick'||(kind==='aim'&&MOBILE.mode==='cursor'))return;
     e.preventDefault();e.stopPropagation();initAudio();
     MOBILE.suppressMouseUntil=Date.now()+700;
     const st=kind==='move'?MOBILE.move:MOBILE.aim;
@@ -5720,15 +5802,15 @@ function toggleFullscreen(){
 }
 function qualityProfile(name){
   const touch=isTouchDevice();
-  if(name==='low')return{pr:1.25,shadow:512,shadowEvery:5,particles:90,particleScale:0.28,rain:180,detail:0.32};
-  if(name==='medium')return{pr:1.85,shadow:1024,shadowEvery:3,particles:180,particleScale:0.45,rain:420,detail:0.62};
-  return{pr:touch?2.5:2,shadow:2048,shadowEvery:2,particles:300,particleScale:0.65,rain:760,detail:1};
+  if(name==='low')return{pr:1,shadow:512,shadowEvery:6,particles:60,particleScale:0.22,rain:120,detail:0.25};
+  if(name==='medium')return{pr:1.5,shadow:768,shadowEvery:4,particles:130,particleScale:0.38,rain:300,detail:0.5};
+  return{pr:touch?2:1.75,shadow:1536,shadowEvery:3,particles:220,particleScale:0.5,rain:520,detail:0.8};
 }
 function effectiveQuality(){
   if(MOBILE.qualitySetting!=='auto')return MOBILE.qualitySetting;
-  const cores=navigator.hardwareConcurrency||4;
-  const mem=navigator.deviceMemory||4;
-  if(isTouchDevice()&&(cores<=4||mem<=3))return'medium';
+  // Auto on phones starts at Medium and lets dynamic resolution do the rest —
+  // a smooth frame rate matters more than the last detail tier.
+  if(isTouchDevice())return'medium';
   return'high';
 }
 function applyQuality(){
@@ -5748,7 +5830,7 @@ function applyQuality(){
       sunLight.shadow.mapSize.set(size,size);
       if(sunLight.shadow.map){sunLight.shadow.map.dispose();sunLight.shadow.map=null;}
     }
-    const bound=MOBILE.quality==='low'?520:620;
+    const bound=MOBILE.quality==='low'?460:540;
     const sc=sunLight.shadow.camera;
     sc.left=-bound;sc.right=bound;sc.top=bound;sc.bottom=-bound;
     sc.updateProjectionMatrix();
@@ -6104,7 +6186,49 @@ function setupCursorControls(){
   window.addEventListener('pointerup',end,{capture:true,passive:false});
   window.addEventListener('pointercancel',end,{capture:true,passive:false});
 }
+function setupCornerJoystick(){
+  const el=$('cornerJoy'),knob=$('cornerJoyKnob');
+  if(!el||!knob||el._bound)return;el._bound=true;
+  const R=46;
+  const setFromEvent=e=>{
+    const r=el.getBoundingClientRect();
+    let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+    const len=Math.hypot(dx,dy);
+    if(len>R){dx*=R/len;dy*=R/len;}
+    knob.style.transform='translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px))';
+    const mag=Math.min(1,Math.hypot(dx,dy)/R),dead=0.12;
+    const scaled=mag<=dead?0:(mag-dead)/(1-dead);
+    const cl=Math.max(1,Math.hypot(dx,dy));
+    MOBILE.move.x=(dx/cl)*scaled;MOBILE.move.y=(dy/cl)*scaled;
+    MOBILE.move.mag=scaled;MOBILE.move.sprint=mag>0.86;
+  };
+  const end=e=>{
+    if(MOBILE.move.id!==e.pointerId)return;
+    MOBILE.move.id=null;MOBILE.move.x=0;MOBILE.move.y=0;
+    MOBILE.move.mag=0;MOBILE.move.sprint=false;
+    el.classList.remove('active');
+    knob.style.transform='translate(-50%,-50%)';
+  };
+  el.addEventListener('pointerdown',e=>{
+    if(MOBILE.setting!=='joystick'||!G||!G.started||G.paused||G.over||
+       panelOpen||modalOpen()||G.buildMode)return;
+    e.preventDefault();e.stopPropagation();initAudio();
+    MOBILE.suppressMouseUntil=Date.now()+700;
+    MOBILE.move.id=e.pointerId;el.classList.add('active');
+    try{el.setPointerCapture(e.pointerId);}catch(err){}
+    setFromEvent(e);
+  },{passive:false});
+  el.addEventListener('pointermove',e=>{
+    if(MOBILE.move.id!==e.pointerId)return;
+    e.preventDefault();e.stopPropagation();setFromEvent(e);
+  },{passive:false});
+  el.addEventListener('pointerup',end);
+  el.addEventListener('pointercancel',end);
+  el.addEventListener('lostpointercapture',end);
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+}
 function setupMobileControls(){
+  setupCornerJoystick();
   if(typeof setupSimpleControls==='function')setupSimpleControls();
   setupCursorControls();
   setupJoystick('joyMove','move');
@@ -6235,12 +6359,12 @@ function setupMobileControls(){
     if(TEST_MODE||MOBILE.qualitySetting!=='auto'||!G||!G.started||G.paused||
        document.hidden||!renderer)return;
     let next=MOBILE.dynamicScale;
-    if(V3.fps<27)next=Math.max(0.65,next-0.12);
-    else if(V3.fps>56)next=Math.min(1,next+0.06);
+    if(V3.fps<34)next=Math.max(0.55,next-0.16);
+    else if(V3.fps>57)next=Math.min(1,next+0.04);
     if(Math.abs(next-MOBILE.dynamicScale)>0.001){
       MOBILE.dynamicScale=next;applyQuality();
     }
-  },1800);
+  },1200);
   refreshTouchMode();
   applyQuality();
 }
@@ -6258,9 +6382,11 @@ const SIMPLE={target:null,touchActive:false,pointers:new Map(),pinch:null,
   equipCd:0,houseCd:0,stepT:0,tutorialShown:false,engaged:false};
 window.__LN_SIMPLE=SIMPLE;
 function lowHpSlow(p){return p&&p.maxHp&&p.hp/p.maxHp<0.3}
-function controlMode(){return (typeof MOBILE!=='undefined'&&MOBILE.setting)||'simple'}
+function controlMode(){return (typeof MOBILE!=='undefined'&&MOBILE.setting)||'joystick'}
 function isSimple(){return controlMode()==='simple'}
-function simpleActive(){return isSimple()&&!!(G&&G.started&&!G.over&&!G.paused&&!panelOpen&&!modalOpen())}
+function isJoystick(){return controlMode()==='joystick'}
+function isAutoMode(){return isSimple()||isJoystick()}
+function simpleActive(){return isAutoMode()&&!!(G&&G.started&&!G.over&&!G.paused&&!panelOpen&&!modalOpen())}
 
 /* ---- hero brain: decides movement / facing / auto-actions ---- */
 function simpleBestWeapon(){
@@ -6295,8 +6421,9 @@ function simpleBrain(dt){
     else if(p.hunger<26&&G.res.food>=1)eat();
     else if(p.thirst<26&&G.res.water>=1)drink();
   }
-  const aim=(SIMPLE.target&&!SIMPLE.touchActive)?SIMPLE.target:V3.aim;
-  const canMove=SIMPLE.engaged||!!SIMPLE.target; // don't wander off before first input
+  const joy=isJoystick();
+  const aim=joy?{x:p.x,y:p.y}:((SIMPLE.target&&!SIMPLE.touchActive)?SIMPLE.target:V3.aim);
+  const canMove=!joy&&(SIMPLE.engaged||!!SIMPLE.target); // joystick: player moves, brain never does
   // --- combat has priority ---
   const zRange=w.kind==='melee'?Math.max(240,w.range+150):Math.min(w.range*0.94,520);
   // smart target: exploders & spitters first, then nearest; boss only if close
@@ -6337,10 +6464,14 @@ function simpleBrain(dt){
   let bestIt=null,bestScore=1e9;
   const consider=(kind,obj,x,y,label)=>{
     const dHero=dist(p.x,p.y,x,y),dAim=dist(aim.x,aim.y,x,y);
+    if(joy){ // joystick: only work what the hero is already standing next to
+      const reach=kind==='house'?128:kind==='loot'?88:78;
+      if(dHero>reach)return;
+    }
     // cursor over it, or hero right beside it while cursor is nearby —
     // never hijack a long walk just because a node is nearby
-    if(dAim>125&&!(dHero<78&&dAim<300)&&!(kind==='loot'&&dHero<88))return;
-    const score=Math.min(dHero,dAim*0.8);
+    else if(dAim>125&&!(dHero<78&&dAim<300)&&!(kind==='loot'&&dHero<88))return;
+    const score=joy?dHero:Math.min(dHero,dAim*0.8);
     if(score<bestScore){bestScore=score;bestIt={kind,obj,x,y,label}}};
   for(const n of G.nodes){if(n.hp<=0&&n.type!=='water')continue;
     consider('node',n,n.x,n.y,n.type)}
@@ -6364,7 +6495,8 @@ function simpleBrain(dt){
     }
     return out;
   }
-  // --- otherwise just follow the cursor (after first input) ---
+  // --- otherwise just follow the cursor (Simple only; joystick idles) ---
+  if(joy)return out;
   if(!SIMPLE.engaged&&!SIMPLE.target)return out;
   const d=dist(p.x,p.y,aim.x,aim.y);
   out.dist=d;
@@ -6392,7 +6524,7 @@ function simpleAutoAbilities(dt,z){
 function updateSimpleHud(){
   const bar=$('simpleBar');if(!bar)return;
   const playing=!!(G&&G.started&&!G.over&&!modalOpen()&&!panelOpen);
-  bar.classList.toggle('hidden',!(isSimple()&&playing));
+  bar.classList.toggle('hidden',!(isAutoMode()&&playing));
   const btn=$('simpleContext');if(!btn)return;
   let label='',show=false;
   if(playing&&!G.buildMode){
@@ -6409,20 +6541,25 @@ function simpleContextAction(){
   const p=G.player;
   const s=G.wildSurvivors.find(o=>dist(p.x,p.y,o.x,o.y)<150);
   if(s){ // walk the last steps for the player, then recruit
-    if(dist(p.x,p.y,s.x,s.y)>72){SIMPLE.target={x:s.x,y:s.y};
+    if(dist(p.x,p.y,s.x,s.y)>72){
+      if(isJoystick()){toast('🤝 Walk closer to '+s.name+' with the joystick');return}
+      SIMPLE.target={x:s.x,y:s.y};
       toast('🤝 Walking to '+s.name+'…');return}
     interact();updateSimpleHud();return;
   }
   interact();updateSimpleHud();
 }
 function simpleTutorial(){
-  if(!isSimple()||SIMPLE.tutorialShown)return;
-  if(localStorage.getItem('ln-simple-tutorial')==='1')return;
+  if(!isAutoMode()||SIMPLE.tutorialShown)return;
+  const key=isJoystick()?'ln-joystick-tutorial':'ln-simple-tutorial';
+  if(localStorage.getItem(key)==='1')return;
   SIMPLE.tutorialShown=true;
-  localStorage.setItem('ln-simple-tutorial','1');
+  localStorage.setItem(key,'1');
   const touch=isTouchDevice();
-  setTimeout(()=>toast(touch?'Drag — the hero follows and acts automatically'
-    :'Move the mouse — the hero follows and acts automatically','good'),700);
+  setTimeout(()=>toast(isJoystick()
+    ?'🕹 Drag the corner ring to move — release to stop. The hero chops, shoots and loots by himself'
+    :(touch?'Drag — the hero follows and acts automatically'
+    :'Move the mouse — the hero follows and acts automatically'),'good'),700);
 }
 /* simple touch: finger = cursor (absolute, lifted above the fingertip) */
 function setupSimpleControls(){
@@ -6432,7 +6569,7 @@ function setupSimpleControls(){
   if(sc)sc.addEventListener('click',()=>simpleContextAction());
   if(sp)sp.addEventListener('click',()=>togglePause());
   canvas.addEventListener('pointerdown',e=>{
-    if(e.pointerType==='mouse'||!isSimple())return;
+    if(e.pointerType==='mouse'||!isAutoMode())return;
     initAudio();MOBILE.suppressMouseUntil=Date.now()+700;
     if(!G||!G.started||G.over||modalOpen()||panelOpen)return;
     e.preventDefault();
@@ -6444,11 +6581,12 @@ function setupSimpleControls(){
       SIMPLE.pinch={dist:Math.max(20,Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y)),
         zoom:V3.zoomT};SIMPLE.touchActive=false;return;
     }
+    if(isJoystick())return; // joystick moves via corner ring; canvas only builds/pinches
     SIMPLE.touchActive=true;SIMPLE.target=null;SIMPLE.engaged=true;
     setCursorPos(e.clientX,Math.max(30,e.clientY-72));
   },{passive:false});
   canvas.addEventListener('pointermove',e=>{
-    if(e.pointerType==='mouse'||!isSimple())return;
+    if(e.pointerType==='mouse'||!isAutoMode())return;
     const rec=SIMPLE.pointers.get(e.pointerId);if(!rec)return;
     e.preventDefault();
     rec.moved+=Math.hypot(e.clientX-rec.x,e.clientY-rec.y);
@@ -6462,12 +6600,13 @@ function setupSimpleControls(){
     if(G&&G.buildMode&&G.buildSel){
       const w=screenToWorld(e.clientX,e.clientY);
       MOBILE.buildPoint={x:Math.round(w.x/GRID)*GRID,y:Math.round(w.y/GRID)*GRID};
-      setCursorPos(e.clientX,e.clientY);return;
+      if(!isJoystick())setCursorPos(e.clientX,e.clientY);return;
     }
+    if(isJoystick())return;
     setCursorPos(e.clientX,Math.max(30,e.clientY-72));
   },{passive:false});
   const end=e=>{
-    if(e.pointerType==='mouse'||!isSimple())return;
+    if(e.pointerType==='mouse'||!isAutoMode())return;
     const rec=SIMPLE.pointers.get(e.pointerId);if(!rec)return;
     SIMPLE.pointers.delete(e.pointerId);
     if(SIMPLE.pointers.size<2)SIMPLE.pinch=null;
@@ -6479,6 +6618,7 @@ function setupSimpleControls(){
         simplePlaceBuilding(w.x,w.y);}
       return;
     }
+    if(isJoystick())return; // no tap-to-walk in joystick mode
     if(quick){ // tap = go there (and auto-work on arrival)
       const w=screenToWorld(e.clientX,Math.max(30,e.clientY-72));
       SIMPLE.target={x:clamp(w.x,30,WORLD-30),y:clamp(w.y,30,WORLD-30)};
@@ -6511,10 +6651,11 @@ function simplePlaceBuilding(wx,wy){
 const _placeBuildingSimple=placeBuilding;
 placeBuilding=function(x,y){
   const n=G.buildings.length;_placeBuildingSimple(x,y);
-  if(G.buildings.length>n&&isSimple()){
+  if(G.buildings.length>n&&isAutoMode()){
     const b=G.buildings[G.buildings.length-1];
-    SIMPLE.target={x:b.x,y:b.y+b.hCells*GRID/2+46};
-    toast('🏗 Hero is heading to the construction site');
+    if(isJoystick())toast('🏗 Construction started — builders are on it');
+    else{SIMPLE.target={x:b.x,y:b.y+b.hCells*GRID/2+46};
+      toast('🏗 Hero is heading to the construction site');}
   }
 };
 const _beginPlaySimple=beginPlay;
@@ -6743,7 +6884,7 @@ function updateAlive(dt){
   }
   // grass waves in the wind
   if(ALIVE.grass&&ALIVE.frame%2===0){
-    const dummy=new THREE.Object3D();
+    const dummy=ALIVE._dummy||(ALIVE._dummy=new THREE.Object3D());
     const wind=0.1+0.07*Math.sin(t*0.6);
     ALIVE.grassData.forEach((g,i)=>{
       const sway=Math.sin(t*2.1+g.phase+g.x*0.008)*wind;
@@ -6938,7 +7079,7 @@ const SEASONS=[
   {id:'autumn',name:'Autumn',icon:'🍂',ground:0xe8b878,sky:0x3a8ac8},
   {id:'winter',name:'Winter',icon:'❄️',ground:0xdcecf8,sky:0x7ab8d8}];
 function seasonOf(day){
-  const idx=Math.floor(((day||1)-1)/7)%4;
+  const idx=Math.floor(((day||1)-1)/SEASON_DAYS)%4;
   return Object.assign({idx},SEASONS[idx]);
 }
 /* ---------------- quests & chapters ---------------- */
@@ -7187,7 +7328,7 @@ function inkMaterial(){
 }
 function outlineDensity(){
   const q=(typeof MOBILE!=='undefined')?MOBILE.quality:'high';
-  return q==='low'?0.55:q==='medium'?0.85:1;
+  return q==='low'?0.3:q==='medium'?0.55:0.8;
 }
 function flatGeo(geo){
   const g=geo.index?geo.toNonIndexed():geo;
@@ -7213,8 +7354,8 @@ function addInk(group,strength){
     if(!m.geometry||!m.geometry.attributes||!m.geometry.attributes.position)continue;
     if(!m.geometry.boundingSphere)m.geometry.computeBoundingSphere();
     const r=m.geometry.boundingSphere?m.geometry.boundingSphere.radius:20;
-    if(r<5)continue;
-    if(density<1&&r<13&&Math.random()>density)continue;
+    if(r<8)continue;
+    if(density<1&&r<19&&Math.random()>density)continue;
     const ink=new THREE.Mesh(m.geometry,inkMaterial());
     const s=1+clamp((2.4*(strength||1))/Math.max(r,6),0.018,0.13);
     ink.scale.setScalar(s);
@@ -7453,10 +7594,10 @@ function updateEvents(dt){
     if(G.day>=c.nextTraderDay){
       const caravan=G.day>=5&&chance(0.34);
       if(startTraderEvent(caravan))
-        c.nextTraderDay=G.day+irand(3,5);
+        c.nextTraderDay=G.day+irand(4,6);
     }else if(G.day>=c.nextEventDay){
       const ok=chance(0.5)?startSosEvent():startDropEvent();
-      if(ok)c.nextEventDay=G.day+irand(2,4);
+      if(ok)c.nextEventDay=G.day+irand(3,5);
     }
   }
   const ev=c.event;if(!ev)return;
@@ -7542,12 +7683,13 @@ function caravanRecruit(){
 function goToEvent(){
   const ev=ensureContent().event;if(!ev)return;
   closePanel();
+  if(isJoystick()){toast('🧭 '+ev.name+' is marked — head there with the joystick');return}
   SIMPLE.target={x:ev.x,y:ev.y};SIMPLE.engaged=true;
   toast('🧭 Heading to: '+ev.name);
 }
 /* ---------------- weather + seasons effects ---------------- */
 function setWeatherContent(w){
-  V3.weather=w;V3.weatherT=rand(90,160);
+  V3.weather=w;V3.weatherT=rand(320,540);
   toast({rain:'🌧 Rain rolls over the settlement…',storm:'⛈ A thunderstorm is rolling in!',
     fog:'🌫 Fog is closing in. Zombies see less — so do you.',
     clear:'☀️ The sky clears.',overcast:'☁️ Clouds gather.'}[w]||w);
@@ -7705,7 +7847,7 @@ function placeWallLine(x1,y1,x2,y2){
     toast('🧱 Wall line started: '+placed+' segment(s)'+
       (skipped?', '+skipped+' skipped (blocked/no resources)':'')+'.');
     sfx('hammer');
-    if(isSimple())SIMPLE.target={x:(gx1+gx2)/2,y:(gy1+gy2)/2+52};
+    if(isSimple())SIMPLE.target={x:(gx1+gx2)/2,y:(gy1+gy2)/2+52}; // joystick: player walks there
   }else toast('🚫 No wall segments could be placed there.','bad');
   renderBuildGrid();updateHUD();
   return placed;
@@ -7968,9 +8110,9 @@ function syncEventMeshes(dt){
 /* lush Crytek-style vegetation + Rockstar lived-in props (instanced) */
 function vegCounts(){
   const q=(typeof MOBILE!=='undefined')?MOBILE.quality:'high';
-  return q==='low'?{grass:900,fern:140,bush:70,flower:120,stone:60}
-    :q==='medium'?{grass:2000,fern:300,bush:150,flower:260,stone:120}
-    :{grass:3400,fern:520,bush:260,flower:460,stone:200};
+  return q==='low'?{grass:520,fern:80,bush:45,flower:70,stone:35}
+    :q==='medium'?{grass:1100,fern:170,bush:90,flower:150,stone:70}
+    :{grass:1900,fern:300,bush:150,flower:260,stone:120};
 }
 function buildVegetation(){
   if(!scene)return;
@@ -8160,13 +8302,13 @@ function syncAtmosphere(dt){
     pos.needsUpdate=true;
   }else if(CONTENT.snow)CONTENT.snow.visible=false;
   // clothesline sway + camp lamps at night
-  if(CONTENT.propsGroup){
+  if(CONTENT.propsGroup&&V3.frame%6===0){
     CONTENT.propsGroup.traverse(o=>{
       if(o.name==='shirt')o.rotation.x=Math.sin(G.time*1.8+o.position.x*0.05)*0.14;
       if(o.name==='campLamp')o.visible=isNight();});
   }
   // instanced ink outlines: copy matrices, slightly larger geometry
-  syncInstancedOutlines();
+  if(V3.frame%2===0)syncInstancedOutlines();
 }
 function syncInstancedOutlines(){
   if(!scene)return;
@@ -8418,6 +8560,7 @@ simpleContextAction=function(){
   if(ev&&(ev.type==='trader'||ev.type==='caravan')&&dist(p.x,p.y,ev.x,ev.y)<200){
     openTradePanel();return;}
   if(c&&!c.dog.found&&dist(p.x,p.y,c.dog.x,c.dog.y)<240){
+    if(isJoystick()){toast('🐶 Walk to the dog with the joystick');return}
     SIMPLE.target={x:c.dog.x,y:c.dog.y};SIMPLE.engaged=true;
     toast('🐶 Walking to the dog…');return;}
   if(c&&c.dog.found&&dist(p.x,p.y,c.dog.x,c.dog.y)<115&&
@@ -8460,7 +8603,7 @@ injectComicCss();
 
 initThree();
 newGame();            // world behind the title screen
-G.cam={x:CENTER,y:CENTER+40};
+G.cam={x:SPAWN_X,y:SPAWN_Y};
 G.paused=true;
 migratePlayer();resetV3World();
 (function(){const c=document.createElement('canvas');c.width=c.height=128;
@@ -8479,7 +8622,7 @@ window.__LN={get G(){return G},newGame,startNewGame,saveGame,loadGame,placeBuild
   MOBILE,applyQuality,setQuality,setTouchControls,toggleFullscreen,refreshTouchMode,
   setCursorPos,clickAtCursor,setCursorHold,updateCursorVisual,cursorTargetInfo,GUIDE,updateGuideCircle,
   BUILDINGS,MISSIONS,interact,updateHUD,V3,WEAPONS,ABILITIES,useAbility,giveWeapon,equipWeapon,openEditor,edConfirm,beginPlay,renderer:()=>renderer,scene:()=>scene,camera:()=>camera,resetV3World,SIMPLE,ALIVE,isSimple,simpleBrain,updateSimpleHud,simpleContextAction,
-  GAME_VERSION,CHAR_SCALE,CONTENT,QUESTS,currentQuest,spawnBoss,grantDog,petDog,renameDog,startTraderEvent,startSosEvent,startDropEvent,seasonOf,setWeatherContent,explodeExploder,spitAcid,updateContent,openTradePanel,doTrade,goToEvent,placeWallLine};
+  GAME_VERSION,CHAR_SCALE,DAY_LENGTH,SEASON_DAYS,SPAWN_X,SPAWN_Y,placeHeroAtSpawn,isJoystick,isAutoMode,CONTENT,QUESTS,currentQuest,spawnBoss,grantDog,petDog,renameDog,startTraderEvent,startSosEvent,startDropEvent,seasonOf,setWeatherContent,explodeExploder,spitAcid,updateContent,openTradePanel,doTrade,goToEvent,placeWallLine};
 </script>
 </body>
 </html>
