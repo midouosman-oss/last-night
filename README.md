@@ -4,7 +4,12 @@ A hybrid survival, city-building and survivor-colony management game with a
 **3D top-down presentation in the spirit of Marvel Ultimate Alliance**:
 angled follow camera, hero team fighting beside you and unlockable special
 abilities — with a deliberately clean screen: no reticle, damage numbers,
-labels or overlay clutter. Runs in any modern browser.
+labels or overlay clutter. The art is stylized cartoon, not realism:
+saturated painted colours, soft rounded shapes, chunky big-headed heroes,
+puffy tree crowns, candy roofs, cozy warm nights, and cartoon-scary
+zombies with big eyes (hit puffs instead of gore). A soft glowing
+**guiding circle** on the ground marks where the hero is heading.
+Runs in any modern browser.
 **No install, no build step, no internet needed** — Three.js and all sprite
 art are embedded in the single file.
 
@@ -45,7 +50,7 @@ One short hint at a time teaches the game; the current objective lives in MENU.
 
 | Input | What happens |
 |---|---|
-| **Drag finger / move mouse** | Hero walks to the cursor (smooth follow, slows on arrival, sprints when far) |
+| **Drag finger / move mouse** | Hero walks to the glowing guiding circle at the cursor (smooth follow, slows on arrival, sprints when far; the circle dims when he arrives) |
 | **Tap a place** (phone) | Hero walks there — and auto-works on arrival |
 | **Cursor over a tree / rock / bush / scrap / pond** | Hero walks over and chops / mines / picks / salvages / collects automatically |
 | **Zombie nearby** | Hero aims and shoots (or melee-fights) automatically, keeps a safe distance with guns, reloads by himself |
@@ -60,9 +65,10 @@ One short hint at a time teaches the game; the current objective lives in MENU.
 The HUD is minimal in Simple mode: four key resources top-left, a small
 clock top-center, a slim health bar bottom-left, and BUILD / MENU / pause
 bottom-right. Hunger, thirst, weapon and every other resource live in MENU.
-The cursor is just a small dot and ring — there is no aiming sight, aim
-line, target label, enemy health bar, damage number, combo counter or
-floating loot text; resource gains pulse quietly in the HUD and hints
+The cursor is just a small dot and ring, and the soft gold guiding
+circle on the ground shows the destination — there is no aiming sight,
+aim line, target label, enemy health bar, damage number, combo counter
+or floating loot text; resource gains pulse quietly in the HUD and hints
 appear one at a time. WASD still works on desktop and overrides the cursor
 while held.
 
@@ -88,8 +94,9 @@ night. Trees sway and bushes rustle as you brush past, grass waves, cloud
 shadows drift, puddles shimmer, campfire sparks fly, chimney smoke rises,
 the forge glows. Survivors visibly chop, farm, hammer and carry crates home,
 patrol, stretch, look around and chat in pairs. Heroes and zombies are
-smooth, detailed models (faces, hair, layered clothing, backpacks, detailed
-weapons) with antialiased rendering — no more blocky pixel people.
+smooth, chunky cartoon models (big heads and eyes, rosy cheeks, layered
+bright clothing, backpacks, oversized detailed weapons) with antialiased
+rendering — no more blocky pixel people, and no gritty realism.
 
 ## Combat & abilities
 
@@ -109,7 +116,7 @@ weapons) with antialiased rendering — no more blocky pixel people.
   No reticle is ever drawn on an enemy.
 - Zombies hear gunfire, see you in a cone (sneaking and rain shrink it),
   separate instead of stacking, runners zigzag, brutes smash structures.
-  Corpses and blood decals linger.
+  Defeated zombies fade away softly; hits show cartoon puffs, not gore.
 
 ## The loop
 
