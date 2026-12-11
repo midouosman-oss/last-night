@@ -38,41 +38,52 @@ Follow the **objective line** at the top of the screen; it teaches the game.
 | **F5** or 💾 button | Save (autosaves too) |
 | **Esc** | Close panel / cancel build |
 
-### Phone / touch controls — cursor mode (default)
+### Simple control — the default (phone + desktop)
 
-On a phone or tablet, **cursor mode is the default**: a bright game cursor
-(crosshair + arrow) works like a mouse pointer. Landscape is recommended — a
-rotate hint shows in portrait, but portrait stays usable.
+**You only move the cursor. The hero does everything else himself.**
 
-| Touch | Action |
+| Input | What happens |
 |---|---|
-| **Drag finger on the right 2/3 of the screen** | Move the cursor (relative trackpad movement with acceleration; the cursor is the aim point, with a subtle aim line) |
-| **Quick tap** | Mouse click at the cursor: attack toward it, click UI, select a building, or use an interactable under the cursor |
-| **Touch and hold** (or hold a second finger on the right side) | Hold the mouse button: continuous fire / hold interact |
-| **Left joystick** | Move (analog; push to the edge to sprint) |
-| **Hold a second finger still on the left side** | Walk toward the cursor |
-| **USE button** | Context action: gather · search · recruit (label shows what it will do; hold to repeat) |
-| **WEAPON / RELOAD / LIGHT / SNEAK** | Cycle weapon · reload · flashlight · sneak toggle |
-| **🏗 🏘 🗺 ⏸ 💾 icons** (top right) | Build · Settlement · Expeditions · Pause · Save |
-| **Ability icons** | Molotov · Grenade · Adrenaline · Rally |
-| **Pinch** | Camera zoom (cursor hides while pinching) · two-finger drag pans in build mode |
-| **Build mode** | Cursor positions the ghost; tap places it, or use **Build here / Cancel** |
-| **Panels / editor / title** | Click with the cursor, drag to scroll, or tap buttons directly with a finger — both work |
+| **Drag finger / move mouse** | Hero walks to the cursor (smooth follow, slows on arrival, sprints when far) |
+| **Tap a place** (phone) | Hero walks there — and auto-works on arrival |
+| **Cursor over a tree / rock / bush / scrap / pond** | Hero walks over and chops / mines / picks / salvages / collects automatically |
+| **Zombie nearby** | Hero aims and shoots (or melee-fights) automatically, keeps a safe distance with guns, reloads by himself |
+| **Walk over loot crates** | Searched automatically; a better weapon found is equipped automatically |
+| **Abilities** | Fire themselves smartly: Molotov into zombie clusters, Grenade into big packs, Adrenaline at low HP, Rally during raids |
+| **Eat / drink / heal / flashlight** | Automatic when needed (flashlight at night) |
+| **🤝 Recruit button** | Appears when a survivor is near — one tap and they join |
+| **🏗 BUILD button** | Pick a structure card, tap the ground — hero walks to the site and builds |
+| **🏘 MENU button** | Settlement, survivors, jobs, expeditions, research, defense |
+| **Pinch** (phone) / **wheel** (desktop) | Camera zoom |
 
-The cursor changes colour and shows a label over zombies (red), interactables
-and buildings (gold), and UI elements (green), with a ripple on tap/hold.
-Pause menu → **Touch controls** switches between **Cursor** (default),
-**Twin-stick** (right joystick aims + fires) and **Off**; the choice is saved.
+The HUD is minimal in Simple mode: key resources + clock on top, health and
+weapon bottom-left, big BUILD / MENU buttons bottom-right. WASD still works
+on desktop and overrides the cursor while held.
+
+### Manual modes (Pause → Control mode)
+
+- **Cursor** — trackpad-style cursor on the right 2/3 of the screen, tap =
+  click/attack, hold = fire, left joystick moves. Full manual control.
+- **Twin-stick** — left joystick moves, right joystick aims + fires with aim
+  assist; USE / WEAPON / RELOAD / LIGHT / SNEAK buttons.
+- **Off** — keyboard + mouse only.
+
 Pause also has **Graphics quality** (Auto/High/Medium/Low — Auto scales pixel
 ratio, shadow map size/update rate, particle and rain counts, and dynamically
 lowers resolution if the frame rate drops) and a **Fullscreen** button. On
 iPhone Safari, fullscreen may be blocked for web pages — "Add to Home Screen"
-gives the cleanest full-screen play.
+gives the cleanest full-screen play. Landscape is recommended; portrait works.
 
-Click any building in the world to **upgrade, repair, demolish** or use its
-special action (forge weapons at the Blacksmith, craft guns/ammo at Weapon
-Production). Crates, barrels, sandbags and fences in the world are
-**destructible** — barrels explode.
+### A living world
+
+Bird flocks cross the sky, rabbits hop and scatter, deer graze and flee,
+crows gather at corpses, butterflies drift by day and fireflies glow at
+night. Trees sway and bushes rustle as you brush past, grass waves, cloud
+shadows drift, puddles shimmer, campfire sparks fly, chimney smoke rises,
+the forge glows. Survivors visibly chop, farm, hammer and carry crates home,
+patrol, stretch, look around and chat in pairs. Heroes and zombies are
+smooth, detailed models (faces, hair, layered clothing, backpacks, detailed
+weapons) with antialiased rendering — no more blocky pixel people.
 
 ## Combat & abilities
 
@@ -168,7 +179,7 @@ the settlement levels up (population, buildings, technology, defense).
 - `index-2d.html` — the original 2D canvas version, kept as a fallback.
 - `SPEC.md` — the original design specification.
 - `sprites/` — source sprite sheets (heroes, zombies, weapons, buildings, props).
-- `screenshots/` — 2D version; `screenshots-3d/` — 3D desktop; `screenshots-mobile/` — phone layout; `screenshots-cursor/` — cursor mode.
+- `screenshots/` — 2D version; `screenshots-3d/` — 3D desktop; `screenshots-mobile/` — phone layout; `screenshots-cursor/` — cursor mode; `screenshots-simple/` — Simple mode, alive world, hero close-up.
 
 ## Known limitations
 
