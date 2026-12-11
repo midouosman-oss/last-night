@@ -1,2 +1,180 @@
-# last-night
-LAST NIGHT — 3D top-down survival + settlement game
+# LAST NIGHT 3D — Survival & Settlement
+
+A hybrid survival, city-building and survivor-colony management game with a
+**3D top-down presentation in the spirit of Marvel Ultimate Alliance**:
+angled follow camera, hero team fighting beside you, combo counter, damage
+numbers and unlockable special abilities. Runs in any modern browser.
+**No install, no build step, no internet needed** — Three.js and all sprite
+art are embedded in the single file.
+
+## How to play
+
+Open **`index.html`** in your browser (double-click it) and press **New Game**.
+First you create your character (hero, name, outfit tint, headgear, backpack,
+starting perk), then Day 1 begins. Your progress autosaves to the browser;
+**Continue Settlement** restores it. Old saves from the 2D version load too.
+
+You are the main character. Explore, gather, fight and recruit personally —
+while your settlement works, produces and defends itself around you.
+Follow the **objective line** at the top of the screen; it teaches the game.
+
+### Controls
+
+| Key | Action |
+|---|---|
+| **W A S D** / arrows | Move |
+| **Mouse** | Aim · **Click / hold** attack (auto weapons fire while held) |
+| **Mouse wheel** | Camera zoom (close action ↔ settlement overview) |
+| **Shift** | Sprint (stamina) · **C** sneak (zombies detect you later) |
+| **E** | Gather · search houses/loot · recruit survivors |
+| **1 / 2 / Q / Tab** | Melee / ranged / swap / cycle owned weapons |
+| **R** | Reload · **L** flashlight · **N** mute |
+| **3 / 4 / 5 / 6** | Abilities: Molotov · Grenade · Adrenaline Rush · Rally Shout |
+| **F / G / H** | Eat · Drink · Heal |
+| **B** | Build mode (pick a card, click the ground; Shift-click to place several walls) |
+| **M** | Settlement management |
+| **X** | Expeditions |
+| **P** / Space | Pause (volume, mute, character editor, save) |
+| **F5** or 💾 button | Save (autosaves too) |
+| **Esc** | Close panel / cancel build |
+
+### Phone / touch controls — cursor mode (default)
+
+On a phone or tablet, **cursor mode is the default**: a bright game cursor
+(crosshair + arrow) works like a mouse pointer. Landscape is recommended — a
+rotate hint shows in portrait, but portrait stays usable.
+
+| Touch | Action |
+|---|---|
+| **Drag finger on the right 2/3 of the screen** | Move the cursor (relative trackpad movement with acceleration; the cursor is the aim point, with a subtle aim line) |
+| **Quick tap** | Mouse click at the cursor: attack toward it, click UI, select a building, or use an interactable under the cursor |
+| **Touch and hold** (or hold a second finger on the right side) | Hold the mouse button: continuous fire / hold interact |
+| **Left joystick** | Move (analog; push to the edge to sprint) |
+| **Hold a second finger still on the left side** | Walk toward the cursor |
+| **USE button** | Context action: gather · search · recruit (label shows what it will do; hold to repeat) |
+| **WEAPON / RELOAD / LIGHT / SNEAK** | Cycle weapon · reload · flashlight · sneak toggle |
+| **🏗 🏘 🗺 ⏸ 💾 icons** (top right) | Build · Settlement · Expeditions · Pause · Save |
+| **Ability icons** | Molotov · Grenade · Adrenaline · Rally |
+| **Pinch** | Camera zoom (cursor hides while pinching) · two-finger drag pans in build mode |
+| **Build mode** | Cursor positions the ghost; tap places it, or use **Build here / Cancel** |
+| **Panels / editor / title** | Click with the cursor, drag to scroll, or tap buttons directly with a finger — both work |
+
+The cursor changes colour and shows a label over zombies (red), interactables
+and buildings (gold), and UI elements (green), with a ripple on tap/hold.
+Pause menu → **Touch controls** switches between **Cursor** (default),
+**Twin-stick** (right joystick aims + fires) and **Off**; the choice is saved.
+Pause also has **Graphics quality** (Auto/High/Medium/Low — Auto scales pixel
+ratio, shadow map size/update rate, particle and rain counts, and dynamically
+lowers resolution if the frame rate drops) and a **Fullscreen** button. On
+iPhone Safari, fullscreen may be blocked for web pages — "Add to Home Screen"
+gives the cleanest full-screen play.
+
+Click any building in the world to **upgrade, repair, demolish** or use its
+special action (forge weapons at the Blacksmith, craft guns/ammo at Weapon
+Production). Crates, barrels, sandbags and fences in the world are
+**destructible** — barrels explode.
+
+## Combat & abilities
+
+- **16 weapons**, bright and distinct in hand and in the HUD: Pipe, Nail Bat,
+  Machete, Tomahawk, Fire Axe, Glock, Beretta, 1911, Desert Eagle, Shotgun,
+  Hunting Bow and Crossbow (silent, arrows recoverable), Hunting Rifle,
+  AK-47 (powerful, wild), M4 (accurate auto), AK-117 (glowing prototype).
+  Find them in houses and expeditions (military sites hold the best), or craft
+  them at the Blacksmith / Weapon Production. Guards and Soldiers equip from
+  the same pool and improve with level and buildings.
+- **Abilities** cost energy (blue bar; kills refill it) and unlock by level:
+  🔥 Molotov (Lv1, burning ground), 💣 Grenade (Lv2, launches zombies),
+  ⚡ Adrenaline Rush (Lv3, speed + damage), 📣 Rally Shout (Lv4, heal + buff
+  your team). Click the ability icons or press 3–6.
+- **Combo counter**, floating damage numbers, hit-stop, knockback, screen
+  shake, blood/debris particles, muzzle flash + tracers, damage-direction
+  indicator and a low-health heartbeat vignette.
+- Zombies hear gunfire, see you in a cone (sneaking and rain shrink it),
+  separate instead of stacking, runners zigzag, brutes smash structures.
+  Corpses and blood decals linger.
+
+## The loop
+
+**By day:** chop trees, mine rocks, salvage scrap, pick berries, collect water,
+search abandoned houses, recruit survivors you find at camps and ruins.
+Build inside the golden circle. Assign jobs. Send expeditions.
+
+**By night:** darkness falls and a raid comes for your settlement — bigger every
+night, a horde every third night. Lit windows, campfire and tower lamps push
+back the dark; your flashlight (L) helps. Walls, gates, traps, watchtowers
+and guards fight automatically (they consume ammunition); you fight in person.
+Survive 7 nights for the first victory milestone, then keep growing.
+
+**Progression:** Lone Survivor → Survival Camp → Settlement → Fortified Town →
+Survivor Community. You level up (combat, gathering, survival, abilities);
+the settlement levels up (population, buildings, technology, defense).
+
+## Systems
+
+- **16 buildings**, each with a real 3D model, purpose and 2–3 upgrade levels:
+  House (population), Barracks (guard/soldier cap + damage), Medical Center
+  (healing, medicine), Farm & Greenhouse (food; greenhouse needs electricity),
+  Warehouse (storage), Workshop (scrap→metal), Blacksmith (melee/bows/arrows),
+  Weapon Production (ammo/firearms, needs electricity), Watchtower (auto-fire),
+  Wall & Gate (block zombies), Spike Trap, Generator (fuel→electricity),
+  Water Purifier, Research Facility. Construction rises with scaffolding;
+  damaged buildings crack and smoke; destroyed ones burn and can be rebuilt.
+- **Survivors** have unique names, hero portraits, health, four skills
+  (combat, gathering, construction, medical), personality traits, level/XP,
+  equipped weapon and needs (hunger, rest, morale, safety). Recruit them in
+  the world, via rescue events and expeditions. Housing limits population.
+- **11 jobs**, reassignable anytime: Guard (patrols, shoots), Soldier (escorts
+  you), Builder, Engineer (repairs, boosts power/water), Farmer, Hunter,
+  Collector (visibly hauls wood/stone/scrap), Doctor, Researcher, Craftsman,
+  Scavenger. Production scales with skill × building level × morale.
+- **10 expedition locations** (forest, hospital, military base, ruins…) with
+  duration, team size, danger, computed success chance, optional ammo/medkit
+  equipment, loot, rescue and weapon chances, injury/death risk and a full
+  report on return. Teams are unavailable while away.
+- **Economy:** food, water, wood, stone, metal, scrap, medicine, fuel,
+  ammunition and electricity (supply vs demand). Residents eat and drink;
+  storage capacity caps stockpiles; shortages crush morale and productivity.
+- **Research:** 8 technologies (reinforced walls, farming, medicine, weapon
+  smithing, logistics, power grid, combat training, survival doctrine).
+- **Defense:** raids scale with day, population and settlement size; shamblers,
+  runners (day 2+) and brutes (day 3+); zombies break walls/gates/buildings,
+  guards and towers burn ammunition, traps slow and wound. Defense tab shows
+  strength vs expected raid size.
+- **Atmosphere & sound:** dynamic sun with soft shadows, dawn/day/dusk/night
+  grading, fog and rain weather, campfire/window/tower lights, smoke, embers,
+  drifting leaves, film grain and vignette. Synthesized WebAudio sound
+  (gunshots, melee, groans, gathering, building, UI, birds/wind by day,
+  tension drone by night, raid horn) — starts on first click, **N** mutes,
+  volume in the pause menu.
+- **Events:** traders, sickness, supply caches, rescues at the gate, morale
+  moments. **Persistence:** full save/load in `localStorage` (autosave +
+  manual), including your character look, owned weapons and arrows.
+
+## Tips for night 1
+
+1. Chop ~6 trees, build a **House**, then recruit the nearest survivor and
+   make them a **Collector** or **Farmer**.
+2. A **Farm** + **Water Purifier** keeps everyone fed; a few **Walls** and a
+   **Watchtower** (or a **Guard**) make the first night much easier.
+3. Save ammunition: melee (1) and bows are quiet — gunfire attracts zombies.
+4. Smash crates for loot; shoot red barrels when zombies cluster near them.
+5. Be home before 20:00. The banner warns you at dusk. Flashlight: **L**.
+
+## Files
+
+- `index.html` — the whole game (single self-contained file, ~1.5 MB:
+  Three.js + embedded sprite art, works offline).
+- `index-2d.html` — the original 2D canvas version, kept as a fallback.
+- `SPEC.md` — the original design specification.
+- `sprites/` — source sprite sheets (heroes, zombies, weapons, buildings, props).
+- `screenshots/` — 2D version; `screenshots-3d/` — 3D desktop; `screenshots-mobile/` — phone layout; `screenshots-cursor/` — cursor mode.
+
+## Known limitations
+
+- Cursor touch controls are the phone/tablet default (twin-stick still available in Pause settings); desktop keyboard + mouse is unchanged.
+- Survivors use simple steering (no pathfinding); they may hug walls briefly.
+- A very large settlement + horde is ~900 draw calls: smooth on a normal
+  laptop GPU, slow in software rendering.
+- Balance is tuned for a first session; late-game economy may need tweaking
+  after real playtesting.
