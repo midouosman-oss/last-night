@@ -4,10 +4,12 @@ A hybrid survival, city-building and survivor-colony management game with a
 **3D top-down presentation in the spirit of Marvel Ultimate Alliance**:
 angled follow camera, hero team fighting beside you and unlockable special
 abilities — with a deliberately clean screen: no reticle, damage numbers,
-labels or overlay clutter. The art is stylized cartoon, not realism:
-saturated painted colours, soft rounded shapes, chunky big-headed heroes,
-puffy tree crowns, candy roofs, cozy warm nights, and cartoon-scary
-zombies with big eyes (hit puffs instead of gore). A soft glowing
+labels or overlay clutter. The art is **bold comic book / graphic novel**
+(not cute, not realism): strong ink outlines, flat cel shading with hard
+shadow edges, heroic proportions, determined faces, gaunt comic-horror
+zombies with glowing eyes, deep teal nights and warm amber days, subtle
+halftone dots — plus lush instanced vegetation, dawn/dusk god rays and a
+lived-in settlement full of props. A soft glowing
 **guiding circle** on the ground marks where the hero is heading.
 Runs in any modern browser.
 **No install, no build step, no internet needed** — Three.js and all sprite
@@ -180,6 +182,65 @@ the settlement levels up (population, buildings, technology, defense).
 - **Events:** traders, sickness, supply caches, rescues at the gate, morale
   moments. **Persistence:** full save/load in `localStorage` (autosave +
   manual), including your character look, owned weapons and arrows.
+
+## Quests, chapters & the boss
+
+A quest chain guides the whole game — the current quest sits in one clean
+line under the clock and in **MENU → Overview** (with progress). Quests pay
+resources, XP and ⭐ perk points (spend them in Overview: +HP, +damage,
++speed). Every **7th night (7, 14, 21…)** is a **boss night**: a bigger
+horde plus a huge boss zombie with a health bar — it slams the ground
+(red telegraph ring: move!), summons minions and charges. Killing it pays
+big loot and starts the next, harder chapter. If you are knocked out you
+wake by the campfire — defeat is recoverable, never a hard reset.
+
+## Your dog
+
+A lost dog waits west of camp (quest 3). Walk to it and it joins you:
+follows at your heel, **fetches nearby loot**, **barks** when zombies are
+close, **bites** attackers, sleeps by the campfire at night and levels up.
+Pet it with the 🐾 button, rename it in MENU → Overview, and build a
+**Dog House** for a stronger bite and faster fetching.
+
+## Zombie types
+
+- **Shambler** — the classic. **Runner** — small and fast, weaves.
+- **Brute** — slow tank, smashes walls. **Spitter** — keeps its distance
+  and lobs acid globs (the hero kites it automatically).
+- **Exploder** — puffs up and pops with a cartoon blast: keep away!
+- **Boss** — every 7th night (see above).
+The mix gets spicier as days and chapters grow; the hero auto-prioritises
+exploders and spitters and runs from a lit fuse.
+
+## Settlement defense
+
+**Walls** are placed as a **line**: tap the start point, tap the end point
+(a golden preview shows the line). Add a **Gate**, **Spike Traps**,
+**Bear Traps** (snap + long stun, then repair), a manned **Watchtower**
+(a Guard posted nearby makes it faster and stronger) and an **Auto Turret**
+(rapid fire; uses ammo, or scrap in a pinch). Zombies path around and
+attack walls first. The hero auto-repairs damaged buildings he stands
+near; Builders keep the worst damage patched.
+
+## Weather & seasons
+
+Rain (water collects, thirst eases, crops drink), fog (zombies see much
+less), thunderstorms (lightning flashes, thunder, rare strikes) and
+overcast days roll through. **Seasons change every 7 days** — spring
+(petals, faster crops), summer (heat: thirstier), autumn (falling leaves),
+winter (snow, snow-capped roofs, and a **warmth meter**: stay near the
+campfire or indoors, keep firewood coming, or you freeze). The season and
+weather icons sit in the clock; details live in MENU → Overview.
+
+## Events
+
+- **Trader** — arrives some mornings at the edge of camp; walk over and
+  tap 🧳 Trade for a simple exchange panel.
+- **Caravan** — bigger trades, a weapon deal and a recruitable guard.
+- **SOS signal** — a survivor trapped by zombies; rescue them for a reward.
+- **Crashed plane** — a smoking wreck full of loot, guarded by zombies.
+Active events are marked with a golden ring and listed in MENU → Overview
+with a **🧭 Go there** button. (No music and no vehicles — by design.)
 
 ## Tips for night 1
 
