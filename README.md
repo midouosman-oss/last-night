@@ -1,7 +1,34 @@
 # LAST NIGHT — Waves & Colony
 
-**Current build: v3.1 — 3D** (badge on the title screen; hard-refresh if
-you don't see "★ V3.1 — 3D ★").
+**Current build: v3.2 — FOG** (badge on the title screen; hard-refresh if
+you don't see "★ V3.2 — FOG ★").
+
+## v3.2 — Days Gone atmosphere + fog map that expands with level
+
+Modi liked v3.1 and asked for: optimized graphics, a map covered by fog
+that opens up as you level, skins/atmosphere almost like Days Gone —
+roads and everything. Loop, animation and controls unchanged.
+
+- Pacific Northwest mood: dense pine/fir forest, drifting mist, muted
+  cinematic palette, overcast light, god rays, wet ground, puddles,
+  frequent rain, dawn mist / dusk orange / blue night + hero flashlight.
+- The Old Highway runs north–south east of camp: cracked asphalt with
+  faded markings, gravel shoulders, wrecked cars and a fallen bike
+  (scenery/loot, nothing drivable), power lines, guardrails, road
+  signs, ruined gas station, roadside motel, ranger station, lake+dock.
+- Skins: hero is a drifter biker (backwards cap, beard, denim vest with
+  patches over flannel, tattooed arms, rifle sling); survivors in
+  flannel/beanies/hunting gear; zombies pale freaker-like. Procedural
+  canvas textures: flannel, denim, tattoos, asphalt, bark, shingles, rust.
+- Fog map: world is bigger (R 3400) but ringed by a living fog wall.
+  Zones open as score (level + 2 per night survived) grows:
+  Camp Clearing → The Old Highway (4) → Gas Station & Motel (9) →
+  Deep Forest & Lake (15). Minimap with fog-of-war: explored terrain
+  clears, boundary + POIs + night zombie dots shown. Night hordes
+  emerge from the mist.
+- Optimization: ink outlines removed, shared material caches, instanced
+  pines/ferns/grass, zone culling (locked zones not drawn), quality
+  Auto still protects resolution.
 
 ## v3.1 — real 3D animated models (sprites removed)
 

@@ -182,3 +182,21 @@ Kingdom"). Presentation replaced, loop unchanged:
   easing, aim/strafe, per-weapon attacks, flinch/death, zombie
   shamble, dog trot/gallop.
 - Title screen = live 3D camp orbit. No music, no transport.
+
+## 32. V3.2 DAYS GONE ATMOSPHERE + FOG MAP (Modi, 2026-12-12)
+
+"Игра уже лучшая, мне нравится. Оптимизировать графику, карту чтобы
+туман закрывал и она расширялась в зависимости от уровня, скины чуть
+ли не из Days Gone, атмосфера такая же, карта, дороги, всё остальное."
+
+- PNW: pine forest, mist layers, muted palette, god rays, wet ground,
+  puddles, rain, flashlight at night, string-light survivor camp.
+- Highway + wrecked cars/bike (scenery only, no drivable transport),
+  power lines, guardrails, signs; POIs: gas station, motel, ranger
+  station, lake — loot nodes respawn at dawn.
+- Drifter-biker hero skin, flannel/beanie survivors, pale freakers;
+  procedural textures (flannel/denim/tattoo/asphalt/bark/shingle/rust).
+- Fog-of-war world R3400; zones by score=level+2*(day-1): 1180 camp,
+  1850 highway @4, 2550 gas+motel @9, 3250 deep forest+lake @15.
+  Minimap fog clears where explored; hordes spawn from fog ring.
+- Optimization: no outlines, material caches, instancing, zone culling.
