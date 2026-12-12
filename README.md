@@ -1,7 +1,39 @@
 # LAST NIGHT — Waves & Colony
 
-**Current build: v3.2 — FOG** (badge on the title screen; hard-refresh if
-you don't see "★ V3.2 — FOG ★").
+**Current build: v3.3 — REAL MODELS** (badge on the title screen;
+hard-refresh if you don't see "★ V3.3 — REAL MODELS ★").
+
+## v3.3 — real asset models (no more circles/squares)
+
+Modi: "чтобы всё выглядело как игра, а не сборщик кружочков и
+квадратиков… деревья были деревьями, люди были людьми, зомби были
+зомби, герой бегал с топором."
+
+- Characters are now real skeletal glTF models from the Quaternius
+  **Zombie Apocalypse Kit (CC0)**: hero Shaun (cap, beard, backpack),
+  survivors Lis/Matt/Sam, zombies Basic/Arm/Chubby/Ribcage (mapped to
+  shambler/runner/spitter/exploder/brute/boss with scale+tint), and a
+  German Shepherd dog. ~20 baked animation clips each: Idle, Walk,
+  Run, Walk/Run_Gun, Slash (axe), Stab, Punch, HitReact, Death;
+  zombies Walk/Run/Run_Arms/Run_Attack/Idle_Attack; dog
+  Idle/Walk/Run/Attack/Eating. Clip crossfades, speed-matched stride
+  timeScale, smooth turning, attack one-shots synced to fire rate.
+- Weapons are model nodes in the hand — Axe/Pistol/Rifle/Shotgun
+  toggle with the active weapon; a Quaternius wooden bow (CC0, via
+  Poly Pizza) is attached to the hand bone for the bow.
+- Trees are real models too (Quaternius via Poly Pizza, CC0): pine
+  clusters, birch, autumn trees (tinted olive), replacing cone
+  canopies; rabbits are an animated Quaternius bunny. Harvest-node
+  culling (<1550 units) and sway kept.
+- Assets optimized with gltf-transform (simplify, texture resize,
+  quantization, shared animation clips across same-rig characters)
+  and embedded base64: single offline file ~6.3 MB. GLTFLoader +
+  SkeletonUtils (three.js r147 examples, MIT) embedded. Procedural
+  rigs remain only as an instant fallback for the ~1s decode.
+- Loop, fog map, colony, cards, joystick, minimap, saves unchanged.
+  No music, no drivable transport.
+- Credits: models by Quaternius (quaternius.com), CC0 1.0 — free for
+  commercial use, no attribution required.
 
 ## v3.2 — Days Gone atmosphere + fog map that expands with level
 

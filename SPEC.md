@@ -200,3 +200,21 @@ Kingdom"). Presentation replaced, loop unchanged:
   1850 highway @4, 2550 gas+motel @9, 3250 deep forest+lake @15.
   Minimap fog clears where explored; hordes spawn from fog ring.
 - Optimization: no outlines, material caches, instancing, zone culling.
+
+## 33. V3.3 REAL ASSET MODELS (Modi, 2026-12-12)
+
+"Чтобы всё выглядело как игра, а не сборщик кружочков и квадратиков.
+Люди, животные, чистые герои, бегал с топором. Деревья — деревьями,
+люди — людьми, зомби — зомби."
+
+- Quaternius Zombie Apocalypse Kit (CC0) skeletal glTF cast embedded:
+  Shaun hero, Lis/Matt/Sam survivors, Basic/Arm/Chubby/Ribcage
+  zombies, German Shepherd; baked clips with crossfade state machine
+  (idle/walk/run/gun variants/slash/death, zombie arms/attack, dog
+  trot/run/bite). Weapon nodes in hand (axe/pistol/rifle/shotgun) +
+  Quaternius wooden bow on hand bone.
+- Quaternius nature via Poly Pizza (CC0): pine cluster, birch, autumn
+  trees; animated bunny replaces procedural rabbits.
+- gltf-transform optimization (simplify/quantize/texture/shared
+  clips), base64 single file ~6.3 MB, GLTFLoader+SkeletonUtils r147.
+  Procedural rigs = decode-time fallback only.
