@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b1410">
-<title>LAST NIGHT — V4.0</title>
+<title>LAST NIGHT — V4.1</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;overflow:hidden;background:#0b1410;overscroll-behavior:none;
@@ -104,7 +104,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 #tagline{font-size:clamp(12px,2.6vw,15px);font-weight:700;letter-spacing:.42em;color:#d8e8d2;
   text-shadow:0 2px 10px #000;margin-top:8px}
 #titlePanel{width:min(560px,94vw);display:flex;flex-direction:column;align-items:center;gap:12px}
-#bestLine{font-size:13px;font-weight:800;letter-spacing:.18em;color:#ffe2ae;text-shadow:0 1px 8px #000}
+#bestLine{white-space:pre-line;line-height:1.7;font-size:13px;font-weight:800;letter-spacing:.18em;color:#ffe2ae;text-shadow:0 1px 8px #000}
 .bigBtn{pointer-events:auto;width:min(340px,86vw);padding:17px 20px;border-radius:16px;
   font-size:24px;font-weight:900;letter-spacing:.24em;color:#2a1500;
   background:linear-gradient(180deg,#ffc44d,#f08a12);box-shadow:0 8px 30px rgba(240,140,20,.4),inset 0 2px 0 rgba(255,255,255,.5);
@@ -255,7 +255,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 
 <div id="title" class="screen">
   <div id="logoWrap">
-    <div id="badge">★ V4.0 — LAST NIGHT ★</div>
+    <div id="badge">★ V4.1 — LAST NIGHT ★</div>
     <div id="logo">LAST <span>NIGHT</span></div>
     <div id="tagline">SURVIVE THE DARK</div>
   </div>
@@ -4694,7 +4694,7 @@ const ASSET_DEF={
  pine:{s:185},birch:{s:102},autumn:{s:112},bunny:{s:0.34,clips:'bunny'},bow:{s:0.55}};
 'use strict';
 /* ================================================================
-   LAST NIGHT v4.0 — arena survival. One hero, one dog, one fire.
+   LAST NIGHT v4.1 — arena survival. One hero, one dog, one fire.
    Weapons fire themselves; you just have to not die.
    ================================================================ */
 const $=id=>document.getElementById(id);
@@ -4718,6 +4718,15 @@ const META=loadJSON('ln4-meta',{cores:0,bestWave:0,bestKills:0,bestTime:0,
   shop:{dmg:0,hp:0,spd:0,mag:0,arm:0}});
 if(!META.shop)META.shop={dmg:0,hp:0,spd:0,mag:0,arm:0};
 const SET=loadJSON('ln4-set',{sound:true,dmgnum:true});
+/* daily challenge: same modifier for everyone, rotates by date */
+const DAILY=(()=>{const d=new Date(),key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+  const mods=[{id:'blood',name:'BLOOD MOON',desc:'Zombies +15% speed, +50% cores',spd:1.15,cores:1.5,xp:1},
+    {id:'rich',name:'RICH NIGHT',desc:'+50% XP gems',spd:1,cores:1,xp:1.5},
+    {id:'swarm',name:'SWARM',desc:'More zombies, +50% cores',spd:1,cores:1.5,xp:1,swarm:1.3},
+    {id:'calm',name:'CALM NIGHT',desc:'Zombies -10% speed, +25% XP',spd:0.9,cores:1,xp:1.25}];
+  let hash=0;for(const c of key)hash=(hash*31+c.charCodeAt(0))>>>0;
+  const m=mods[hash%mods.length];m.key=key;return m})();
+if(!META.daily)META.daily={key:'',best:0};
 function saveMeta(){try{localStorage.setItem('ln4-meta',JSON.stringify(META))}catch(e){}}
 function saveSet(){try{localStorage.setItem('ln4-set',JSON.stringify(SET))}catch(e){}}
 
@@ -6092,10 +6101,12 @@ const ZTYPES={
   shambler:{model:'zombie',hp:36,spd:64,dmg:11,r:30,xp:1,scale:1,bulk:1},
   runner:{model:'zombie_arm',hp:27,spd:132,dmg:9,r:27,xp:1,scale:0.96,bulk:0.92},
   spitter:{model:'zombie_rib',hp:34,spd:74,dmg:13,r:29,xp:2,scale:0.82,bulk:0.95},
-  brute:{model:'zombie_chubby',hp:215,spd:50,dmg:25,r:45,xp:5,scale:1.22,bulk:1.18}};
+  brute:{model:'zombie_chubby',hp:215,spd:50,dmg:25,r:45,xp:5,scale:1.22,bulk:1.18},
+  exploder:{model:'zombie_rib',hp:30,spd:96,dmg:10,r:30,xp:2,scale:0.95,bulk:1.25},
+  stalker:{model:'zombie_arm',hp:42,spd:158,dmg:14,r:26,xp:3,scale:0.9,bulk:0.85}};
 function waveScale(w){
-  return{hp:1+(w-1)*0.3+Math.pow(Math.max(0,w-6),1.6)*0.06,
-    dmg:1+(w-1)*0.11,spd:1+Math.min(0.4,(w-1)*0.028)};
+  return{hp:1+(w-1)*0.23+Math.pow(Math.max(0,w-7),1.65)*0.055,
+    dmg:1+(w-1)*0.09,spd:(1+Math.min(0.38,(w-1)*0.025))*DAILY.spd};
 }
 function spawnZombie(type,opts){
   opts=opts||{};
@@ -6115,6 +6126,8 @@ function spawnZombie(type,opts){
   setHeldWeapon(rig,null,true);
   if(elite){rig.glowHex=0x4a3005;setRigTint(rig,0x4a3005,[1.35,1.12,0.55])}
   if(boss){rig.glowHex=0x330d08;setRigTint(rig,0x330d08,[0.82,0.5,0.46])}
+  if(type==='exploder'&&!elite&&!boss){rig.glowHex=0x1d3a08;setRigTint(rig,0x1d3a08,[0.62,1.25,0.5])}
+  if(type==='stalker'&&!elite&&!boss){rig.glowHex=0x240a3a;setRigTint(rig,0x240a3a,[0.72,0.55,1.2])}
   const hpMul=sc.hp*(elite?6.5:1)*(boss?1:1);
   const z={type,def,rig,x,y,vx:0,vy:0,kx:0,ky:0,
     hp:def.hp*hpMul*(boss?26:1),maxhp:def.hp*hpMul*(boss?26:1),
@@ -6168,17 +6181,17 @@ function killZombie(z){
     {color:[0x5a1410,0x7a1e14,0x9ad84a,0x3d0f0c],speed:z.boss?380:220,up:260,
      life:0.75,size:13,grav:560});
   /* xp gems: split big values */
-  let xp=z.xp;
+  let xp=Math.round(z.xp*DAILY.xp);
   while(xp>=20){dropGem(z.x+rand(-30,30),z.y+rand(-30,30),20);xp-=20}
   while(xp>=5){dropGem(z.x+rand(-26,26),z.y+rand(-26,26),5);xp-=5}
   while(xp>0){dropGem(z.x+rand(-22,22),z.y+rand(-22,22),1);xp--}
   if(z.elite){
-    G.runCores+=3;
+    G.runCores+=Math.round(3*DAILY.cores);
     dropPickup('chest',z.x,z.y);
     banner('ELITE SLAIN','+3 CORES · A CHEST DROPS');
   }
   if(z.boss){
-    G.runCores+=15;
+    G.runCores+=Math.round(15*DAILY.cores);
     G.shake=Math.max(G.shake,17);
     dropPickup('chest',z.x,z.y);
     dropPickup('heal',z.x+90,z.y+40);
@@ -6190,6 +6203,14 @@ function killZombie(z){
     if(roll<0.016)dropPickup('heal',z.x,z.y);
     else if(roll<0.021)dropPickup('magnet',z.x,z.y);
   }
+  if(z.type==='exploder'&&!z.boss){
+    AU.play('boom',0.8);G.shake=Math.max(G.shake,8);
+    ringFx(z.x,z.y,190,0x9ad84a,0.45,0.8);
+    burst(z.x,50,z.y,34,{color:[0x9ad84a,0x5a8a2a,0xd8f84a],speed:330,up:260,life:0.6,size:14,grav:520});
+    if(Math.hypot(P.x-z.x,P.y-z.y)<175)hurtPlayer(16+G.wave*1.2,z.x,z.y,true);
+    for(const o of zombies)if(o!==z&&!o.dead&&dist2(o.x,o.y,z.x,z.y)<200*200){o.hp-=55;if(o.hp<=0&&!o.dead)killZombie(o)}
+  }
+  if(G.kills>0&&G.kills%50===0)banner(G.kills+' KILLS','THE FIRE STILL BURNS');
   updateHUD();
 }
 function updateZombies(dt){
@@ -6238,7 +6259,7 @@ function updateZombies(dt){
       }
     }else{
       /* wobble so the horde does not march in lockstep */
-      const wob=Math.sin(G.time*1.7+z.wob)*0.22;
+      const wob=Math.sin(G.time*(z.type==='stalker'?4.2:1.7)+z.wob)*(z.type==='stalker'?0.65:0.22);
       const ca=Math.cos(wob),sa=Math.sin(wob);
       mvx=(dx/d*ca-dy/d*sa)*z.spd;
       mvy=(dx/d*sa+dy/d*ca)*z.spd;
@@ -6333,16 +6354,17 @@ function collideWorld(e,r){
 /* ---------------- waves ---------------- */
 function waveComposition(w){
   const q=[];
-  const total=9+w*6;
+  const total=Math.round((8+w*5+(w>10?(w-10)*2:0))*(DAILY.swarm||1));
   for(let i=0;i<total;i++){
     const roll=Math.random();
     let type='shambler';
-    if(w>=4&&roll<0.07+Math.min(0.1,w*0.006))type='brute';
-    else if(w>=3&&roll<0.24)type='spitter';
-    else if(w>=2&&roll<0.52)type='runner';
+    if(w>=6&&roll<0.08)type='stalker';
+    else if(w>=4&&roll<0.17)type='exploder';
+    else if(w>=4&&roll<0.17+0.05+Math.min(0.08,w*0.005))type='brute';
+    else if(w>=3&&roll<0.40)type='spitter';
+    else if(w>=2&&roll<0.64)type='runner';
     q.push(type);
   }
-  /* shuffle so types mix */
   for(let i=q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[q[i],q[j]]=[q[j],q[i]]}
   return q;
 }
@@ -6372,6 +6394,10 @@ function startWave(w){
     burst(ally.x,80,ally.y,20,{color:[0xffd98a,0x8fe388],speed:170,up:240,life:0.7,size:11,grav:260});
   }
   G.eliteT=Math.max(16,34-w);
+  if(w===2)setTimeout(()=>{if(G.mode==='play')hint('Grab <b>green gems</b> to level up.<br>Choose a card — stack weapons.',6)},3200);
+  if(w===4)setTimeout(()=>{if(G.mode==='play')hint('<b>Green exploders</b> blow up — kill them from range!',6)},3200);
+  if(w===6)setTimeout(()=>{if(G.mode==='play')hint('<b>Purple stalkers</b> zigzag fast. Keep moving!',6)},3200);
+  if(w>1&&w%7===0){banner('☠ BLOOD MOON ☠','THE HORDE SURGES');for(let i=0;i<8+w;i++)G.spawnQueue.push(pick(['runner','shambler','exploder']))}
   updateHUD();
 }
 function updateWaves(dt){
@@ -6402,19 +6428,20 @@ function updateWaves(dt){
       G.spawnT=Math.max(0.22,0.85-G.wave*0.045);
       const batch=Math.min(G.spawnQueue.length,1+Math.floor(G.wave/3));
       for(let i=0;i<batch;i++){
-        if(aliveZombies()>=55)break;
+        if(aliveZombies()>=50)break;
         spawnZombie(G.spawnQueue.shift());
       }
     }
     const bossAlive=G.boss&&!G.boss.dead;
     if(!bossAlive&&G.spawnQueue.length===0&&aliveZombies()<=2){
       /* wave cleared */
-      const bonus=2+G.wave;
+      const bonus=Math.round((2+G.wave)*DAILY.cores);
       G.runCores+=bonus;
       AU.play('waveclear');
       banner('WAVE '+G.wave+' CLEARED','+'+bonus+' CORES · BREATHE');
       G.waveState='breather';G.waveTimer=7;
       if(Math.random()<0.55)dropPickup('heal',rand(-260,260),rand(-260,260));
+      if(G.wave%3===0){dropPickup('chest',rand(-320,320),rand(-320,320));banner('SUPPLY DROP','A CHEST NEAR THE FIRE')}
       updateHUD();
     }
   }
@@ -6998,6 +7025,8 @@ function showDeath(){
   META.bestWave=Math.max(META.bestWave,G.wave);
   META.bestKills=Math.max(META.bestKills,G.kills);
   META.bestTime=Math.max(META.bestTime,Math.floor(G.time));
+  if(META.daily.key!==DAILY.key){META.daily={key:DAILY.key,best:0}}
+  META.daily.best=Math.max(META.daily.best,G.wave);
   const earned=G.runCores;
   bankCores();
   $('stTime').textContent=fmtTime(G.time);
@@ -7047,6 +7076,7 @@ function updateTitle(){
   $('bestLine').textContent=META.bestWave>0
     ?'BEST WAVE '+META.bestWave+' · '+META.bestKills+' KILLS · ◆ '+META.cores+' CORES'
     :'◆ '+META.cores+' CORES · HOW LONG CAN YOU LAST?';
+  $('bestLine').textContent+='\n☾ DAILY: '+DAILY.name+' — '+DAILY.desc+(META.daily.key===DAILY.key&&META.daily.best?' · TODAY BEST WAVE '+META.daily.best:'');
   $('soundBtnT').textContent=SET.sound?'SOUND ON':'SOUND OFF';
 }
 function syncToggles(){
