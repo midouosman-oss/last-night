@@ -170,3 +170,15 @@ sprite cast and Three.js world:
 - One-thumb joystick, auto-fire everything, clean comic HUD, no music,
   no transport. Saves migrate with bonus cores.
 
+## 31. V3.1 REAL 3D MODELS (Modi, 2026-12-12)
+
+Modi rejected sprites ("нету никакой мобильности... сделай 3D-шные
+модели, плавно чтобы двигались, как нормальная игра — Last Survival /
+Kingdom"). Presentation replaced, loop unchanged:
+
+- Articulated low-poly 3D characters (shoulder/elbow/hip/knee joints),
+  per-type silhouettes, weapons in hands, 4-legged dog.
+- Procedural animation: speed-matched gait, turn smoothing, accel
+  easing, aim/strafe, per-weapon attacks, flinch/death, zombie
+  shamble, dog trot/gallop.
+- Title screen = live 3D camp orbit. No music, no transport.

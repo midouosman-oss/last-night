@@ -1,7 +1,28 @@
 # LAST NIGHT — Waves & Colony
 
-**Current build: v3.0 — Waves** (badge on the title screen; hard-refresh if
-you don't see "★ V3.0 — WAVES ★").
+**Current build: v3.1 — 3D** (badge on the title screen; hard-refresh if
+you don't see "★ V3.1 — 3D ★").
+
+## v3.1 — real 3D animated models (sprites removed)
+
+Modi rejected sprite characters: no mobility, not a normal game. v3.1
+replaces every character with articulated 3D models (Last Day on Earth /
+State of Survival style) and smooth procedural animation, keeping the
+v3.0 wave/colony loop exactly:
+
+- Jointed hero/survivors (woman, farmer, medic, hunter)/zombie types
+  (shambler, runner, spitter, exploder, brute, crowned boss) and a
+  4-legged dog — shaped geometry, clothing, backpacks, hats, beards.
+- Walk/run cycles matched to speed (no foot sliding), idle breathing,
+  smooth turning (no snapping), acceleration/deceleration easing,
+  strafe-aiming with upper-body twist, attack animation per weapon
+  (bow draw/release, rifle/pistol recoil, shotgun pump, axe chop,
+  throw), zombie shamble with reaching arms, runner sprint, brute
+  stomp, dog trot/gallop/tail-wag/bite lunge, hit flinch, death fall.
+- Weapons visible in hands and switch with the active weapon.
+- Living 3D camp behind the title screen (slow orbit, hero draws bow).
+- File shrank to ~750 KB (630 KB of sprite data removed); old v3 saves
+  load unchanged.
 
 ## v3.0 — overnight redesign: wave + level-up roguelite × colony
 
