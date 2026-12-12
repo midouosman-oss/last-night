@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b1410">
-<title>LAST NIGHT — V4.2</title>
+<title>LAST NIGHT — V5.0</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;overflow:hidden;background:#0b1410;overscroll-behavior:none;
@@ -119,17 +119,17 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .screen{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;
   justify-content:center;padding:calc(14px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom))}
 #title{justify-content:flex-end;background:linear-gradient(180deg,rgba(4,10,12,.42) 0%,transparent 34%,transparent 52%,rgba(3,8,8,.78) 100%)}
-#logoWrap{text-align:center;margin-bottom:auto;padding-top:4vh}
+#logoWrap{text-align:center;margin-bottom:auto;padding-top:7vh}
 #badge{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.32em;color:#ffd9a0;
   border:1px solid rgba(255,190,100,.55);border-radius:999px;padding:5px 14px 5px 17px;
   background:rgba(20,12,4,.5);backdrop-filter:blur(4px)}
-#logo{font-size:clamp(52px,13vw,118px);font-weight:900;letter-spacing:.1em;line-height:.98;margin-top:10px;
+#logo{font-size:clamp(42px,9.5vw,82px);font-weight:900;letter-spacing:.1em;line-height:.98;margin-top:10px;
   color:#f7ecd2;text-shadow:0 6px 0 rgba(60,26,6,.55),0 14px 44px rgba(0,0,0,.9),0 0 70px rgba(255,130,40,.28)}
 #logo span{color:#ff9c2e}
 #tagline{font-size:clamp(12px,2.6vw,15px);font-weight:700;letter-spacing:.42em;color:#d8e8d2;
   text-shadow:0 2px 10px #000;margin-top:8px}
-#titlePanel{width:min(560px,94vw);display:flex;flex-direction:column;align-items:center;gap:12px}
-#bestLine{white-space:pre-line;line-height:1.7;font-size:13px;font-weight:800;letter-spacing:.18em;color:#ffe2ae;text-shadow:0 1px 8px #000}
+#titlePanel{width:min(560px,94vw);display:flex;flex-direction:column;align-items:center;gap:9px}
+#bestLine{max-width:92vw;text-align:center;white-space:pre-line;line-height:1.7;font-size:13px;font-weight:800;letter-spacing:.18em;color:#ffe2ae;text-shadow:0 1px 8px #000}
 .bigBtn{pointer-events:auto;width:min(340px,86vw);padding:17px 20px;border-radius:16px;
   font-size:24px;font-weight:900;letter-spacing:.24em;color:#2a1500;
   background:linear-gradient(180deg,#ffc44d,#f08a12);box-shadow:0 8px 30px rgba(240,140,20,.4),inset 0 2px 0 rgba(255,255,255,.5);
@@ -244,6 +244,50 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   .bigBtn{padding:13px;font-size:20px}
   .card .ds{min-height:40px}
 }
+
+/* ---------- v5 campaign UI ---------- */
+#topBar{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.resPill{background:rgba(6,14,13,.78);border:1px solid rgba(255,190,100,.45);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:900;letter-spacing:.08em}
+#objPanel{position:absolute;top:calc(112px + env(safe-area-inset-top));left:12px;width:min(300px,62vw);background:linear-gradient(180deg,rgba(10,22,20,.86),rgba(6,13,13,.82));border:1px solid rgba(255,190,100,.5);border-left:4px solid #ffb02e;border-radius:14px;padding:10px 12px;backdrop-filter:blur(5px)}
+#objTitle{font-size:11px;font-weight:900;letter-spacing:.28em;color:#ffb02e}
+#objText{font-size:15px;font-weight:900;line-height:1.25;margin-top:3px}
+#objBar{height:7px;background:rgba(255,255,255,.16);border-radius:4px;margin-top:8px;overflow:hidden}
+#objFill{height:100%;width:0%;background:linear-gradient(90deg,#37d99a,#a8f06a);transition:width .2s}
+#objMeta{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:#cfe3d2;margin-top:5px}
+#minimap{position:absolute;right:12px;top:calc(112px + env(safe-area-inset-top));width:112px;height:112px;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:rgba(5,12,10,.72);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#zoneText{position:absolute;bottom:calc(176px + env(safe-area-inset-bottom));left:14px;font-size:12px;font-weight:900;letter-spacing:.3em;color:#ffe2ae;text-shadow:0 2px 10px #000;white-space:nowrap}
+.menuGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(420px,92vw)}
+.modeBtn{padding:11px 10px;border-radius:16px;background:rgba(10,22,20,.8);border:1px solid rgba(255,255,255,.32);font-weight:900;letter-spacing:.12em;font-size:15px;backdrop-filter:blur(5px)}
+.modeBtn small{display:block;font-size:11px;letter-spacing:.08em;color:#cfe3d2;margin-top:4px;font-weight:700}
+.modeBtn:active{transform:scale(.96)}
+.chapterBlock{margin:16px 0 4px;text-align:left}
+.chapterBlock h3{font-size:15px;letter-spacing:.24em;color:#ffb02e}
+.chapterBlock p{font-size:12.5px;color:#c9ddc9;margin:3px 0 10px;line-height:1.45}
+.nightGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.nightBtn{min-width:0;overflow:hidden;aspect-ratio:.86;border-radius:14px;background:linear-gradient(180deg,rgba(36,54,48,.95),rgba(12,24,22,.95));border:1.5px solid rgba(255,255,255,.25);font-weight:900;padding:6px 2px}
+.nightBtn .n{font-size:20px}.nightBtn .o{font-size:9px;letter-spacing:.08em;color:#cfe3d2;margin-top:2px;line-height:1.2}.nightBtn .st{color:#ffb02e;font-size:12px;margin-top:2px}
+.nightBtn.locked{opacity:.38;filter:grayscale(.8)}
+.nightBtn.done{border-color:#37d99a}.nightBtn.current{border-color:#ffb02e;box-shadow:0 0 18px rgba(255,176,46,.35)}
+.nightBtn:active:not(.locked){transform:scale(.95)}
+.storyCard{width:min(560px,94vw);border-radius:22px;padding:24px;background:linear-gradient(180deg,rgba(16,28,26,.94),rgba(7,14,14,.94));border:1px solid rgba(255,190,100,.45);box-shadow:0 24px 70px rgba(0,0,0,.65);text-align:center}
+.kicker{font-size:11px;font-weight:900;letter-spacing:.34em;color:#ffb02e}
+.storyCard h2{font-size:clamp(28px,7vw,44px);letter-spacing:.12em;margin:8px 0}
+.storyText{font-size:15.5px;line-height:1.65;color:#e6efdc;text-align:left;margin:14px 2px}
+.objBox{background:rgba(255,176,46,.1);border:1px solid rgba(255,176,46,.4);border-radius:14px;padding:12px;text-align:left;font-size:14px;line-height:1.5}
+.buildGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.buildCard{text-align:left;border-radius:16px;padding:14px;background:rgba(18,32,29,.92);border:1px solid rgba(255,255,255,.2)}
+.buildCard .nm{font-weight:900;letter-spacing:.06em}.buildCard .ds{font-size:12.5px;color:#c9ddc9;line-height:1.45;margin:5px 0;min-height:54px}
+.buildCard button{width:100%;padding:10px;border-radius:11px;background:linear-gradient(180deg,#ffc44d,#f08a12);color:#2a1500;font-weight:900}
+.buildCard button:disabled{background:rgba(255,255,255,.12);color:#93a894}
+.heroGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.heroBtn{border-radius:14px;padding:11px 4px;background:rgba(18,32,29,.92);border:1.5px solid rgba(255,255,255,.2);font-weight:900;font-size:13px}
+.heroBtn small{display:block;color:#c9ddc9;font-size:10.5px;margin-top:3px;line-height:1.3}
+.heroBtn.sel{border-color:#ffb02e;box-shadow:0 0 16px rgba(255,176,46,.3)}
+.heroBtn.locked{opacity:.4}
+.tutRow{display:flex;gap:12px;text-align:left;padding:11px 4px;border-top:1px solid rgba(255,255,255,.09);font-size:14px;line-height:1.5}
+.tutRow b{color:#ffb02e}.tutNum{flex:0 0 30px;height:30px;border-radius:50%;background:#ffb02e;color:#2a1500;display:flex;align-items:center;justify-content:center;font-weight:900}
+#victoryStars{font-size:46px;letter-spacing:.18em;color:#ffb02e;text-shadow:0 0 30px rgba(255,176,46,.6)}
+@media(max-width:560px){#minimap{width:84px;height:84px;top:calc(150px + env(safe-area-inset-top))}#objPanel{top:calc(104px + env(safe-area-inset-top));width:58vw}.buildGrid{grid-template-columns:1fr}.heroGrid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -273,6 +317,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
     <div id="bossBar"><div id="bossFill"></div></div>
   </div>
   <div id="comboPill" class="hidden"><span id="comboText">×2 COMBO 0</span><small id="comboSub">XP BONUS</small><div id="comboBar"><div id="comboFill"></div></div></div>
+  <div id="objPanel" class="hidden"><div id="objTitle">OBJECTIVE</div><div id="objText">Survive</div><div id="objBar"><div id="objFill"></div></div><div id="objMeta"></div></div>
+  <canvas id="minimap" width="224" height="224" class="hidden"></canvas>
+  <div id="zoneText"></div>
   <div id="banner"><div id="bannerMain">WAVE 1</div><div id="bannerSub">THEY ARE COMING</div></div>
   <div id="hint"></div>
 </div>
@@ -281,25 +328,67 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 <button id="dashBtn" class="hidden" aria-label="Dash">DASH</button>
 <div id="achToast"><div class="t1">★ ACHIEVEMENT ★</div><div class="t2" id="achName"></div><div class="t3" id="achDesc"></div></div>
 
-<div id="title" class="screen">
+<div id="title" class="screen"><div id="topBar"><span class="resPill" id="topCores">◆ 0</span><span class="resPill" id="topScrap">⚙ 0 SCRAP</span><span class="resPill" id="topProg">CH 1 · NIGHT 1</span></div>
   <div id="logoWrap">
-    <div id="badge">★ V4.2 — LAST NIGHT ★</div>
+    <div id="badge">★ V5.0 — LAST NIGHT ★</div>
     <div id="logo">LAST <span>NIGHT</span></div>
-    <div id="tagline">SURVIVE THE DARK</div>
+    <div id="tagline">THE CAMPAIGN BEGINS</div>
   </div>
   <div id="titlePanel">
     <div id="bestLine"></div>
     <button id="playBtn" class="bigBtn" disabled>LOADING…</button>
-    <div class="rowBtns">
-      <button id="shopBtn" class="ghostBtn">⬆ UPGRADES</button>
-      <button id="soundBtnT" class="ghostBtn">SOUND ON</button>
+    <div class="menuGrid">
+      <button id="endlessBtn" class="modeBtn">☠ ENDLESS<small>Survive as long as you can</small></button>
+      <button id="shopBtn" class="modeBtn">⬆ UPGRADES<small>Spend cores · achievements</small></button>
+      <button id="campBtn" class="modeBtn">⛺ CAMP<small>Build before the night</small></button>
+      <button id="howBtn" class="modeBtn">? HOW TO PLAY<small>Tutorial &amp; objectives</small></button>
     </div>
-    <div id="howto">Drag the <b>joystick</b> to move — your weapons fire on their own.<br>
-      Collect <b>gems</b>, level up, evolve a maxed weapon, and hold the campfire until dawn.<br>
-      <b>DASH</b> button / Space = burst of speed with brief invincibility.</div>
+    <div class="rowBtns"><button id="soundBtnT" class="ghostBtn">SOUND ON</button></div>
+    <div id="howto">3 chapters · 15 nights · defend the fire, escort survivors,<br>collect cores and kill what hunts you.</div>
   </div>
 </div>
 
+
+<div id="campaignScreen" class="screen dim hidden"><div class="panel">
+<h2>CAMPAIGN</h2><div class="sub" id="campSub">Three chapters. Fifteen nights. One fire.</div>
+<div id="chapterWrap"></div>
+<div class="closeRow"><button id="campaignClose" class="ghostBtn">BACK</button></div></div></div>
+
+<div id="storyScreen" class="screen dim hidden"><div class="storyCard">
+<div class="kicker" id="storyKicker">CHAPTER 1 · NIGHT 1</div><h2 id="storyTitle">First Fire</h2>
+<div class="storyText" id="storyText"></div><div class="objBox" id="storyObj"></div>
+<div class="menuCol" style="margin-left:auto;margin-right:auto">
+<button id="storyPrepBtn" class="bigBtn">☀ DAY PREP</button>
+<button id="storyStartBtn" class="ghostBtn">SKIP TO NIGHT ▶</button>
+<button id="storyBackBtn" class="ghostBtn">BACK TO MAP</button></div></div></div>
+
+<div id="prepScreen" class="screen dim hidden"><div class="panel">
+<h2>☀ DAY PREP</h2><div class="sub" id="prepSub">Build the camp before dark.</div>
+<div class="kicker" style="text-align:center">CHOOSE YOUR SURVIVOR</div><div class="heroGrid" id="heroGrid"></div>
+<div class="buildGrid" id="buildGrid"></div>
+<div class="menuCol" style="margin-left:auto;margin-right:auto">
+<button id="prepStartBtn" class="bigBtn">🌙 START NIGHT</button>
+<button id="prepBackBtn" class="ghostBtn">BACK</button></div></div></div>
+
+<div id="howScreen" class="screen dim hidden"><div class="panel">
+<h2>HOW TO PLAY</h2><div class="sub">You move. Your weapons do the killing.</div>
+<div class="tutRow"><span class="tutNum">1</span><span><b>Drag anywhere</b> for the joystick. Push to the edge to sprint. <b>DASH</b> gives brief invincibility.</span></div>
+<div class="tutRow"><span class="tutNum">2</span><span>Weapons fire automatically. Collect <b>green gems</b>, level up and choose 1 of 3 cards. Max a weapon to <b>evolve</b> it.</span></div>
+<div class="tutRow"><span class="tutNum">3</span><span>Every night has an <b>objective</b> in the top-left panel. Follow the gold marker on the minimap.</span></div>
+<div class="tutRow"><span class="tutNum">4</span><span><b>Defend:</b> zombies attack the campfire. <b>Escort:</b> stay near the survivor and lead them to the ring. <b>Collect:</b> grab gold core shards in the zones.</span></div>
+<div class="tutRow"><span class="tutNum">5</span><span>By day, spend <b>scrap</b> on camp buildings. New zones, weapons, survivors and bosses unlock as chapters fall.</span></div>
+<div class="closeRow"><button id="howClose" class="ghostBtn">GOT IT</button></div></div></div>
+
+<div id="victoryScreen" class="screen dim hidden">
+<div class="kicker">NIGHT SURVIVED</div><div id="victoryStars">★★★</div>
+<div id="cardsTitle">DAWN BREAKS</div><div id="cardsSub">THE FIRE STILL BURNS</div>
+<div id="statGrid">
+<div class="stat"><div class="v" id="vKills">0</div><div class="k">KILLS</div></div>
+<div class="stat"><div class="v" id="vTime">0:00</div><div class="k">TIME</div></div>
+<div class="stat gold"><div class="v" id="vCores">+0</div><div class="k">CORES</div></div>
+<div class="stat gold"><div class="v" id="vScrap">+0</div><div class="k">SCRAP</div></div></div>
+<div class="menuCol"><button id="victoryNextBtn" class="bigBtn">NEXT NIGHT ▶</button>
+<button id="victoryTitleBtn" class="ghostBtn">TITLE</button></div></div>
 <div id="shopScreen" class="screen dim hidden">
   <div class="panel">
     <h2>PERMANENT UPGRADES</h2>
@@ -4728,7 +4817,7 @@ const ASSET_DEF={
  pine:{s:185},birch:{s:102},autumn:{s:112},bunny:{s:0.34,clips:'bunny'},bow:{s:0.55}};
 'use strict';
 /* ================================================================
-   LAST NIGHT v4.2 — arena survival. One hero, one dog, one fire.
+   LAST NIGHT v5.0 — campaign survival. Three chapters, fifteen nights, one fire.
    Weapons fire themselves; you just have to not die.
    ================================================================ */
 const $=id=>document.getElementById(id);
@@ -4744,7 +4833,7 @@ function angDiff(a,b){let d=(a-b)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;r
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);
   t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const fmtTime=s=>{s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-const ARENA_R=900;
+let ARENA_R=900; /* playable radius grows as zones unlock */
 
 /* ---------------- persistent meta + settings ---------------- */
 function loadJSON(k,def){try{const v=JSON.parse(localStorage.getItem(k));return v?Object.assign(def,v):def}catch(e){return def}}
@@ -4753,6 +4842,11 @@ const META=loadJSON('ln4-meta',{cores:0,bestWave:0,bestKills:0,bestTime:0,totalK
 if(!META.shop)META.shop={};
 for(const k of['dmg','hp','spd','mag','arm','xp','luck'])if(!META.shop[k])META.shop[k]=0;
 if(!META.ach)META.ach={};if(!META.totalKills)META.totalKills=0;if(!META.bestCombo)META.bestCombo=0;
+if(!META.camp5)META.camp5={unlocked:1,stars:{},scrap:60,build:{palisade:0,tower:0,forge:0,infirmary:0,lanterns:0},hero:'hero',tutorial:0};
+if(!META.camp5.build)META.camp5.build={palisade:0,tower:0,forge:0,infirmary:0,lanterns:0};
+for(const k of['palisade','tower','forge','infirmary','lanterns'])if(!META.camp5.build[k])META.camp5.build[k]=0;
+if(!META.camp5.stars)META.camp5.stars={};if(META.camp5.scrap===undefined)META.camp5.scrap=60;
+if(!META.camp5.unlocked)META.camp5.unlocked=1;if(!META.camp5.hero)META.camp5.hero='hero';
 const ACH=[
  {id:'first',name:'First Blood',desc:'Kill your first zombie',reward:5},
  {id:'k100',name:'Centurion',desc:'100 kills in one run',reward:15},
@@ -4925,6 +5019,48 @@ const SHOP=[
   {id:'xp',name:'Gem Wisdom',icon:'crit',desc:r=>'+6% XP from gems · now +'+(r*6)+'%'},
   {id:'luck',name:'Core Luck',icon:'cores',desc:r=>'+8% cores earned · now +'+(r*8)+'%'}];
 const SHOP_COST=[12,28,55,95,150];
+
+/* ---------------- v5 campaign ---------------- */
+const CHAPTERS=[
+ {name:'CHAPTER 1 · THE CLEARING',zone:'Camp Clearing',radius:900,
+  desc:'You wake by a dead fire with a dog, an axe and no memory of the road. Hold the clearing.'},
+ {name:'CHAPTER 2 · THE OLD HIGHWAY',zone:'Old Highway & Ruins',radius:1120,
+  desc:'The fog pulls back from a cracked highway, a gas station and houses nobody left alive.'},
+ {name:'CHAPTER 3 · THE HOLLOW LAKE',zone:'Hollow Lake & Deep Forest',radius:1340,
+  desc:'Something old nests by the black water. End it, or the nights never end.'}];
+const NIGHTS=[
+ {t:'First Fire',obj:'survive',waves:3,story:'The fire is lit. The dog will not stop staring into the trees. Whatever took the others is still out there — and now it knows your smell.'},
+ {t:'Teeth in the Dark',obj:'defend',waves:3,story:'They do not only hunt you. They hunt the light. If the campfire dies, the clearing belongs to them.'},
+ {t:'A Voice Calling',obj:'escort',waves:3,story:'A survivor is trapped beyond the tents, calling your name. Get her to the extraction ring — alive.'},
+ {t:'Shards of the Old World',obj:'collect',waves:3,need:5,story:'Gold core shards fell with the first fog. The forge can burn them into power. Gather them before dawn.'},
+ {t:'The Brute',obj:'boss',boss:'brute',waves:3,story:'Trees snap in the dark. Something huge is coming to finish what the horde started.'},
+ {t:'Cracked Asphalt',obj:'survive',waves:3,story:'The highway is open: wrecked cars, a dead gas station, and fresh tracks in the ash. Push north.'},
+ {t:'Hold the Station',obj:'defend',waves:4,story:'Fuel, food, a roof. The gas station is worth holding — and the dead agree. Keep the fire alive.'},
+ {t:'The Mechanic',obj:'escort',waves:3,story:'Matt fixed engines before the end. Now he is pinned in the ruins. Bring him home and the camp gains a gun.'},
+ {t:'Core Run',obj:'collect',waves:4,need:7,story:'More shards glitter along the highway. Every one you carry makes the next night survivable.'},
+ {t:'The Hunter',obj:'boss',boss:'hunter',waves:3,story:'It does not shamble. It stalks, zigzags, and calls the pack. Tonight it comes for you personally.'},
+ {t:'Black Water',obj:'survive',waves:4,story:'The lake is still as glass and twice as dark. Shapes move under the surface. Survive the shore.'},
+ {t:'Last Light',obj:'defend',waves:4,story:'One fire between the camp and the lake. If it goes out, nobody sees the dawn.'},
+ {t:'Sam',obj:'escort',waves:4,story:'The last survivor is out there by the deep forest. Bring Sam home and the camp is whole again.'},
+ {t:'Heart of the Forest',obj:'collect',waves:4,need:9,story:'The deepest shards yet, scattered through the pines. Take them all. Leave nothing for the Hollow.'},
+ {t:'The Hollow King',obj:'boss',boss:'hollow',waves:4,story:'It wears a crown of ribs and every zombie you killed bows to it. Kill the king. End the nights.'}];
+const OBJ_LABEL={survive:'SURVIVE THE NIGHT',defend:'DEFEND THE CAMPFIRE',escort:'ESCORT THE SURVIVOR',
+  collect:'COLLECT CORE SHARDS',boss:'KILL THE BOSS'};
+const BUILDINGS=[
+ {id:'palisade',name:'🪵 Palisade',desc:l=>'Spiked ring around the fire. Zombies near camp are slowed and the fire takes '+(l*22)+'% less damage.',cost:[40,80,140]},
+ {id:'tower',name:'🗼 Watchtower',desc:l=>'Survivors at the fire deal +'+(l*35)+'% damage and shoot further.',cost:[50,100,170]},
+ {id:'forge',name:'⚒ Forge',desc:l=>'Your weapons deal +'+(l*8)+'% damage. Scrap becomes steel.',cost:[45,90,150]},
+ {id:'infirmary',name:'⛑ Infirmary',desc:l=>'Heal '+(l*4)+' HP/s near the fire and start nights +'+(l*15)+' max HP.',cost:[40,85,145]},
+ {id:'lanterns',name:'🏮 Lantern Line',desc:l=>'Lanterns push back the dark: +'+(l*22)+'% gem magnet, zombies near camp slower.',cost:[35,75,130]}];
+const HEROES=[
+ {id:'hero',model:'hero',name:'SHAUN',desc:'Balanced. +10% damage.',unlock:1},
+ {id:'lis',model:'lis',name:'LIS',desc:'Fast. +12% speed, -10 HP.',unlock:4},
+ {id:'matt',model:'matt',name:'MATT',desc:'Tough. +30 HP, -6% speed.',unlock:9},
+ {id:'sam',model:'sam',name:'SAM',desc:'Deadeye. +10% crit.',unlock:14}];
+const WEAPON_UNLOCK={axe:1,bow:1,orbit:2,pistol:3,molotov:5,shotgun:7,lightning:9,drone:12};
+function nightDef(n){return NIGHTS[clamp(n,1,15)-1]}
+function chapterOf(n){return Math.floor((clamp(n,1,15)-1)/5)}
+function weaponUnlocked(id){return META.camp5.unlocked>=(WEAPON_UNLOCK[id]||1)}
 
 /* ---------------- three.js scene ---------------- */
 let renderer,scene,camera,hemi,sun,fireLight,moonLight;
@@ -5307,8 +5443,8 @@ function impostorForest(rng){
       trees.push({x:Math.cos(a)*r,y:Math.sin(a)*r,h:h0+rng()*(h1-h0),rot:rng()*TAU});
     }
   };
-  ring(150,1180,1600,430,640);
-  ring(120,1600,2200,560,840);
+  ring(150,1500,1900,430,640);
+  ring(120,1900,2500,560,840);
   const dummy=new THREE.Object3D();
   const coneGeo=new THREE.ConeGeometry(1,1,7);
   const cones=new THREE.InstancedMesh(coneGeo,
@@ -5346,9 +5482,9 @@ function buildForest(){
       arr.push({x:Math.cos(a)*r,y:Math.sin(a)*r,rot:rng()*TAU,s,sy:s*(0.92+rng()*0.3)});
     }
   };
-  ring(104,940,1210,0.8,1.25,pines,ASSET_DEF.pine.s*1.55);
-  ring(26,960,1380,0.85,1.25,birches,ASSET_DEF.birch.s*1.5);
-  ring(13,980,1350,0.85,1.2,autumns,ASSET_DEF.autumn.s*1.45);
+  ring(120,1400,1680,0.8,1.25,pines,ASSET_DEF.pine.s*1.55);
+  ring(30,1420,1750,0.85,1.25,birches,ASSET_DEF.birch.s*1.5);
+  ring(16,1440,1720,0.85,1.2,autumns,ASSET_DEF.autumn.s*1.45);
   impostorForest(rng);
   /* a few brave trees inside the clearing edge (with colliders) */
   const inner=[[-640,-420],[700,-300],[-520,560],[610,520],[-780,60],[120,-790]];
@@ -5365,7 +5501,7 @@ function buildForest(){
   const tufts=new THREE.InstancedMesh(tuftGeo,lamb(0x2f4728),300);
   const dummy=new THREE.Object3D();
   for(let i=0;i<300;i++){
-    const a=rng()*TAU,r=400+Math.pow(rng(),0.7)*500;
+    const a=rng()*TAU,r=400+Math.pow(rng(),0.7)*880;
     dummy.position.set(Math.cos(a)*r,12,Math.sin(a)*r);
     dummy.rotation.set((rng()-0.5)*0.35,rng()*TAU,(rng()-0.5)*0.35);
     const s=0.55+rng()*0.9;dummy.scale.set(s,s*(0.8+rng()*0.7),s);
@@ -5376,7 +5512,7 @@ function buildForest(){
   const rockGeo=new THREE.DodecahedronGeometry(26,0);
   const rocks=new THREE.InstancedMesh(rockGeo,lamb(0x5c6058),60);
   for(let i=0;i<60;i++){
-    const a=rng()*TAU,r=430+rng()*450;
+    const a=rng()*TAU,r=430+rng()*820;
     dummy.position.set(Math.cos(a)*r,8,Math.sin(a)*r);
     dummy.rotation.set(rng()*3,rng()*3,rng()*3);
     const s=0.4+rng()*1.1;dummy.scale.set(s,s*0.62,s);
@@ -5559,7 +5695,7 @@ function buildSky(){
   const FN=90,fpos=new Float32Array(FN*3);
   fireflies={n:FN,base:[],geo:new THREE.BufferGeometry()};
   for(let i=0;i<FN;i++){
-    const a=rand(0,TAU),r=rand(180,880);
+    const a=rand(0,TAU),r=rand(180,1250);
     fireflies.base.push({x:Math.cos(a)*r,y:rand(26,120),z:Math.sin(a)*r,
       ph:rand(0,TAU),sp:rand(0.25,0.7)});
   }
@@ -5652,7 +5788,9 @@ const G={mode:'boot',time:0,wave:0,waveState:'idle',waveTimer:0,spawnQueue:[],sp
   trickleT:6,kills:0,runCores:0,shake:0,slowmo:0,levelQueue:0,rerollsUsed:0,
   boss:null,mini:null,eliteT:26,pickupT:20,hintT:0,allyCount:0,night:0,fpsAcc:0,fpsN:0,fpsT:0,
   camX:0,camY:0,titleA:0.6,started:false,combo:0,comboT:0,bestCombo:0,hitStop:0,hudT:0,
-  weather:'clear',weatherT:0,weatherNext:38,boltT:5,statsCache:null};
+  weather:'clear',weatherT:0,weatherNext:38,boltT:5,statsCache:null,
+  runMode:'endless',cNight:1,fireHp:100,fireMax:100,escort:null,shards:[],shardsGot:0,
+  extract:null,zone:'',runScrap:0,objDone:false,failReason:'',selNight:1,mapT:0};
 let P=null,DOG=null;
 const zombies=[],gems=[],projs=[],pickups=[],pools=[],allies=[],drones=[];
 let orbitAxes=[],orbitAngle=0;
@@ -5668,13 +5806,14 @@ function newPlayer(){
 function stats(){
   if(G.statsCache)return G.statsCache;
   const w=P.passives;
+  const B=META.camp5.build,H=META.camp5.hero;
   G.statsCache={
-    dmgMul:(1+0.12*(w.might||0))*(1+0.06*META.shop.dmg),
-    speedMul:(1+0.07*(w.boots||0))*(1+0.03*META.shop.spd),
-    magnet:118*(1+0.45*(w.magnet||0))*(1+0.18*META.shop.mag),
+    dmgMul:(1+0.12*(w.might||0))*(1+0.06*META.shop.dmg)*(1+0.08*B.forge)*(H==='hero'?1.10:1),
+    speedMul:(1+0.07*(w.boots||0))*(1+0.03*META.shop.spd)*(H==='lis'?1.12:H==='matt'?0.94:1),
+    magnet:118*(1+0.45*(w.magnet||0))*(1+0.18*META.shop.mag)*(1+0.22*B.lanterns),
     armor:2*(w.armor||0)+META.shop.arm,
     regen:0.7*(w.regen||0),
-    crit:0.05+0.08*(w.crit||0),
+    crit:0.05+0.08*(w.crit||0)+(H==='sam'?0.10:0),
     xpMul:1+0.06*META.shop.xp,
     coreMul:1+0.08*META.shop.luck};
   return G.statsCache;
@@ -5787,10 +5926,24 @@ function updateHUD(){
   const hpC=clamp(P.hp,0,P.maxhp);
   $('hpFill').style.width=(hpC/P.maxhp*100)+'%';
   $('hpText').textContent=Math.ceil(hpC)+' / '+P.maxhp;
-  $('waveText').textContent='WAVE '+Math.max(1,G.wave);
+  const camp=G.runMode==='campaign';
+  $('waveText').textContent=camp?'NIGHT '+G.cNight+' · WAVE '+Math.max(1,G.wave):'WAVE '+Math.max(1,G.wave);
   const left=aliveZombies()+G.spawnQueue.length;
   $('subText').textContent=fmtTime(G.time)+' · '+(G.waveState==='breather'
     ?'NEXT WAVE IN '+Math.ceil(G.waveTimer):left+' LEFT');
+  const op=$('objPanel');
+  if(camp){
+    op.classList.remove('hidden');$('minimap').classList.remove('hidden');
+    const nd=nightDef(G.cNight),pr=objectiveProgress(),tg=objectiveTarget();
+    $('objTitle').textContent='🎯 '+OBJ_LABEL[nd.obj];
+    $('objText').textContent=nd.obj==='defend'?'Campfire HP '+pr[0]+' / '+pr[1]:
+      nd.obj==='collect'?'Shards '+pr[0]+' / '+pr[1]:
+      nd.obj==='escort'?(G.objDone?'Survivor safe!':'Survivor HP '+pr[0]+' / '+pr[1]):
+      nd.obj==='boss'?(G.objDone?'Boss slain!':'Slay '+nd.t):'Wave '+pr[0]+' / '+pr[1];
+    $('objFill').style.width=clamp(pr[1]?pr[0]/pr[1]*100:0,0,100)+'%';
+    $('objMeta').textContent='➤ '+tg.label+' · '+Math.round(Math.hypot(P.x-tg.x,P.y-tg.y)/10)+'m · ⚙ '+G.runScrap;
+  }else{op.classList.add('hidden');$('minimap').classList.add('hidden');
+    $('zoneText').textContent=''}
   $('killPill').textContent='☠ '+G.kills;
   const coreTxt=META.cores+G.runCores;
   if(updateHUD._cores!==coreTxt){updateHUD._cores=coreTxt;
@@ -6205,9 +6358,11 @@ const ZTYPES={
   brute:{model:'zombie_chubby',hp:215,spd:50,dmg:25,r:45,xp:5,scale:1.22,bulk:1.18},
   exploder:{model:'zombie_rib',hp:30,spd:96,dmg:10,r:30,xp:2,scale:0.95,bulk:1.25},
   stalker:{model:'zombie_arm',hp:42,spd:158,dmg:14,r:26,xp:3,scale:0.9,bulk:0.85}};
+function diffWave(){return G.runMode==='campaign'?(G.cNight-1)*1.6+G.wave:G.wave}
 function waveScale(w){
-  return{hp:1+(w-1)*0.23+Math.pow(Math.max(0,w-7),1.65)*0.055,
-    dmg:1+(w-1)*0.09,spd:(1+Math.min(0.38,(w-1)*0.025))*DAILY.spd};
+  const d=G.runMode==='campaign'?diffWave():w;
+  return{hp:1+(d-1)*0.21+Math.pow(Math.max(0,d-8),1.6)*0.05,
+    dmg:1+(d-1)*0.075,spd:(1+Math.min(0.4,(d-1)*0.022))*DAILY.spd};
 }
 function spawnZombie(type,opts){
   opts=opts||{};
@@ -6216,33 +6371,38 @@ function spawnZombie(type,opts){
   if(opts.x!==undefined){x=opts.x;y=opts.y}
   else{
     const a=opts.angle!==undefined?opts.angle:rand(0,TAU);
-    const r=opts.r||rand(985,1120);
+    const r=opts.r||rand(ARENA_R+110,ARENA_R+270);
     x=Math.cos(a)*r;y=Math.sin(a)*r;
   }
   const elite=!!opts.elite,boss=!!opts.boss,mini=!!opts.mini;
+  const bossKind=opts.bossKind||(boss?'brute':mini?'hunter':null);
   const rig=getRig(def.model,{});
-  const scale=def.scale*(boss?2.35:mini?1.78:elite?1.38:rand(0.92,1.1));
+  const scale=def.scale*(boss?(bossKind==='hunter'?1.9:2.35):mini?1.78:elite?1.38:rand(0.92,1.1));
   const bulk=def.bulk*(boss?1.35:mini?1.22:elite?1.15:1);
   setRigScale(rig,scale,bulk);
   setHeldWeapon(rig,null,true);
   if(elite){rig.glowHex=0x4a3005;setRigTint(rig,0x4a3005,[1.35,1.12,0.55])}
-  if(boss){rig.glowHex=0x330d08;setRigTint(rig,0x330d08,[0.82,0.5,0.46])}
+  if(boss&&bossKind==='hunter'){rig.glowHex=0x240a3a;setRigTint(rig,0x240a3a,[0.66,0.45,1.25])}
+  else if(boss&&bossKind==='hollow'){rig.glowHex=0x0a2a1a;setRigTint(rig,0x0a2a1a,[0.55,1.15,0.8])}
+  else if(boss){rig.glowHex=0x330d08;setRigTint(rig,0x330d08,[0.82,0.5,0.46])}
   if(mini){rig.glowHex=0x2a1a05;setRigTint(rig,0x2a1a05,[1.25,0.82,0.42])}
   if(type==='exploder'&&!elite&&!boss){rig.glowHex=0x1d3a08;setRigTint(rig,0x1d3a08,[0.62,1.25,0.5])}
   if(type==='stalker'&&!elite&&!boss){rig.glowHex=0x240a3a;setRigTint(rig,0x240a3a,[0.72,0.55,1.2])}
   const hpMul=sc.hp*(elite?6.5:1);
   const z={type,def,rig,x,y,vx:0,vy:0,kx:0,ky:0,
     hp:def.hp*hpMul*(boss?26:mini?11:1),maxhp:def.hp*hpMul*(boss?26:mini?11:1),
-    spd:def.spd*sc.spd*rand(0.88,1.12)*(elite?1.08:1)*(boss?0.92:mini?1.02:1),
+    spd:def.spd*sc.spd*rand(0.88,1.12)*(elite?1.08:1)*(boss?(bossKind==='hunter'?1.35:0.92):mini?1.02:1),
     dmg:def.dmg*sc.dmg*(elite?1.6:1)*(boss?2.1:mini?1.55:1),
     r:def.r*(boss?2.5:mini?1.85:elite?1.35:1),xp:def.xp*(elite?12:boss?40:mini?22:1),
-    elite,boss,mini,dead:false,deathT:0,atkT:rand(0.1,0.5),spitT:rand(1,2.2),
+    elite,boss,mini,bossKind,dead:false,
+    fireTarget:G.runMode==='campaign'&&nightDef(G.cNight).obj==='defend'&&!boss&&!mini&&Math.random()<0.42,
+    escortTarget:!!(G.escort&&!boss&&Math.random()<0.3),summonT:6,volleyT:4,deathT:0,atkT:rand(0.1,0.5),spitT:rand(1,2.2),
     burnT:0,burnDps:0,orbitHitT:0,wob:rand(0,TAU),state:'chase',stateT:0,
     chargeA:0,slamCd:5,chargeCd:7,flashT:0};
   rig.grp.position.set(x,0,y);
   rig.yaw=Math.atan2(-x,-y);
   zombies.push(z);
-  if(boss){G.boss=z;$('bossName').textContent='☠ THE BRUTE — WAVE '+G.wave+' ☠'}
+  if(boss){G.boss=z;$('bossName').textContent='☠ '+(bossKind==='hunter'?'THE HUNTER':bossKind==='hollow'?'THE HOLLOW KING':'THE BRUTE')+' — NIGHT '+G.cNight+' ☠'}
   if(mini){G.mini=z;$('bossName').textContent='⚔ THE HUNTER — MINI-BOSS ⚔'}
   return z;
 }
@@ -6279,6 +6439,7 @@ function damageZombie(z,amount,opts){
 function killZombie(z){
   z.dead=true;z.deathT=0;
   G.kills++;META.totalKills++;
+  if(Math.random()<0.16)G.runScrap+=1;if(z.elite)G.runScrap+=6;if(z.mini)G.runScrap+=10;if(z.boss)G.runScrap+=22;
   G.combo++;G.comboT=3.5;
   if(G.combo>G.bestCombo)G.bestCombo=G.combo;
   if(G.combo===10||G.combo===25||G.combo===50){
@@ -6309,6 +6470,7 @@ function killZombie(z){
     G.shake=Math.max(G.shake,11);G.hitStop=Math.max(G.hitStop,0.09);
     dropPickup('chest',z.x,z.y);
     banner('THE HUNTER FALLS','+8 CORES · A CHEST DROPS');
+    if(G.runMode==='campaign'&&nightDef(G.cNight).obj==='boss')G.objDone=true;
     AU.play('waveclear');grantAch('mini');
     if(G.mini===z)G.mini=null;
   }
@@ -6318,7 +6480,8 @@ function killZombie(z){
     G.shake=Math.max(G.shake,17);
     dropPickup('chest',z.x,z.y);
     dropPickup('heal',z.x+90,z.y+40);
-    banner('THE BRUTE FALLS','+15 CORES');
+    banner((z.bossKind==='hunter'?'THE HUNTER FALLS':z.bossKind==='hollow'?'THE HOLLOW KING FALLS':'THE BRUTE FALLS'),'+15 CORES');
+    if(G.runMode==='campaign'&&nightDef(G.cNight).obj==='boss')G.objDone=true;
     AU.play('waveclear');
     G.boss=null;G.hitStop=Math.max(G.hitStop,0.12);
   }else if(!z.mini&&!z.elite){
@@ -6367,7 +6530,10 @@ function updateZombies(dt){
       if(z.hp<=0){killZombie(z);continue}
     }
     z.orbitHitT=Math.max(0,z.orbitHitT-dt);
-    const dx=P.x-z.x,dy=P.y-z.y,d=Math.hypot(dx,dy)||1;
+    let txp=P.x,typ=P.y;
+    if(z.fireTarget&&G.fireHp>0){txp=0;typ=0}
+    else if(z.escortTarget&&G.escort&&G.escort.hp>0){txp=G.escort.x;typ=G.escort.y}
+    const dx=txp-z.x,dy=typ-z.y,d=Math.hypot(dx,dy)||1;
     let mvx=0,mvy=0,faceAim=null;
     if(z.boss||z.mini){
       const res=bossAI(z,dt,dx,dy,d);
@@ -6411,7 +6577,8 @@ function updateZombies(dt){
       }
     }
     z.kx*=Math.max(0,1-7*dt);z.ky*=Math.max(0,1-7*dt);
-    const rainSlow=G.weather==='clear'?1:0.92;
+    const rainSlow=(G.weather==='clear'?1:0.92)*
+      (Math.hypot(z.x,z.y)<330?1-0.09*META.camp5.build.palisade-0.06*META.camp5.build.lanterns:1);
     z.vx=(mvx+sx)*rainSlow+z.kx;z.vy=(mvy+sy)*rainSlow+z.ky;
     z.x+=z.vx*dt;z.y+=z.vy*dt;
     collideWorld(z,z.r*0.8);
@@ -6420,7 +6587,13 @@ function updateZombies(dt){
       style:z.type},'zombie');
     /* contact attack */
     z.atkT-=dt;
-    if(d<z.r+P.r+4&&z.atkT<=0&&!P.dead){
+    if(z.fireTarget&&Math.hypot(z.x,z.y)<150&&z.atkT<=0){
+      z.atkT=0.85;triggerAtk(z.rig,'swipe',0.45);
+      damageFire(z.dmg*0.55);
+    }else if(z.escortTarget&&G.escort&&Math.hypot(G.escort.x-z.x,G.escort.y-z.y)<z.r+34&&z.atkT<=0){
+      z.atkT=0.8;triggerAtk(z.rig,'swipe',0.45);
+      damageEscort(z.dmg*0.7);
+    }else if(Math.hypot(P.x-z.x,P.y-z.y)<z.r+P.r+4&&z.atkT<=0&&!P.dead){
       z.atkT=z.boss?0.9:0.72;
       triggerAtk(z.rig,'swipe',0.45);
       hurtPlayer(z.dmg,z.x,z.y);
@@ -6429,6 +6602,21 @@ function updateZombies(dt){
 }
 function bossAI(z,dt,dx,dy,d){
   z.stateT-=dt;z.slamCd-=dt;z.chargeCd-=dt;
+  if(z.boss){
+    z.summonT-=dt;z.volleyT-=dt;
+    if(z.bossKind==='hollow'&&z.summonT<=0){z.summonT=11;
+      banner('THE KING CALLS','THE DEAD ANSWER');AU.play('roar',0.7);
+      for(let i=0;i<4;i++){const a=rand(0,TAU);
+        spawnZombie(pick(['shambler','runner','spitter']),{x:z.x+Math.cos(a)*230,y:z.y+Math.sin(a)*230})}}
+    if(z.bossKind==='hunter'&&z.summonT<=0){z.summonT=13;
+      for(let i=0;i<3;i++){const a=rand(0,TAU);
+        spawnZombie('runner',{x:z.x+Math.cos(a)*260,y:z.y+Math.sin(a)*260})}
+      hint('<b>The Hunter</b> calls its pack!',3)}
+    if(z.bossKind==='hollow'&&z.volleyT<=0&&d<720){z.volleyT=5.5;
+      triggerAtk(z.rig,'spit',0.5);AU.play('spit');
+      for(let i=-2;i<=2;i++){const a=Math.atan2(P.y-z.y,P.x-z.x)+i*0.16;
+        fireProj('spit',z.x,z.y,a,{spd:430,dmg:z.dmg*0.55,hostile:true,life:1.8,z:150})}}
+  }
   if(z.state==='chase'){
     if(d<250&&z.slamCd<=0){
       z.state='slamTele';z.stateT=0.85;
@@ -6489,16 +6677,16 @@ function collideWorld(e,r){
 
 /* ---------------- waves ---------------- */
 function waveComposition(w){
-  const q=[];
-  const total=Math.round((8+w*5+(w>10?(w-10)*2:0))*(DAILY.swarm||1));
+  const q=[];const d=G.runMode==='campaign'?Math.round(diffWave()):w;
+  const total=G.runMode==='campaign'?Math.round((7+G.cNight*1.7+w*3.2)*(DAILY.swarm||1)):Math.round((8+d*4.2+(d>12?(d-12)*1.6:0))*(DAILY.swarm||1));
   for(let i=0;i<total;i++){
     const roll=Math.random();
     let type='shambler';
-    if(w>=6&&roll<0.08)type='stalker';
-    else if(w>=4&&roll<0.17)type='exploder';
-    else if(w>=4&&roll<0.17+0.05+Math.min(0.08,w*0.005))type='brute';
-    else if(w>=3&&roll<0.40)type='spitter';
-    else if(w>=2&&roll<0.64)type='runner';
+    if(d>=6&&roll<0.08)type='stalker';
+    else if(d>=4&&roll<0.17)type='exploder';
+    else if(d>=4&&roll<0.17+0.05+Math.min(0.08,d*0.005))type='brute';
+    else if(d>=3&&roll<0.40)type='spitter';
+    else if(d>=2&&roll<0.64)type='runner';
     q.push(type);
   }
   for(let i=q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[q[i],q[j]]=[q[j],q[i]]}
@@ -6507,20 +6695,28 @@ function waveComposition(w){
 function startWave(w){
   G.wave=w;G.waveState='active';G.spawnT=0.4;
   G.spawnQueue=waveComposition(w);
-  const isBoss=w%5===0;
+  const camp=G.runMode==='campaign',nd=camp?nightDef(G.cNight):null;
+  const finalWave=camp&&w>=nd.waves;
+  const isBoss=camp?(finalWave&&nd.obj==='boss'):w%5===0;
   if(isBoss){
-    banner('WAVE '+w,'☠ SOMETHING HUGE APPROACHES ☠');
+    banner(camp?'☠ '+nd.t.toUpperCase()+' ☠':'WAVE '+w,'SOMETHING HUGE APPROACHES');
     AU.play('roar');
     G.shake=Math.max(G.shake,7);
-    const a=rand(0,TAU);
-    spawnZombie('brute',{boss:true,angle:a,r:1010});
+    const bk=camp?nd.boss:'brute';
+    const bt=bk==='hunter'?'stalker':bk==='hollow'?'spitter':'brute';
+    spawnZombie(bt,{boss:true,bossKind:bk,angle:rand(0,TAU),r:ARENA_R+120});
   }else{
-    banner('WAVE '+w,w===1?'THEY ARE COMING':pick(['HOLD THE FIRE','THE DARK DEEPENS',
-      'STAY IN THE LIGHT','THEY SMELL BLOOD','NO SLEEP TONIGHT']));
+    banner(camp?'NIGHT '+G.cNight+' · WAVE '+w+'/'+nd.waves:'WAVE '+w,
+      camp?OBJ_LABEL[nd.obj]:(w===1?'THEY ARE COMING':pick(['HOLD THE FIRE','THE DARK DEEPENS',
+      'STAY IN THE LIGHT','THEY SMELL BLOOD','NO SLEEP TONIGHT'])));
     AU.play('horn');
   }
+  if(camp&&nd.obj==='boss'&&w===2&&!G.mini){
+    banner('⚔ THE HUNTER ⚔','IT HAS YOUR SCENT');AU.play('roar',0.85);
+    spawnZombie('stalker',{mini:true,angle:rand(0,TAU),r:ARENA_R+80});
+  }
   /* a survivor joins the fire every 3 waves */
-  if(w%3===0&&G.allyCount<3){
+  if((G.runMode==='campaign'?(G.cNight===3&&w===1):w%3===0)&&G.allyCount<3){
     const ally=allies[G.allyCount];
     ally.joined=true;G.allyCount++;
     ally.rig.grp.visible=true;
@@ -6531,16 +6727,16 @@ function startWave(w){
   }
   if(w>=5)grantAch('wave5');
   if(w>=10)grantAch('wave10');
-  if(w%5===3){
+  if(G.runMode!=='campaign'&&w%5===3){
     banner('⚔ MINI-BOSS ⚔','THE HUNTER HAS YOUR SCENT');
     AU.play('roar',0.85);G.shake=Math.max(G.shake,6);
-    spawnZombie(w>=8?'stalker':'brute',{mini:true,angle:rand(0,TAU),r:980});
+    spawnZombie(w>=8?'stalker':'brute',{mini:true,angle:rand(0,TAU),r:ARENA_R+80});
   }
   G.eliteT=Math.max(16,34-w);
   if(w===2)setTimeout(()=>{if(G.mode==='play')hint('Grab <b>green gems</b> to level up.<br>Choose a card — stack weapons.',6)},3200);
   if(w===4)setTimeout(()=>{if(G.mode==='play')hint('<b>Green exploders</b> blow up — kill them from range!',6)},3200);
   if(w===6)setTimeout(()=>{if(G.mode==='play')hint('<b>Purple stalkers</b> zigzag fast. Keep moving!',6)},3200);
-  if(w>1&&w%7===0){banner('☠ BLOOD MOON ☠','THE HORDE SURGES');for(let i=0;i<8+w;i++)G.spawnQueue.push(pick(['runner','shambler','exploder']))}
+  if(G.runMode!=='campaign'&&w>1&&w%7===0){banner('☠ BLOOD MOON ☠','THE HORDE SURGES');for(let i=0;i<8+w;i++)G.spawnQueue.push(pick(['runner','shambler','exploder']))}
   updateHUD();
 }
 function updateWaves(dt){
@@ -6579,9 +6775,19 @@ function updateWaves(dt){
     if(!bossAlive&&G.spawnQueue.length===0&&aliveZombies()<=2){
       /* wave cleared */
       const bonus=Math.round((2+G.wave)*DAILY.cores*stats().coreMul);
-      G.runCores+=bonus;
+      G.runCores+=bonus;G.runScrap+=4+G.wave*2;
       AU.play('waveclear');
-      banner('WAVE '+G.wave+' CLEARED','+'+bonus+' CORES · BREATHE');
+      if(G.runMode==='campaign'){
+        const nd=nightDef(G.cNight);
+        if(G.wave>=nd.waves){
+          if(objectiveComplete()){victory();return}
+          /* objective unfinished: keep pressure until it is done */
+          banner('OBJECTIVE REMAINS',OBJ_LABEL[nd.obj]);
+          G.waveState='breather';G.waveTimer=6;G.wave=nd.waves-1;
+          updateHUD();return;
+        }
+        banner('WAVE '+G.wave+' CLEARED','+'+bonus+' CORES · '+(nd.waves-G.wave)+' TO GO');
+      }else banner('WAVE '+G.wave+' CLEARED','+'+bonus+' CORES · BREATHE');
       G.waveState='breather';G.waveTimer=7;
       if(Math.random()<0.55)dropPickup('heal',rand(-260,260),rand(-260,260));
       if(G.wave%3===0){dropPickup('chest',rand(-320,320),rand(-320,320));banner('SUPPLY DROP','A CHEST NEAR THE FIRE')}
@@ -6866,14 +7072,14 @@ function updateAllies(dt){
       continue;
     }
     a.shootT-=dt;
-    const z=nearestZombie(a.x,a.y,660);
+    const z=nearestZombie(a.x,a.y,660+70*META.camp5.build.tower);
     let aimA=a.aimA;
     if(z){
       aimA=Math.atan2(z.y-a.y,z.x-a.x);a.aimA=aimA;
       if(a.shootT<=0){
         a.shootT=a.def.weapon==='shotgun'?1.35:a.def.weapon==='rifle'?0.62:0.5;
         triggerAtk(a.rig,a.def.weapon,0.25);
-        const dmg=10+2.6*G.wave;
+        const dmg=(10+2.6*diffWave())*(1+0.35*META.camp5.build.tower);
         if(a.def.weapon==='shotgun'){
           AU.play('shotgun',0.55);muzzle(a.x,a.y,aimA,0xff9c2e);
           for(let i=0;i<5;i++)
@@ -6950,6 +7156,8 @@ function updatePlayer(dt){
   if(st.regen>0&&P.hp<P.maxhp){
     P.hp=Math.min(P.maxhp,P.hp+st.regen*dt);
   }
+  if(META.camp5.build.infirmary>0&&Math.hypot(P.x,P.y)<300&&P.hp<P.maxhp)
+    P.hp=Math.min(P.maxhp,P.hp+META.camp5.build.infirmary*4*dt);
   /* aim assist facing when a weapon just fired */
   const foe=nearestZombie(P.x,P.y,640);
   const aiming=!!foe;
@@ -6965,6 +7173,7 @@ function updatePlayer(dt){
 function cardPool(){
   const pool=[];
   for(const id in WEAPONS){
+    if(!weaponUnlocked(id)&&!(P.weapons[id]>0))continue;
     const lvl=P.weapons[id]||0;
     if(lvl<5)pool.push({kind:'weapon',id,lvl:lvl+1,isNew:lvl===0});
   }
@@ -7122,6 +7331,390 @@ function checkLevelUp(){
   }
 }
 
+/* ---------------- v5 objective systems ---------------- */
+let campBuildGroup=null,zoneGroup=null,extractMesh=null,shardMeshes=[];
+function objectiveComplete(){
+  if(G.runMode!=='campaign')return false;
+  const nd=nightDef(G.cNight);
+  if(nd.obj==='collect')return G.shardsGot>=(nd.need||5);
+  if(nd.obj==='escort')return G.objDone;
+  if(nd.obj==='boss')return G.objDone;
+  return true; /* survive/defend: clearing waves is the objective */
+}
+function objectiveProgress(){
+  const nd=nightDef(G.cNight);
+  if(nd.obj==='collect')return[G.shardsGot,nd.need||5];
+  if(nd.obj==='defend')return[Math.max(0,Math.round(G.fireHp)),G.fireMax];
+  if(nd.obj==='escort'&&G.escort)return[Math.max(0,Math.round(G.escort.hp)),G.escort.maxhp];
+  if(nd.obj==='boss')return[G.objDone?1:0,1];
+  return[G.wave,nd.waves];
+}
+function objectiveTarget(){
+  const nd=nightDef(G.cNight);
+  if(nd.obj==='defend')return{x:0,y:0,label:'FIRE'};
+  if(nd.obj==='escort'&&G.escort&&!G.objDone)
+    return Math.hypot(P.x-G.escort.x,P.y-G.escort.y)>260
+      ?{x:G.escort.x,y:G.escort.y,label:'SURVIVOR'}:{x:G.extract.x,y:G.extract.y,label:'EXTRACTION'};
+  if(nd.obj==='collect'){
+    let best=null,bd=1e18;
+    for(const sh of G.shards){if(sh.got)continue;const d=dist2(P.x,P.y,sh.x,sh.y);if(d<bd){bd=d;best=sh}}
+    if(best)return{x:best.x,y:best.y,label:'SHARD'};
+  }
+  if(nd.obj==='boss'&&(G.boss&&!G.boss.dead))return{x:G.boss.x,y:G.boss.y,label:'BOSS'};
+  return{x:0,y:0,label:'CAMP'};
+}
+function damageFire(amount){
+  if(G.mode!=='play'||G.fireHp<=0)return;
+  const red=1-0.22*META.camp5.build.palisade;
+  G.fireHp-=amount*red;
+  burst(rand(-30,30),90,rand(-30,30),8,{color:[0xff6a16,0x9a9a9a],speed:130,up:220,life:0.6,size:12,grav:120});
+  if(G.fireHp<=35&&G.fireHp>0&&Math.random()<0.3)hint('⚠ <b>The campfire is dying!</b> Defend it!',3);
+  if(G.fireHp<=0){G.fireHp=0;missionFail('THE FIRE DIED','THE DARK TOOK THE CAMP')}
+  updateHUD();
+}
+function damageEscort(amount){
+  const e=G.escort;if(!e||e.hp<=0||G.mode!=='play')return;
+  e.hp-=amount;rigFlash(e.rig,0x9a2014);
+  burst(e.x,80,e.y,7,{color:[0xc62f22,0x8a1c12],speed:150,up:150,life:0.45,size:11,grav:480});
+  if(e.hp<=0)missionFail('THE SURVIVOR FELL','NOBODY CAME HOME TONIGHT');
+  updateHUD();
+}
+function missionFail(title,sub){
+  if(G.mode!=='play')return;
+  G.failReason=title;
+  banner(title,sub);AU.play('roar');
+  P.hp=Math.max(1,P.hp); /* fail screen, not hero death anim */
+  setTimeout(()=>{if(G.mode==='play'){G.mode='dying';G.deathT=1.2;P.dead=true;
+    playClip(P.rig,'Death',{once:true,fade:0.15})}},900);
+  G.mode='play';
+}
+function setupObjective(){
+  /* clear old */
+  if(G.escort){scene.remove(G.escort.rig.grp);G.escort=null}
+  for(const m of shardMeshes)fxGroup.remove(m);
+  shardMeshes=[];G.shards=[];G.shardsGot=0;G.objDone=false;G.extract=null;
+  if(extractMesh){fxGroup.remove(extractMesh);extractMesh=null}
+  G.fireMax=100+25*META.camp5.build.palisade;G.fireHp=G.fireMax;
+  if(G.runMode!=='campaign')return;
+  const nd=nightDef(G.cNight),ch=chapterOf(G.cNight);
+  if(nd.obj==='escort'){
+    const model=G.cNight<=5?'lis':G.cNight<=10?'matt':'sam';
+    const a=rand(0,TAU),r=ARENA_R*0.72;
+    const ex=Math.cos(a)*r,ey=Math.sin(a)*r;
+    const rig=buildRig(model,{weapon:'pistol',blob:35});
+    rig.grp.position.set(ex,0,ey);scene.add(rig.grp);
+    G.escort={x:ex,y:ey,vx:0,vy:0,hp:130+18*G.cNight,maxhp:130+18*G.cNight,rig,shootT:0.5};
+    G.extract={x:-Math.cos(a)*ARENA_R*0.55,y:-Math.sin(a)*ARENA_R*0.55};
+    extractMesh=new THREE.Group();
+    const ring=new THREE.Mesh(new THREE.RingGeometry(88,104,44),
+      new THREE.MeshBasicMaterial({color:0x37e8c8,transparent:true,opacity:0.85,
+        side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}));
+    ring.rotation.x=-Math.PI/2;ring.position.y=6;extractMesh.add(ring);
+    const beam=new THREE.Mesh(new THREE.CylinderGeometry(46,70,520,18,1,true),
+      new THREE.MeshBasicMaterial({color:0x37e8c8,transparent:true,opacity:0.13,
+        blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+    beam.position.y=260;extractMesh.add(beam);
+    extractMesh.position.set(G.extract.x,0,G.extract.y);
+    fxGroup.add(extractMesh);
+  }
+  if(nd.obj==='collect'){
+    const need=nd.need||5;
+    for(let i=0;i<need+2;i++){
+      const a=i/(need+2)*TAU+rand(-0.3,0.3),r=rand(ARENA_R*0.42,ARENA_R*0.88);
+      const x=Math.cos(a)*r,y=Math.sin(a)*r;
+      const g=new THREE.Group();
+      const core=new THREE.Mesh(new THREE.OctahedronGeometry(30,0),
+        new THREE.MeshBasicMaterial({color:new THREE.Color(1.6,0.95,0.15)}));
+      core.scale.y=1.6;core.position.y=62;g.add(core);
+      const beam=new THREE.Mesh(new THREE.CylinderGeometry(15,30,430,12,1,true),
+        new THREE.MeshBasicMaterial({color:0xffb02e,transparent:true,opacity:0.16,
+          blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+      beam.position.y=215;g.add(beam);
+      g.position.set(x,0,y);fxGroup.add(g);
+      shardMeshes.push(g);
+      G.shards.push({x,y,got:false,mesh:g,core});
+    }
+  }
+}
+function updateObjective(dt){
+  if(G.runMode!=='campaign'||G.mode!=='play')return;
+  const nd=nightDef(G.cNight);
+  /* zone name */
+  const rr=Math.hypot(P.x,P.y);
+  const zone=rr<430?'⛺ CAMP':rr<760?'🌲 THE CLEARING':
+    chapterOf(G.cNight)===0?'🌲 DEEP PINES':chapterOf(G.cNight)===1?
+    (P.x>0?'🛣 OLD HIGHWAY':'🏚 THE RUINS'):(P.x<0?'🌊 HOLLOW LAKE':'🌲 DEEP FOREST');
+  if(zone!==G.zone){G.zone=zone;$('zoneText').textContent=zone}
+  if(nd.obj==='escort'&&G.escort&&!G.objDone){
+    const e=G.escort,dP=Math.hypot(P.x-e.x,P.y-e.y);
+    let tx=e.x,ty=e.y,spd=0;
+    if(dP<300){ /* follows toward extraction when hero is near */
+      const dx=G.extract.x-e.x,dy=G.extract.y-e.y,dd=Math.hypot(dx,dy)||1;
+      tx=e.x+dx/dd*200;ty=e.y+dy/dd*200;spd=dP<150?215:150;
+      if(dd<105){
+        G.objDone=true;AU.play('waveclear');
+        banner('SURVIVOR SAFE','EXTRACTION COMPLETE');
+        burst(e.x,90,e.y,36,{color:[0x37e8c8,0xa8f06a,0xffffff],speed:260,up:320,life:0.9,size:12,grav:340});
+        G.runCores+=10;G.runScrap+=20;
+        if(G.wave>=nd.waves&&aliveZombies()<=2&&!G.spawnQueue.length)victory();
+      }
+    }
+    const dx=tx-e.x,dy=ty-e.y,dd=Math.hypot(dx,dy);
+    const want=dd>16?Math.min(spd,dd*3.4):0;
+    e.vx=lerp(e.vx,dd>1?dx/dd*want:0,dampF(6,dt));
+    e.vy=lerp(e.vy,dd>1?dy/dd*want:0,dampF(6,dt));
+    e.x+=e.vx*dt;e.y+=e.vy*dt;
+    collideWorld(e,26);
+    e.rig.grp.position.set(e.x,0,e.y);
+    e.shootT-=dt;
+    const z=nearestZombie(e.x,e.y,520);
+    if(z&&e.shootT<=0){e.shootT=0.72;AU.play('shot',0.5);
+      fireProj('bullet',e.x,e.y,Math.atan2(z.y-e.y,z.x-e.x),{spd:1250,dmg:12+2*G.cNight,kb:130,life:0.6,z:88})}
+    animateRig(e.rig,dt,{vx:e.vx,vy:e.vy,aimA:z?Math.atan2(z.y-e.y,z.x-e.x):Math.atan2(e.vy,e.vx),
+      aiming:!!z,faceAim:Math.hypot(e.vx,e.vy)<140},'human');
+    if(extractMesh)extractMesh.rotation.y+=dt*0.8;
+  }
+  if(nd.obj==='collect'){
+    for(const sh of G.shards){
+      if(sh.got)continue;
+      sh.core.rotation.y+=dt*2.6;
+      sh.core.position.y=62+Math.sin(G.time*3+sh.x)*9;
+      if(dist2(P.x,P.y,sh.x,sh.y)<72*72){
+        sh.got=true;G.shardsGot++;AU.play('chest');
+        fxGroup.remove(sh.mesh);
+        banner('◆ CORE SHARD '+G.shardsGot+'/'+(nd.need||5),'THE FORGE GROWS HUNGRY');
+        burst(sh.x,80,sh.y,30,{color:[0xffb02e,0xffe9a8],speed:260,up:330,life:0.85,size:13,grav:380});
+        G.runScrap+=8;
+        if(G.shardsGot>=(nd.need||5)){
+          G.objDone=true;
+          if(G.wave>=nd.waves&&aliveZombies()<=2&&!G.spawnQueue.length)victory();
+        }
+        updateHUD();
+      }
+    }
+  }
+  /* minimap ~8Hz */
+  G.mapT-=dt;
+  if(G.mapT<=0){G.mapT=0.12;drawMinimap()}
+}
+function drawMinimap(){
+  const c=$('minimap');if(!c||c.classList.contains('hidden'))return;
+  const x=c.getContext('2d'),S=224,C=S/2,sc=C/(ARENA_R*1.08);
+  x.clearRect(0,0,S,S);
+  x.fillStyle='rgba(18,34,26,.9)';x.beginPath();x.arc(C,C,C-3,0,TAU);x.fill();
+  x.strokeStyle='rgba(255,190,100,.55)';x.lineWidth=3;
+  x.beginPath();x.arc(C,C,ARENA_R*sc,0,TAU);x.stroke();
+  const dot=(wx,wy,col,r)=>{x.fillStyle=col;x.beginPath();
+    x.arc(C+wx*sc,C+wy*sc,r,0,TAU);x.fill()};
+  dot(0,0,'#ff9c2e',7);
+  for(const z of zombies)if(!z.dead)dot(z.x,z.y,z.boss||z.mini?'#ff2a16':'rgba(255,90,70,.8)',z.boss?7:3.4);
+  for(const sh of G.shards)if(!sh.got)dot(sh.x,sh.y,'#ffd23e',5.5);
+  if(G.escort)dot(G.escort.x,G.escort.y,'#37e8c8',6);
+  if(G.extract)dot(G.extract.x,G.extract.y,'#37e8c8',8);
+  const t=objectiveTarget();
+  x.strokeStyle='#ffd23e';x.lineWidth=3;x.beginPath();
+  x.arc(C+t.x*sc,C+t.y*sc,11+3*Math.sin(G.time*5),0,TAU);x.stroke();
+  dot(P.x,P.y,'#ffffff',6.5);
+  x.strokeStyle='#ffb02e';x.beginPath();x.moveTo(C+P.x*sc,C+P.y*sc);
+  x.lineTo(C+(P.x+Math.cos(P.facing)*150)*sc,C+(P.y+Math.sin(P.facing)*150)*sc);x.stroke();
+}
+function victory(){
+  if(G.mode!=='play')return;
+  G.mode='victory';
+  const nd=nightDef(G.cNight);
+  const hpFrac=P.hp/P.maxhp;
+  const stars=hpFrac>0.62?3:hpFrac>0.3?2:1;
+  const prev=META.camp5.stars[G.cNight]||0;
+  META.camp5.stars[G.cNight]=Math.max(prev,stars);
+  const firstClear=G.cNight>=META.camp5.unlocked;
+  if(firstClear&&G.cNight<15)META.camp5.unlocked=G.cNight+1;
+  const coreReward=12+G.cNight*3,scrapReward=26+G.cNight*7;
+  G.runCores+=coreReward;G.runScrap+=scrapReward;
+  META.camp5.scrap+=G.runScrap;
+  const earnedCores=G.runCores,earnedScrap=G.runScrap;G.runScrap=0;
+  bankCores();saveMeta();
+  AU.play('waveclear');setTimeout(()=>AU.play('chest'),350);
+  $('victoryStars').textContent='★'.repeat(stars)+'☆'.repeat(3-stars);
+  $('cardsSub').textContent='NIGHT '+G.cNight+' · '+nd.t.toUpperCase()+' COMPLETE';
+  $('vKills').textContent=G.kills;$('vTime').textContent=fmtTime(G.time);
+  $('vCores').textContent='+'+earnedCores;$('vScrap').textContent='+'+earnedScrap;
+  $('victoryNextBtn').textContent=G.cNight>=15?'🏆 CAMPAIGN COMPLETE':'NEXT NIGHT ▶';
+  $('hud').classList.add('hidden');$('joyBase').classList.add('hidden');
+  $('dashBtn').classList.add('hidden');
+  $('victoryScreen').classList.remove('hidden');
+  clearRunEntities();updateTitle();
+}
+/* camp buildings visuals + zone props */
+function rebuildCampVisuals(){
+  if(campBuildGroup){worldGroup.remove(campBuildGroup)}
+  campBuildGroup=new THREE.Group();
+  const B=META.camp5.build;
+  if(B.palisade>0){
+    const n=26+B.palisade*8;
+    for(let i=0;i<n;i++){
+      const a=i/n*TAU;
+      if(Math.abs(angDiff(a,Math.PI/2))<0.24)continue; /* south gate gap */
+      const stake=new THREE.Mesh(cylGeo(3,13,120+B.palisade*26,7),lamb(0x5e4630));
+      stake.position.set(Math.cos(a)*470,(120+B.palisade*26)/2,Math.sin(a)*470);
+      stake.rotation.z=Math.cos(a)*0.16;stake.rotation.x=-Math.sin(a)*0.16;
+      campBuildGroup.add(stake);
+    }
+  }
+  if(B.tower>0){
+    const t=new THREE.Group();
+    [[-42,-42],[42,-42],[-42,42],[42,42]].forEach(([x,y])=>{
+      const leg=new THREE.Mesh(cylGeo(8,10,270,8),lamb(0x4a3826));
+      leg.position.set(x,135,y);t.add(leg)});
+    const deck=new THREE.Mesh(boxGeo(150,16,150),
+      new THREE.MeshLambertMaterial({map:woodTexture('#7a5c38')}));
+    deck.position.y=276;t.add(deck);
+    const roof=new THREE.Mesh(new THREE.ConeGeometry(118,74,4),lamb(0x6b3a26));
+    roof.position.y=352;roof.rotation.y=Math.PI/4;t.add(roof);
+    const lamp=new THREE.Mesh(sphGeo(13,10),new THREE.MeshBasicMaterial({color:0xffc46a}));
+    lamp.position.y=300;t.add(lamp);
+    t.position.set(215,0,-215);campBuildGroup.add(t);
+  }
+  if(B.forge>0){
+    const f=new THREE.Group();
+    const base=new THREE.Mesh(boxGeo(96,58,72),lamb(0x4c4a48));base.position.y=29;f.add(base);
+    const glow=new THREE.Mesh(boxGeo(62,26,8),new THREE.MeshBasicMaterial({color:0xff7a1e}));
+    glow.position.set(0,34,38);f.add(glow);
+    const chimney=new THREE.Mesh(cylGeo(15,19,150,9),lamb(0x5c5650));
+    chimney.position.set(-30,120,-12);f.add(chimney);
+    const anvil=new THREE.Mesh(boxGeo(72,26,30),lamb(0x8d959e));
+    anvil.position.set(86,44,20);f.add(anvil);
+    f.position.set(-255,0,120);f.rotation.y=0.6;campBuildGroup.add(f);
+  }
+  if(B.infirmary>0){
+    const tent=prismTent(180,120,200,0xe8e2d2);
+    tent.position.set(120,0,430);tent.rotation.y=3.4;campBuildGroup.add(tent);
+    const c1=new THREE.Mesh(boxGeo(54,17,6),new THREE.MeshBasicMaterial({color:0xd8342a}));
+    c1.position.set(120,132,430);campBuildGroup.add(c1);
+    const c2=new THREE.Mesh(boxGeo(17,54,6),new THREE.MeshBasicMaterial({color:0xd8342a}));
+    c2.position.set(120,132,430);campBuildGroup.add(c2);
+  }
+  if(B.lanterns>0){
+    for(let i=0;i<8;i++){
+      const a=i/8*TAU+0.4,x=Math.cos(a)*560,y=Math.sin(a)*560;
+      const post=new THREE.Mesh(cylGeo(5,7,170,8),lamb(0x3d2c1c));
+      post.position.set(x,85,y);campBuildGroup.add(post);
+      const lamp=new THREE.Mesh(sphGeo(15,10),new THREE.MeshBasicMaterial({color:0xffd98a}));
+      lamp.position.set(x,182,y);campBuildGroup.add(lamp);
+    }
+  }
+  worldGroup.add(campBuildGroup);
+}
+function buildZoneProps(){
+  if(zoneGroup)return;
+  zoneGroup=new THREE.Group();
+  /* old highway east: cracked asphalt strip + wrecked cars */
+  const road=new THREE.Mesh(new THREE.PlaneGeometry(230,2100),
+    new THREE.MeshLambertMaterial({color:new THREE.Color(0x33373b).convertSRGBToLinear()}));
+  road.rotation.x=-Math.PI/2;road.position.set(1010,2,0);zoneGroup.add(road);
+  for(let i=-4;i<=4;i++){
+    const dash=new THREE.Mesh(new THREE.PlaneGeometry(9,74),
+      new THREE.MeshBasicMaterial({color:0xd8c98a}));
+    dash.rotation.x=-Math.PI/2;dash.position.set(1010,4,i*230);zoneGroup.add(dash);
+  }
+  const carCols=[0x7a2e26,0x2e4a6b,0x5c6058,0x8a6a2e];
+  [[940,-520,0.4],[1085,-180,2.8],[950,260,1.2],[1075,640,-0.5]].forEach(([x,y,r],i)=>{
+    const car=new THREE.Group();
+    const body=new THREE.Mesh(boxGeo(92,42,205),lamb(carCols[i]));body.position.y=38;car.add(body);
+    const cab=new THREE.Mesh(boxGeo(82,38,104),lamb(0x22282e));cab.position.set(0,74,-8);car.add(cab);
+    [[-42,-68],[42,-68],[-42,68],[42,68]].forEach(([wx,wy])=>{
+      const wheel=new THREE.Mesh(cylGeo(21,21,14,11),lamb(0x16181a));
+      wheel.rotation.z=Math.PI/2;wheel.position.set(wx,21,wy);car.add(wheel)});
+    car.position.set(x,0,y);car.rotation.y=r;zoneGroup.add(car);
+    colliders.push({x,y,r:86});
+  });
+  /* ruins west: broken walls */
+  [[-980,-420,0.2],[-1080,80,1.4],[-920,520,-0.7]].forEach(([x,y,r])=>{
+    const ruin=new THREE.Group();
+    const w1=new THREE.Mesh(boxGeo(260,150,24),lamb(0x6e6258));w1.position.y=75;ruin.add(w1);
+    const w2=new THREE.Mesh(boxGeo(24,105,190),lamb(0x62584e));
+    w2.position.set(-118,52,80);ruin.add(w2);
+    const rubble=new THREE.Mesh(new THREE.DodecahedronGeometry(52,0),lamb(0x5c554c));
+    rubble.position.set(60,24,60);rubble.scale.y=0.55;ruin.add(rubble);
+    ruin.position.set(x,0,y);ruin.rotation.y=r;zoneGroup.add(ruin);
+    colliders.push({x,y,r:120});
+  });
+  /* hollow lake west-north: black water disc + dock */
+  const lake=new THREE.Mesh(new THREE.CircleGeometry(330,36),
+    new THREE.MeshBasicMaterial({color:0x0d2233,transparent:true,opacity:0.92}));
+  lake.rotation.x=-Math.PI/2;lake.position.set(-1080,3,-760);zoneGroup.add(lake);
+  const dock=new THREE.Mesh(boxGeo(230,12,64),
+    new THREE.MeshLambertMaterial({map:woodTexture('#6b4e33')}));
+  dock.position.set(-880,16,-700);dock.rotation.y=0.5;zoneGroup.add(dock);
+  worldGroup.add(zoneGroup);
+}
+/* campaign screens */
+function showScreen(id){
+  for(const s of['title','campaignScreen','storyScreen','prepScreen','howScreen','shopScreen','victoryScreen','deathScreen','pauseScreen'])
+    $(s).classList.toggle('hidden',s!==id);
+  if(id&&id!=='title')G.mode='menu';
+}
+function renderCampaign(){
+  const wrap=$('chapterWrap');wrap.innerHTML='';
+  $('campSub').textContent='◆ '+META.cores+' CORES · ⚙ '+META.camp5.scrap+' SCRAP · '+
+    Object.keys(META.camp5.stars).length+'/15 NIGHTS CLEARED';
+  CHAPTERS.forEach((ch,ci)=>{
+    const block=document.createElement('div');block.className='chapterBlock';
+    block.innerHTML='<h3>'+ch.name+'</h3><p>'+ch.desc+'<br><b>Zone:</b> '+ch.zone+'</p>';
+    const grid=document.createElement('div');grid.className='nightGrid';
+    for(let i=1;i<=5;i++){
+      const n=ci*5+i,nd=nightDef(n),locked=n>META.camp5.unlocked;
+      const b=document.createElement('button');
+      b.className='nightBtn'+(locked?' locked':'')+(META.camp5.stars[n]?' done':'')+(n===META.camp5.unlocked?' current':'');
+      b.innerHTML='<div class="n">'+(locked?'🔒':n)+'</div><div class="o">'+nd.t.toUpperCase()+'</div>'+
+        '<div class="st">'+(META.camp5.stars[n]?'★'.repeat(META.camp5.stars[n]):OBJ_LABEL[nd.obj].split(' ')[0])+'</div>';
+      if(!locked)b.addEventListener('click',()=>{G.selNight=n;AU.init();AU.play('click');renderStory()});
+      grid.appendChild(b);
+    }
+    block.appendChild(grid);wrap.appendChild(block);
+  });
+}
+function renderStory(){
+  const n=G.selNight,nd=nightDef(n),ch=CHAPTERS[chapterOf(n)];
+  $('storyKicker').textContent=ch.name+' · NIGHT '+n+' / 15';
+  $('storyTitle').textContent=nd.t;
+  $('storyText').textContent=nd.story;
+  $('storyObj').innerHTML='<b>🎯 Objective:</b> '+OBJ_LABEL[nd.obj]+
+    (nd.obj==='collect'?' — gather '+(nd.need||5)+' gold shards':'')+
+    '<br><b>🌊 Waves:</b> '+nd.waves+' &nbsp; <b>🗺 Zone:</b> '+ch.zone+
+    '<br><b>🏆 Reward:</b> ◆ '+(12+n*3)+' cores · ⚙ '+(26+n*7)+' scrap';
+  showScreen('storyScreen');
+}
+function renderPrep(){
+  const n=G.selNight,nd=nightDef(n);
+  $('prepSub').textContent='Night '+n+' · '+nd.t+' · ⚙ '+META.camp5.scrap+' SCRAP · ◆ '+META.cores+' CORES';
+  const hg=$('heroGrid');hg.innerHTML='';
+  for(const h of HEROES){
+    const locked=META.camp5.unlocked<h.unlock;
+    const b=document.createElement('button');
+    b.className='heroBtn'+(META.camp5.hero===h.id?' sel':'')+(locked?' locked':'');
+    b.innerHTML=(locked?'🔒 ':'')+h.name+'<small>'+(locked?'Unlocks at night '+h.unlock:h.desc)+'</small>';
+    if(!locked)b.addEventListener('click',()=>{META.camp5.hero=h.id;saveMeta();AU.play('click');renderPrep()});
+    hg.appendChild(b);
+  }
+  const bg=$('buildGrid');bg.innerHTML='';
+  for(const bd of BUILDINGS){
+    const lvl=META.camp5.build[bd.id],maxed=lvl>=3,cost=maxed?null:bd.cost[lvl];
+    const card=document.createElement('div');card.className='buildCard';
+    card.innerHTML='<div class="nm">'+bd.name+' '+'●'.repeat(lvl)+'○'.repeat(3-lvl)+'</div>'+
+      '<div class="ds">'+bd.desc(lvl)+(maxed?'':'<br>Next: '+bd.desc(lvl+1))+'</div>';
+    const btn=document.createElement('button');
+    btn.textContent=maxed?'MAX LEVEL':'BUILD · ⚙ '+cost;
+    btn.disabled=maxed||META.camp5.scrap<cost;
+    btn.addEventListener('click',()=>{
+      if(META.camp5.scrap<cost)return;
+      META.camp5.scrap-=cost;META.camp5.build[bd.id]=lvl+1;saveMeta();
+      AU.init();AU.play('buy');rebuildCampVisuals();renderPrep();updateTitle();
+    });
+    card.appendChild(btn);bg.appendChild(card);
+  }
+  showScreen('prepScreen');
+}
+
 /* ---------------- shop ---------------- */
 function renderShop(){
   $('shopCores').textContent='◆ '+META.cores+' CORES';
@@ -7177,13 +7770,28 @@ function clearRunEntities(){
   fxMeshes.length=0;
   syncOrbitAxes(null);syncDrones(null);
   G.boss=null;G.mini=null;G.spawnQueue=[];G.levelQueue=0;G.combo=0;G.comboT=0;
+  if(G.escort){scene.remove(G.escort.rig.grp);G.escort=null}
+  for(const m of shardMeshes)fxGroup.remove(m);
+  shardMeshes=[];G.shards=[];G.extract=null;
+  if(extractMesh){fxGroup.remove(extractMesh);extractMesh=null}
 }
-function startRun(){
+function startRun(mode,night){
   AU.init();AU.play('click');
+  G.runMode=mode==='campaign'?'campaign':'endless';
+  if(G.runMode==='campaign')G.cNight=clamp(night||G.selNight||1,1,15);
+  ARENA_R=G.runMode==='campaign'?CHAPTERS[chapterOf(G.cNight)].radius:1120;
   clearRunEntities();
   const oldRig=P?P.rig:null;
   P=newPlayer();P.rig=oldRig;
-  P.maxhp=100+12*META.shop.hp;P.hp=P.maxhp;
+  P.maxhp=100+12*META.shop.hp+15*META.camp5.build.infirmary+
+    (META.camp5.hero==='matt'?30:META.camp5.hero==='lis'?-10:0);P.hp=P.maxhp;
+  /* swap hero model to selected survivor */
+  const heroDef=HEROES.find(h=>h.id===META.camp5.hero)||HEROES[0];
+  if(P.rig.modelName!==heroDef.model){
+    scene.remove(P.rig.grp);
+    P.rig=buildRig(heroDef.model,{weapon:'axe',blob:37});
+    scene.add(P.rig.grp);
+  }
   P.rig.grp.visible=true;
   P.rig.grp.position.set(P.x,0,P.y);
   setRigTint(P.rig,0,null);
@@ -7192,22 +7800,32 @@ function startRun(){
   DOG.rig.grp.position.set(DOG.x,0,DOG.y);
   G.allyCount=0;
   for(const a of allies){a.joined=false;a.rig.grp.visible=false}
+  if(G.runMode==='campaign'){
+    const want=G.cNight>=13?3:G.cNight>=8?2:G.cNight>=4?1:0;
+    for(let i=0;i<want;i++){allies[i].joined=true;allies[i].rig.grp.visible=true}
+    G.allyCount=want;
+  }
   G.time=0;G.kills=0;G.runCores=0;G.rerollsUsed=0;G.shake=0;G.combo=0;G.comboT=0;G.bestCombo=0;
   G.weather='clear';G.weatherT=0;G.weatherNext=rand(34,50);G.hitStop=0;G.statsCache=null;
-  G.trickleT=14;G.eliteT=30;G.night=0;G.started=true;
+  G.trickleT=14;G.eliteT=30;G.started=true;G.runScrap=0;G.failReason='';G.zone='';
   G.camX=P.x;G.camY=P.y;
-  $('title').classList.add('hidden');
-  $('deathScreen').classList.add('hidden');
-  $('pauseScreen').classList.add('hidden');
-  $('shopScreen').classList.add('hidden');
-  $('cardsScreen').classList.add('hidden');
+  for(const id of['title','deathScreen','pauseScreen','shopScreen','cardsScreen',
+    'campaignScreen','storyScreen','prepScreen','howScreen','victoryScreen'])
+    $(id).classList.add('hidden');
   $('hud').classList.remove('hidden');
   $('joyBase').classList.remove('hidden');
   $('dashBtn').classList.remove('hidden');
   joyHome();
   G.mode='play';
+  setupObjective();
   startWave(1);
-  hint('Drag to <b>move</b> — weapons fire on their own.<br>Push the stick to the edge to <b>sprint</b>.',7.5);
+  if(G.runMode==='campaign'){
+    const nd=nightDef(G.cNight);
+    hint('🎯 <b>'+OBJ_LABEL[nd.obj]+'</b><br>'+(nd.obj==='defend'?'Zombies will attack the fire — stay close!':
+      nd.obj==='escort'?'Find the survivor, then lead them to the green ring.':
+      nd.obj==='collect'?'Follow the gold beams and minimap marker.':
+      nd.obj==='boss'?'It is coming. Be ready.':'Clear '+nd.waves+' waves to see dawn.'),8);
+  }else hint('Drag to <b>move</b> — weapons fire on their own.<br>Push the stick to the edge to <b>sprint</b>.',7.5);
   updateHUD();
 }
 function bankCores(){
@@ -7226,6 +7844,8 @@ function die(){
 }
 function showDeath(){
   G.mode='dead';
+  $('deathTitle').textContent=G.failReason||'YOU DIED';
+  $('deathSub').textContent=G.failReason?'THE NIGHT WINS — TRY AGAIN, BUILDER':'THE NIGHT CLAIMS ANOTHER';
   const newBest=G.wave>META.bestWave;
   META.bestWave=Math.max(META.bestWave,G.wave);
   META.bestKills=Math.max(META.bestKills,G.kills);
@@ -7233,6 +7853,7 @@ function showDeath(){
   if(META.daily.key!==DAILY.key){META.daily={key:DAILY.key,best:0}}
   META.daily.best=Math.max(META.daily.best,G.wave);
   const earned=G.runCores;
+  META.camp5.scrap+=G.runScrap;G.runScrap=0;
   bankCores();
   $('stTime').textContent=fmtTime(G.time);
   $('stWave').textContent=G.wave;
@@ -7275,9 +7896,9 @@ function quitToTitle(){
   P.rig.grp.position.set(P.x,0,P.y);
   DOG.x=80;DOG.y=225;DOG.rig.grp.position.set(DOG.x,0,DOG.y);
   for(const a of allies){a.joined=false;a.rig.grp.visible=true}
-  G.allyCount=0;G.night=0;G.wave=0;
-  $('pauseScreen').classList.add('hidden');
-  $('deathScreen').classList.add('hidden');
+  G.allyCount=0;G.wave=0;ARENA_R=900;G.zone='';$('zoneText').textContent='';
+  for(const id of['pauseScreen','deathScreen','campaignScreen','storyScreen','prepScreen','howScreen','victoryScreen','shopScreen'])
+    $(id).classList.add('hidden');
   $('hud').classList.add('hidden');
   $('joyBase').classList.add('hidden');
   $('dashBtn').classList.add('hidden');
@@ -7285,6 +7906,12 @@ function quitToTitle(){
   updateTitle();
 }
 function updateTitle(){
+  $('topCores').textContent='◆ '+META.cores;
+  $('topScrap').textContent='⚙ '+META.camp5.scrap+' SCRAP';
+  $('topProg').textContent=META.camp5.unlocked>15?'🏆 CAMPAIGN DONE':
+    'CH '+(chapterOf(Math.min(15,META.camp5.unlocked))+1)+' · NIGHT '+Math.min(15,META.camp5.unlocked);
+  const pb=$('playBtn');
+  if(!pb.disabled)pb.textContent='▶ CAMPAIGN · NIGHT '+Math.min(15,META.camp5.unlocked);
   $('bestLine').textContent=META.bestWave>0
     ?'BEST WAVE '+META.bestWave+' · '+META.bestKills+' KILLS · ◆ '+META.cores+' CORES'
     :'◆ '+META.cores+' CORES · HOW LONG CAN YOU LAST?';
@@ -7352,7 +7979,7 @@ function updateWeather(dt){
 function updateEnvironment(dt){
   const t=G.time;
   /* dusk deepens into night across the first ~6 waves */
-  const target=G.mode==='title'?0.35:clamp(0.25+G.wave*0.13,0,1);
+  const target=(G.mode==='title'||G.mode==='menu'||G.mode==='victory')?0.35:clamp(0.25+G.wave*0.13,0,1);
   G.night=lerp(G.night,target,dampF(0.25,dt));
   const n=G.night;
   scene.background.copy(SKY_DUSK).lerp(SKY_NIGHT,n);
@@ -7397,7 +8024,7 @@ function updateEnvironment(dt){
 }
 function updateCamera(dt){
   const aspect=camera.aspect;
-  if(G.mode==='title'||G.mode==='boot'){
+  if(G.mode==='title'||G.mode==='boot'||G.mode==='menu'){
     G.titleA+=dt*0.07;
     const r=aspect<0.8?760:640;
     camera.position.set(Math.cos(G.titleA)*r,aspect<0.8?470:390,Math.sin(G.titleA)*r);
@@ -7444,6 +8071,7 @@ function frame(now){
       updateWeapons(sdt);
       updateWaves(sdt);
       updateWeather(sdt);
+      updateObjective(sdt);
     }
     updateDog(sdt);
     updateAllies(sdt);
@@ -7458,7 +8086,7 @@ function frame(now){
       if(P.rig.mixer)P.rig.mixer.update(sdt);
       if(G.deathT>1.7)showDeath();
     }
-  }else if(G.mode==='title'||G.mode==='boot'){
+  }else if(G.mode==='title'||G.mode==='boot'||G.mode==='menu'){
     /* living title scene: hero + dog + survivors around the fire */
     G.time+=dt;
     if(P){
@@ -7486,8 +8114,23 @@ function frame(now){
 
 /* ---------------- UI wiring ---------------- */
 function bindUI(){
-  $('playBtn').addEventListener('click',startRun);
-  $('againBtn').addEventListener('click',startRun);
+  $('playBtn').addEventListener('click',()=>{
+    G.selNight=Math.min(15,META.camp5.unlocked);renderCampaign();showScreen('campaignScreen')});
+  $('endlessBtn').addEventListener('click',()=>startRun('endless'));
+  $('campBtn').addEventListener('click',()=>{G.selNight=Math.min(15,META.camp5.unlocked);AU.init();AU.play('click');renderPrep()});
+  $('howBtn').addEventListener('click',()=>{AU.init();AU.play('click');showScreen('howScreen')});
+  $('howClose').addEventListener('click',()=>{META.camp5.tutorial=1;saveMeta();showScreen('title');G.mode='title';updateTitle()});
+  $('campaignClose').addEventListener('click',()=>{showScreen('title');G.mode='title';updateTitle()});
+  $('storyPrepBtn').addEventListener('click',()=>{AU.play('click');renderPrep()});
+  $('storyStartBtn').addEventListener('click',()=>startRun('campaign',G.selNight));
+  $('storyBackBtn').addEventListener('click',()=>{renderCampaign();showScreen('campaignScreen')});
+  $('prepStartBtn').addEventListener('click',()=>startRun('campaign',G.selNight));
+  $('prepBackBtn').addEventListener('click',()=>{showScreen('title');G.mode='title';updateTitle()});
+  $('victoryNextBtn').addEventListener('click',()=>{
+    if(G.cNight>=15){quitToTitle();return}
+    G.selNight=G.cNight+1;renderStory()});
+  $('victoryTitleBtn').addEventListener('click',quitToTitle);
+  $('againBtn').addEventListener('click',()=>startRun(G.runMode,G.cNight));
   $('deathTitleBtn').addEventListener('click',quitToTitle);
   $('shopBtn').addEventListener('click',()=>{
     AU.init();AU.play('click');renderShop();
@@ -7503,7 +8146,7 @@ function bindUI(){
   $('pauseBtn').addEventListener('click',()=>{AU.play('click');pauseGame()});
   $('dashBtn').addEventListener('pointerdown',e=>{e.preventDefault();AU.init();tryDash()});
   $('resumeBtn').addEventListener('click',resumeGame);
-  $('restartBtn').addEventListener('click',()=>{bankCores();startRun()});
+  $('restartBtn').addEventListener('click',()=>{bankCores();startRun(G.runMode,G.cNight)});
   $('quitBtn').addEventListener('click',quitToTitle);
   $('togSound').addEventListener('click',()=>{
     AU.init();AU.setSound(!SET.sound);syncToggles();
@@ -7544,12 +8187,14 @@ function boot(){
   loadAssets(()=>{
     buildForest();
     buildCamp();
+    buildZoneProps();
+    rebuildCampVisuals();
     createActors();
     for(const a of allies)a.rig.grp.visible=true;
     G.mode='title';
     const btn=$('playBtn');
-    btn.disabled=false;btn.textContent='▶ PLAY';
-    if(window.__LN4)window.__LN4.ready=true;
+    btn.disabled=false;updateTitle();
+    if(window.__LN5)window.__LN5.ready=true;if(window.__LN4)window.__LN4.ready=true;
   });
 }
 if(document.readyState==='loading')
@@ -7557,7 +8202,7 @@ if(document.readyState==='loading')
 else boot();
 
 /* ---------------- debug / test hooks ---------------- */
-window.__LN4={
+window.__LN5={
   ready:false,
   state:()=>({mode:G.mode,wave:G.wave,time:Math.round(G.time),kills:G.kills,
     hp:P?Math.round(P.hp):0,maxhp:P?P.maxhp:0,level:P?P.level:0,
@@ -7568,8 +8213,25 @@ window.__LN4={
     combo:G.combo,bestCombo:G.bestCombo,weather:G.weather,
     evolved:P?Object.assign({},P.evolved):{},
     ach:Object.keys(META.ach).length,
-    px:P?Math.round(P.x):0,py:P?Math.round(P.y):0}),
-  start:()=>startRun(),
+    px:P?Math.round(P.x):0,py:P?Math.round(P.y):0,
+    runMode:G.runMode,night:G.cNight,fireHp:Math.round(G.fireHp),shards:G.shardsGot,
+    objDone:G.objDone,escortHp:G.escort?Math.round(G.escort.hp):null,
+    unlocked:META.camp5.unlocked,scrap:META.camp5.scrap,arenaR:ARENA_R,zone:G.zone}),
+  start:()=>startRun('endless'),
+  campaign:(n)=>{G.selNight=n||1;startRun('campaign',n||1)},
+  map:()=>{renderCampaign();showScreen('campaignScreen')},
+  story:(n)=>{G.selNight=n||1;renderStory()},
+  prep:(n)=>{G.selNight=n||G.selNight;renderPrep()},
+  how:()=>showScreen('howScreen'),
+  win:()=>{G.objDone=true;victory()},
+  unlock:(n)=>{META.camp5.unlocked=n;saveMeta();updateTitle();return n},
+  scrap:(n)=>{META.camp5.scrap+=n||100;saveMeta();updateTitle();return META.camp5.scrap},
+  build:(id)=>{META.camp5.build[id]=Math.min(3,(META.camp5.build[id]||0)+1);saveMeta();rebuildCampVisuals();return META.camp5.build[id]},
+  hero:(id)=>{META.camp5.hero=id;saveMeta();return id},
+  collectShard:()=>{const sh=G.shards.find(x=>!x.got);if(sh){P.x=sh.x;P.y=sh.y}return G.shardsGot},
+  toEscort:()=>{if(G.escort){P.x=G.escort.x+40;P.y=G.escort.y}return!!G.escort},
+  escortHome:()=>{if(G.escort&&G.extract){G.escort.x=G.extract.x;G.escort.y=G.extract.y;P.x=G.extract.x+40;P.y=G.extract.y}return G.objDone},
+  hurtFire:(n)=>{damageFire(n||30);return G.fireHp},
   spawn:(n,type)=>{for(let i=0;i<(n||5);i++)spawnZombie(type||'shambler',{});return aliveZombies()},
   spawnAt:(type,x,y,opts)=>{const z=spawnZombie(type,Object.assign({x,y},opts||{}));return!!z},
   levelup:()=>{gainXP(P.xpNext-P.xp+1);checkLevelUp()},
@@ -7597,7 +8259,8 @@ window.__LN4={
     renderer.setSize(window.innerWidth,window.innerHeight,false);return v},
   info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,
     pixRatio,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures}),
-  version:'4.2'};
+  version:'5.0'};
+window.__LN4=window.__LN5;
 
 </script>
 </body>
