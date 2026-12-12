@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b1410">
-<title>LAST NIGHT — V6.0 DEV</title>
+<title>LAST NIGHT — V7.0 · THE DROWNED CITY</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;overflow:hidden;background:#0b1410;overscroll-behavior:none;
@@ -298,6 +298,53 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .survCard .nm{font-weight:900}.survCard .ds{font-size:12px;color:#c9ddc9;line-height:1.5;margin:4px 0}
 .survCard select{width:100%;padding:9px;border-radius:10px;background:#12211e;color:#fff;border:1px solid rgba(255,255,255,.3);font-weight:800}
 .meter{height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden;margin:3px 0 7px}.meter i{display:block;height:100%;background:#37d99a}
+
+/* ---------- v7 presentation polish ---------- */
+#ch4line{font-size:11.5px;font-weight:900;letter-spacing:.3em;color:#8fe8d8;text-shadow:0 2px 10px #000;margin-top:7px}
+#badge{animation:badgeGlow 2.6s ease-in-out infinite}
+@keyframes badgeGlow{0%,100%{box-shadow:0 0 0 rgba(255,176,46,0)}50%{box-shadow:0 0 22px rgba(255,176,46,.45)}}
+#logo{animation:logoBreath 4.5s ease-in-out infinite}
+@keyframes logoBreath{0%,100%{text-shadow:0 6px 0 rgba(60,26,6,.55),0 14px 44px rgba(0,0,0,.9),0 0 50px rgba(255,130,40,.22)}50%{text-shadow:0 6px 0 rgba(60,26,6,.55),0 14px 44px rgba(0,0,0,.9),0 0 84px rgba(255,150,50,.45)}}
+.modeBtn{transition:transform .1s,border-color .15s,background .15s}
+.modeBtn:hover{border-color:rgba(255,190,100,.75);background:rgba(24,40,36,.88)}
+.bigBtn:hover{filter:brightness(1.06)}
+.panel{border-color:rgba(255,190,100,.32)}
+.encChoice{display:block;width:100%;text-align:left;border-radius:16px;padding:14px 16px;margin:10px 0;
+  background:linear-gradient(180deg,rgba(26,44,40,.96),rgba(11,22,20,.96));border:1.5px solid rgba(255,255,255,.24);
+  font-weight:900;font-size:15.5px;letter-spacing:.04em;transition:transform .1s,border-color .15s}
+.encChoice:hover{border-color:#ffb02e}.encChoice:active{transform:scale(.98)}
+.encChoice small{display:block;font-weight:700;font-size:12.5px;color:#c9ddc9;margin-top:4px;line-height:1.45;letter-spacing:.02em}
+.encChoice .odds{color:#ffd98a}
+.encChoice.rare{border-color:#37e8c8;box-shadow:0 0 20px rgba(55,232,200,.25)}
+.buildCard.rare{border-color:#37e8c8;box-shadow:0 0 22px rgba(55,232,200,.3)}
+.secHead{grid-column:1/-1;font-weight:900;letter-spacing:.22em;font-size:13px;color:#ffb02e;margin:8px 0 -2px;text-align:left}
+.secHead small{display:block;letter-spacing:.04em;color:#c9ddc9;font-weight:700;font-size:12px;margin-top:3px;line-height:1.45}
+.survCard .row2{display:flex;gap:6px;margin-top:6px}
+.survCard .row2 select{flex:1;min-width:0}
+.miniBtn{padding:9px 10px;border-radius:10px;background:linear-gradient(180deg,#ffc44d,#f08a12);color:#2a1500;font-weight:900;font-size:12.5px;width:100%;margin-top:7px}
+.miniBtn:disabled{background:rgba(255,255,255,.12);color:#93a894}
+.miniBtn.alt{background:rgba(55,232,200,.18);color:#bff5e8;border:1px solid rgba(55,232,200,.55)}
+.gearLine{font-size:12px;color:#ffd98a;font-weight:800;margin-top:4px;line-height:1.5}
+
+@media (max-height:720px){
+  #logoWrap{padding-top:1.5vh;margin-bottom:2px}
+  #logo{font-size:clamp(38px,7vw,56px)}
+  #tagline{margin-top:4px}#ch4line{margin-top:4px}
+  #titlePanel{gap:7px}
+  .bigBtn{padding:12px 18px;font-size:20px}
+  .modeBtn{padding:8px 8px;font-size:14px}
+  .modeBtn small{margin-top:2px;font-size:10.5px}
+  #bestLine{font-size:12px;line-height:1.5}
+  #howto{font-size:12px;line-height:1.4}
+  .ghostBtn{padding:9px}
+}
+
+@media (max-height:680px){
+  #howto{display:none}
+  #logo{font-size:44px}
+  .menuGrid{gap:7px}
+  #titlePanel{gap:6px}
+}
 </style>
 </head>
 <body>
@@ -340,9 +387,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 
 <div id="title" class="screen"><div id="topBar"><span class="resPill" id="topCores">◆ 0</span><span class="resPill" id="topScrap">⚙ 0 SCRAP</span><span class="resPill" id="topProg">CH 1 · NIGHT 1</span></div>
   <div id="logoWrap">
-    <div id="badge">★ V6.0 DEV — LAST NIGHT ★</div>
+    <div id="badge">★ V7.0 — THE DROWNED CITY ★</div>
     <div id="logo">LAST <span>NIGHT</span></div>
-    <div id="tagline">BUILD BY DAY · SURVIVE BY NIGHT</div>
+    <div id="tagline">BUILD BY DAY · SURVIVE BY NIGHT</div><div id="ch4line">🌊 CHAPTER 4 · NIGHTS 16–20 · THE WARDEN WAITS</div>
   </div>
   <div id="titlePanel">
     <div id="bestLine"></div>
@@ -351,18 +398,18 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       <button id="endlessBtn" class="modeBtn">☠ ENDLESS<small>Survive as long as you can</small></button>
       <button id="shopBtn" class="modeBtn">⬆ UPGRADES<small>Spend cores · achievements</small></button>
       <button id="campBtn" class="modeBtn">⛺ CAMP<small>Build before the night</small></button>
-      <button id="settleBtn" class="modeBtn">🏘 SETTLEMENT<small>Buildings · people · resources</small></button>
-      <button id="expedBtn" class="modeBtn">🗺 EXPEDITIONS<small>Scavenge the dead world</small></button>
+      <button id="settleBtn" class="modeBtn">🏘 SETTLEMENT<small>Survivors · guards · gear · research</small></button>
+      <button id="expedBtn" class="modeBtn">🗺 EXPEDITIONS<small>Playable encounters · rescue survivors</small></button>
       <button id="howBtn" class="modeBtn">? HOW TO PLAY<small>Tutorial &amp; objectives</small></button>
     </div>
     <div class="rowBtns"><button id="soundBtnT" class="ghostBtn">SOUND ON</button></div>
-    <div id="howto">3 chapters · 15 nights · defend the fire, escort survivors,<br>collect cores and kill what hunts you.</div>
+    <div id="howto">4 chapters · 20 nights · recruit &amp; equip survivors, man the guard posts,<br>research tech, raid the dead world — and kill the Warden.</div>
   </div>
 </div>
 
 
 <div id="campaignScreen" class="screen dim hidden"><div class="panel">
-<h2>CAMPAIGN</h2><div class="sub" id="campSub">Three chapters. Fifteen nights. One fire.</div>
+<h2>CAMPAIGN</h2><div class="sub" id="campSub">Four chapters. Twenty nights. One fire.</div>
 <div id="chapterWrap"></div>
 <div class="closeRow"><button id="campaignClose" class="ghostBtn">BACK</button></div></div></div>
 
@@ -386,9 +433,15 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 <div id="settlementScreen" class="screen dim hidden"><div class="panel">
 <h2 id="settleTitle">🏘 SETTLEMENT</h2><div class="sub" id="settleSub">The last human settlement.</div>
 <div class="resBar" id="resBar"></div>
-<div class="tabRow"><button class="tabBtn" data-tab="build">BUILDINGS</button><button class="tabBtn" data-tab="people">SURVIVORS</button><button class="tabBtn" data-tab="exped">EXPEDITIONS</button></div>
+<div class="tabRow"><button class="tabBtn" data-tab="build">BUILDINGS</button><button class="tabBtn" data-tab="people">SURVIVORS</button><button class="tabBtn" data-tab="exped">EXPEDITIONS</button><button class="tabBtn" data-tab="research">🔬 RESEARCH</button></div>
 <div id="settleBody"></div>
 <div class="closeRow"><button id="settleClose" class="ghostBtn">BACK</button></div></div></div>
+<div id="encounterScreen" class="screen dim hidden"><div class="panel" style="width:min(620px,96vw)">
+<div class="kicker" style="text-align:center" id="encKicker">🗺 EXPEDITION ENCOUNTER</div>
+<h2 id="encTitle">Abandoned District</h2><div class="sub" id="encTeam"></div>
+<div class="storyText" id="encText"></div>
+<div id="encChoices"></div>
+<div class="closeRow"><button id="encRetreat" class="ghostBtn">↩ RETREAT TO SETTLEMENT</button></div></div></div>
 <div id="howScreen" class="screen dim hidden"><div class="panel">
 <h2>HOW TO PLAY</h2><div class="sub">You move. Your weapons do the killing.</div>
 <div class="tutRow"><span class="tutNum">1</span><span><b>Drag anywhere</b> for the joystick. Push to the edge to sprint. <b>DASH</b> gives brief invincibility.</span></div>
@@ -434,6 +487,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
     <div class="togRow">SOUND <button id="togSound" class="tog on" aria-label="Toggle sound"></button></div>
     <div class="togRow">DAMAGE NUMBERS <button id="togDmg" class="tog on" aria-label="Toggle damage numbers"></button></div>
     <button id="restartBtn" class="ghostBtn">RESTART RUN</button>
+    <div class="togRow" style="font-size:12.5px"><span id="saveInfo">SAVE v7</span></div>
+    <div class="rowBtns" style="width:100%"><button id="exportSaveBtn" class="ghostBtn">⬇ EXPORT SAVE</button><button id="restoreSaveBtn" class="ghostBtn">↩ RESTORE BACKUP</button></div>
     <button id="quitBtn" class="ghostBtn">QUIT TO TITLE</button>
   </div>
 </div>
@@ -4836,7 +4891,7 @@ const ASSET_DEF={
  pine:{s:185},birch:{s:102},autumn:{s:112},bunny:{s:0.34,clips:'bunny'},bow:{s:0.55}};
 'use strict';
 /* ================================================================
-   LAST NIGHT v6.0-dev — settlement survival. Three chapters, fifteen nights, one fire.
+   LAST NIGHT v7.0 — settlement survival. Four chapters, twenty nights, one fire.
    Weapons fire themselves; you just have to not die.
    ================================================================ */
 const $=id=>document.getElementById(id);
@@ -4856,8 +4911,47 @@ let ARENA_R=900; /* playable radius grows as zones unlock */
 
 /* ---------------- persistent meta + settings ---------------- */
 function loadJSON(k,def){try{const v=JSON.parse(localStorage.getItem(k));return v?Object.assign(def,v):def}catch(e){return def}}
-const META=loadJSON('ln4-meta',{cores:0,bestWave:0,bestKills:0,bestTime:0,totalKills:0,bestCombo:0,
-  shop:{dmg:0,hp:0,spd:0,mag:0,arm:0,xp:0,luck:0},ach:{}});
+/* ---- v7 save system: schema version, checksum, backup slot, migration ----
+   Primary: ln7-meta · Backup: ln7-meta-backup (previous good save, rotated on
+   every write) · Legacy ln4-meta is read for migration and kept mirrored so a
+   rollback to the v6 build still sees the same progress. */
+const SAVE_VERSION=7,SAVE_KEY='ln7-meta',SAVE_BACKUP_KEY='ln7-meta-backup',SAVE_LEGACY_KEY='ln4-meta';
+function saveChecksum(str){let h=5381;for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;return h.toString(36)}
+function readSaveSlot(key){
+  try{
+    const raw=localStorage.getItem(key);if(!raw)return null;
+    const v=JSON.parse(raw);
+    if(!v||typeof v!=='object'||Array.isArray(v))return null;
+    if(v._sum){const copy=Object.assign({},v);delete copy._sum;
+      if(saveChecksum(JSON.stringify(copy))!==v._sum)return null}
+    if(typeof v.cores!=='number'||!isFinite(v.cores))return null;
+    return v;
+  }catch(e){return null}
+}
+function migrateMeta(m){
+  /* v4/v5/v6 saves have no schema version; backfill every v7 field. */
+  if(!m||typeof m!=='object')m={};
+  const from=m.v||6;
+  if(typeof m.cores!=='number')m.cores=0;
+  for(const k of['bestWave','bestKills','bestTime','totalKills','bestCombo'])
+    if(typeof m[k]!=='number')m[k]=0;
+  if(!m.shop||typeof m.shop!=='object')m.shop={};
+  if(!m.ach||typeof m.ach!=='object')m.ach={};
+  if(!m.tech||typeof m.tech!=='object')m.tech={};
+  if(!m.camp5||typeof m.camp5!=='object')
+    m.camp5={unlocked:1,stars:{},scrap:60,build:{palisade:0,tower:0,forge:0,infirmary:0,lanterns:0},hero:'hero',tutorial:0};
+  if(!m.camp5.stars||typeof m.camp5.stars!=='object')m.camp5.stars={};
+  if(!m.camp5.build||typeof m.camp5.build!=='object')m.camp5.build={};
+  m.camp5.unlocked=clamp(Math.floor(m.camp5.unlocked)||1,1,21);
+  m.v=SAVE_VERSION;m.migratedFrom=from;
+  return m;
+}
+const META=(()=>{
+  const def={cores:0,bestWave:0,bestKills:0,bestTime:0,totalKills:0,bestCombo:0,
+    shop:{dmg:0,hp:0,spd:0,mag:0,arm:0,xp:0,luck:0},ach:{},tech:{}};
+  const loaded=readSaveSlot(SAVE_KEY)||readSaveSlot(SAVE_LEGACY_KEY)||readSaveSlot(SAVE_BACKUP_KEY);
+  return migrateMeta(Object.assign(def,loaded||{}));
+})();
 if(!META.shop)META.shop={};
 for(const k of['dmg','hp','spd','mag','arm','xp','luck'])if(!META.shop[k])META.shop[k]=0;
 if(!META.ach)META.ach={};if(!META.totalKills)META.totalKills=0;if(!META.bestCombo)META.bestCombo=0;
@@ -4878,7 +4972,14 @@ const ACH=[
  {id:'combo25',name:'On Fire',desc:'Reach a 25-kill combo',reward:20},
  {id:'combo50',name:'Unstoppable',desc:'Reach a 50-kill combo',reward:40},
  {id:'surv5',name:'Five Minutes',desc:'Survive 5 minutes in one run',reward:20},
- {id:'rich',name:'Core Baron',desc:'Hold 200 cores at once',reward:25}];
+ {id:'rich',name:'Core Baron',desc:'Hold 200 cores at once',reward:25},
+ {id:'recruit',name:'New Blood',desc:'Grow the settlement to 8 survivors',reward:20},
+ {id:'guardpost',name:'Full Watch',desc:'Man all 4 guard posts',reward:20},
+ {id:'research',name:'Mad Science',desc:'Research 3 technologies',reward:25},
+ {id:'exped10',name:'Raider',desc:'Complete 10 expeditions',reward:25},
+ {id:'rescue',name:'No One Left',desc:'Rescue a survivor on an expedition',reward:20},
+ {id:'warden',name:'Warden Slayer',desc:'Kill the Warden of the Drowned City',reward:60},
+ {id:'ch4',name:'Dawn of the City',desc:'Clear night 20 — finish Chapter 4',reward:60}];
 let achQueue=[],achToastT=0;
 function grantAch(id){
   if(META.ach[id])return;
@@ -4908,7 +5009,31 @@ const DAILY=(()=>{const d=new Date(),key=d.getFullYear()+'-'+(d.getMonth()+1)+'-
   let hash=0;for(const c of key)hash=(hash*31+c.charCodeAt(0))>>>0;
   const m=mods[hash%mods.length];m.key=key;return m})();
 if(!META.daily)META.daily={key:'',best:0};
-function saveMeta(){try{localStorage.setItem('ln4-meta',JSON.stringify(META))}catch(e){}}
+let saveMetaWarned=false;
+function saveMeta(){
+  try{
+    META.v=SAVE_VERSION;META.savedAt=Date.now();
+    const copy=Object.assign({},META);delete copy._sum;
+    META._sum=saveChecksum(JSON.stringify(copy));
+    const raw=JSON.stringify(META);
+    const prev=localStorage.getItem(SAVE_KEY);
+    if(prev&&prev!==raw&&readSaveSlot(SAVE_KEY))
+      localStorage.setItem(SAVE_BACKUP_KEY,prev); /* rotate last good save */
+    else if(!localStorage.getItem(SAVE_BACKUP_KEY))
+      localStorage.setItem(SAVE_BACKUP_KEY,raw); /* first save seeds the backup */
+    localStorage.setItem(SAVE_KEY,raw);
+    localStorage.setItem(SAVE_LEGACY_KEY,raw); /* v6 rollback mirror */
+  }catch(e){
+    if(!saveMetaWarned){saveMetaWarned=true;
+      try{hint('⚠ <b>Save failed</b> — storage is full or blocked. Export your save from pause.',6)}catch(_){}}
+  }
+}
+function restoreBackupSave(){
+  const bak=readSaveSlot(SAVE_BACKUP_KEY);
+  if(!bak)return false;
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify(bak));
+    localStorage.setItem(SAVE_LEGACY_KEY,JSON.stringify(bak));return true}catch(e){return false}
+}
 function saveSet(){try{localStorage.setItem('ln4-set',JSON.stringify(SET))}catch(e){}}
 
 /* ---------------- synthesized SFX (no music) ---------------- */
@@ -5046,7 +5171,9 @@ const CHAPTERS=[
  {name:'CHAPTER 2 · THE OLD HIGHWAY',zone:'Old Highway & Ruins',radius:1120,
   desc:'The fog pulls back from a cracked highway, a gas station and houses nobody left alive.'},
  {name:'CHAPTER 3 · THE HOLLOW LAKE',zone:'Hollow Lake & Deep Forest',radius:1340,
-  desc:'Something old nests by the black water. End it, or the nights never end.'}];
+  desc:'Something old nests by the black water. End it, or the nights never end.'},
+ {name:'CHAPTER 4 · THE DROWNED CITY',zone:'Flooded Ruins & Signal Tower',radius:1520,
+  desc:'Beyond the lake, a flooded city still broadcasts a signal. Someone — or something — is answering. Take the tower.'}];
 const NIGHTS=[
  {t:'First Fire',obj:'survive',waves:3,story:'The fire is lit. The dog will not stop staring into the trees. Whatever took the others is still out there — and now it knows your smell.'},
  {t:'Teeth in the Dark',obj:'defend',waves:3,story:'They do not only hunt you. They hunt the light. If the campfire dies, the clearing belongs to them.'},
@@ -5062,7 +5189,12 @@ const NIGHTS=[
  {t:'Last Light',obj:'defend',waves:4,story:'One fire between the camp and the lake. If it goes out, nobody sees the dawn.'},
  {t:'Sam',obj:'escort',waves:4,story:'The last survivor is out there by the deep forest. Bring Sam home and the camp is whole again.'},
  {t:'Heart of the Forest',obj:'collect',waves:4,need:9,story:'The deepest shards yet, scattered through the pines. Take them all. Leave nothing for the Hollow.'},
- {t:'The Hollow King',obj:'boss',boss:'hollow',waves:4,story:'It wears a crown of ribs and every zombie you killed bows to it. Kill the king. End the nights.'}];
+ {t:'The Hollow King',obj:'boss',boss:'hollow',waves:4,story:'It wears a crown of ribs and every zombie you killed bows to it. Kill the king. End the nights.'},
+ {t:'Signal in the Static',obj:'survive',waves:4,story:'The radio tower in the flooded city repeats one word in a dead voice: COME. The settlement votes. You go — armed, equipped, and not alone.'},
+ {t:'Hold the Signal',obj:'defend',waves:4,story:'You lit the tower beacon and every drowned thing in the city saw it. Hold the fire until the signal finishes sending.'},
+ {t:'The Engineer',obj:'escort',waves:4,story:'A living engineer is trapped on a rooftop, guarding the city power cell. Bring her home and the settlement gains a mind — and a gun.'},
+ {t:'Heart of the City',obj:'collect',waves:4,need:10,story:'Core shards glow under the floodwater like drowned stars. Gather them all. The Warden is already wading toward you.'},
+ {t:'The Warden',obj:'boss',boss:'warden',waves:4,story:'It kept the city prisoners alive for years, feeding the signal. Now the last prisoner is you. Kill the Warden. Free the city. See the dawn.'}];
 const OBJ_LABEL={survive:'SURVIVE THE NIGHT',defend:'DEFEND THE CAMPFIRE',escort:'ESCORT THE SURVIVOR',
   collect:'COLLECT CORE SHARDS',boss:'KILL THE BOSS'};
 const BUILDINGS=[
@@ -5077,8 +5209,8 @@ const HEROES=[
  {id:'matt',model:'matt',name:'MATT',desc:'Tough. +30 HP, -6% speed.',unlock:9},
  {id:'sam',model:'sam',name:'SAM',desc:'Deadeye. +10% crit.',unlock:14}];
 const WEAPON_UNLOCK={axe:1,bow:1,orbit:2,pistol:3,molotov:5,shotgun:7,lightning:9,drone:12};
-function nightDef(n){return NIGHTS[clamp(n,1,15)-1]}
-function chapterOf(n){return Math.floor((clamp(n,1,15)-1)/5)}
+function nightDef(n){return NIGHTS[clamp(n,1,20)-1]}
+function chapterOf(n){return Math.floor((clamp(n,1,20)-1)/5)}
 function weaponUnlocked(id){return META.camp5.unlocked>=(WEAPON_UNLOCK[id]||1)}
 
 /* ---------------- three.js scene ---------------- */
@@ -5809,7 +5941,7 @@ const G={mode:'boot',time:0,wave:0,waveState:'idle',waveTimer:0,spawnQueue:[],sp
   camX:0,camY:0,titleA:0.6,started:false,combo:0,comboT:0,bestCombo:0,hitStop:0,hudT:0,
   weather:'clear',weatherT:0,weatherNext:38,boltT:5,statsCache:null,
   runMode:'endless',cNight:1,fireHp:100,fireMax:100,escort:null,shards:[],shardsGot:0,
-  extract:null,zone:'',runScrap:0,objDone:false,failReason:'',selNight:1,mapT:0};
+  extract:null,zone:'',runScrap:0,objDone:false,failReason:'',selNight:1,mapT:0,exped:null};
 let P=null,DOG=null;
 const zombies=[],gems=[],projs=[],pickups=[],pools=[],allies=[],drones=[];
 let orbitAxes=[],orbitAngle=0;
@@ -5827,11 +5959,11 @@ function stats(){
   const w=P.passives;
   const B=META.camp5.build,H=META.camp5.hero;
   G.statsCache={
-    dmgMul:(1+0.12*(w.might||0))*(1+0.06*META.shop.dmg)*(1+0.08*B.forge)*(H==='hero'?1.10:1)*settleBonus6().dmg,
+    dmgMul:(1+0.12*(w.might||0))*(1+0.06*META.shop.dmg)*(1+0.08*B.forge)*(H==='hero'?1.10:1)*settleBonus6().dmg*(1+0.05*techLvl7('overclock')),
     speedMul:(1+0.07*(w.boots||0))*(1+0.03*META.shop.spd)*(H==='lis'?1.12:H==='matt'?0.94:1),
     magnet:118*(1+0.45*(w.magnet||0))*(1+0.18*META.shop.mag)*(1+0.22*B.lanterns),
-    armor:2*(w.armor||0)+META.shop.arm,
-    regen:0.7*(w.regen||0),
+    armor:2*(w.armor||0)+META.shop.arm+techLvl7('plating'),
+    regen:0.7*(w.regen||0)+0.35*techLvl7('medgel'),
     crit:0.05+0.08*(w.crit||0)+(H==='sam'?0.10:0),
     xpMul:(1+0.06*META.shop.xp)*settleBonus6().xp,
     coreMul:(1+0.08*META.shop.luck)*settleBonus6().core};
@@ -5852,6 +5984,7 @@ function createActors(){
     scene.add(rig.grp);
     allies.push({def:d,x:d.x,y:d.y,rig,joined:false,shootT:rand(0.2,0.7),aimA:0});
   });
+  initGuardActors7();
 }
 
 /* ---------------- input: floating joystick + keys ---------------- */
@@ -5945,8 +6078,9 @@ function updateHUD(){
   const hpC=clamp(P.hp,0,P.maxhp);
   $('hpFill').style.width=(hpC/P.maxhp*100)+'%';
   $('hpText').textContent=Math.ceil(hpC)+' / '+P.maxhp;
-  const camp=G.runMode==='campaign';
-  $('waveText').textContent=camp?'NIGHT '+G.cNight+' · WAVE '+Math.max(1,G.wave):'WAVE '+Math.max(1,G.wave);
+  const camp=G.runMode==='campaign',expd=G.runMode==='expedition'&&G.exped;
+  $('waveText').textContent=camp?'NIGHT '+G.cNight+' · WAVE '+Math.max(1,G.wave):
+    expd?'🗺 '+G.exped.name.replace(/^[^A-Za-z]+/,'').toUpperCase():'WAVE '+Math.max(1,G.wave);
   const left=aliveZombies()+G.spawnQueue.length;
   $('subText').textContent=fmtTime(G.time)+' · '+(G.waveState==='breather'
     ?'NEXT WAVE IN '+Math.ceil(G.waveTimer):left+' LEFT');
@@ -5960,6 +6094,15 @@ function updateHUD(){
       nd.obj==='escort'?(G.objDone?'Survivor safe!':'Survivor HP '+pr[0]+' / '+pr[1]):
       nd.obj==='boss'?(G.objDone?'Boss slain!':'Slay '+nd.t):'Wave '+pr[0]+' / '+pr[1];
     $('objFill').style.width=clamp(pr[1]?pr[0]/pr[1]*100:0,0,100)+'%';
+    $('objMeta').textContent='➤ '+tg.label+' · '+Math.round(Math.hypot(P.x-tg.x,P.y-tg.y)/10)+'m · ⚙ '+G.runScrap;
+  }else if(expd){
+    op.classList.remove('hidden');$('minimap').classList.remove('hidden');
+    const ex=G.exped;
+    $('objTitle').textContent='🎯 EXPEDITION · '+ex.teamNames;
+    $('objText').textContent=ex.phase==='extract'?'Reach the green extraction ring!':
+      'Clear the area · '+Math.min(G.kills,ex.need)+' / '+ex.need+' kills';
+    $('objFill').style.width=clamp(ex.phase==='extract'?100:G.kills/ex.need*100,0,100)+'%';
+    const tg=objectiveTarget();
     $('objMeta').textContent='➤ '+tg.label+' · '+Math.round(Math.hypot(P.x-tg.x,P.y-tg.y)/10)+'m · ⚙ '+G.runScrap;
   }else{op.classList.add('hidden');$('minimap').classList.add('hidden');
     $('zoneText').textContent=''}
@@ -6377,9 +6520,15 @@ const ZTYPES={
   brute:{model:'zombie_chubby',hp:215,spd:50,dmg:25,r:45,xp:5,scale:1.22,bulk:1.18},
   exploder:{model:'zombie_rib',hp:30,spd:96,dmg:10,r:30,xp:2,scale:0.95,bulk:1.25},
   stalker:{model:'zombie_arm',hp:42,spd:158,dmg:14,r:26,xp:3,scale:0.9,bulk:0.85}};
-function diffWave(){return G.runMode==='campaign'?(G.cNight-1)*1.6+G.wave:G.wave}
+function diffWave(){
+  if(G.runMode==='expedition')return 4+(G.exped?G.exped.risk*1.7:4)+G.kills*0.06;
+  if(G.runMode!=='campaign')return G.wave;
+  const n=G.cNight;
+  return (Math.min(n,15)-1)*1.6+Math.max(0,n-15)*0.95+G.wave;
+}
 function waveScale(w){
-  const d=G.runMode==='campaign'?diffWave():w;
+  let d=(G.runMode==='campaign'||G.runMode==='expedition')?diffWave():w;
+  if(G.runMode==='campaign'&&d>24)d=24+(d-24)*0.35; /* chapter 4 stays hard, not impossible */
   return{hp:1+(d-1)*0.21+Math.pow(Math.max(0,d-8),1.6)*0.05,
     dmg:1+(d-1)*0.075,spd:(1+Math.min(0.4,(d-1)*0.022))*DAILY.spd};
 }
@@ -6396,13 +6545,14 @@ function spawnZombie(type,opts){
   const elite=!!opts.elite,boss=!!opts.boss,mini=!!opts.mini;
   const bossKind=opts.bossKind||(boss?'brute':mini?'hunter':null);
   const rig=getRig(def.model,{});
-  const scale=def.scale*(boss?(bossKind==='hunter'?1.9:2.35):mini?1.78:elite?1.38:rand(0.92,1.1));
+  const scale=def.scale*(boss?(bossKind==='hunter'?1.9:bossKind==='warden'?2.62:2.35):mini?1.78:elite?1.38:rand(0.92,1.1));
   const bulk=def.bulk*(boss?1.35:mini?1.22:elite?1.15:1);
   setRigScale(rig,scale,bulk);
   setHeldWeapon(rig,null,true);
   if(elite){rig.glowHex=0x4a3005;setRigTint(rig,0x4a3005,[1.35,1.12,0.55])}
   if(boss&&bossKind==='hunter'){rig.glowHex=0x240a3a;setRigTint(rig,0x240a3a,[0.66,0.45,1.25])}
   else if(boss&&bossKind==='hollow'){rig.glowHex=0x0a2a1a;setRigTint(rig,0x0a2a1a,[0.55,1.15,0.8])}
+  else if(boss&&bossKind==='warden'){rig.glowHex=0x062a30;setRigTint(rig,0x062a30,[0.45,1.2,1.25])}
   else if(boss){rig.glowHex=0x330d08;setRigTint(rig,0x330d08,[0.82,0.5,0.46])}
   if(mini){rig.glowHex=0x2a1a05;setRigTint(rig,0x2a1a05,[1.25,0.82,0.42])}
   if(type==='exploder'&&!elite&&!boss){rig.glowHex=0x1d3a08;setRigTint(rig,0x1d3a08,[0.62,1.25,0.5])}
@@ -6410,8 +6560,8 @@ function spawnZombie(type,opts){
   const hpMul=sc.hp*(elite?6.5:1);
   const z={type,def,rig,x,y,vx:0,vy:0,kx:0,ky:0,
     hp:def.hp*hpMul*(boss?26:mini?11:1),maxhp:def.hp*hpMul*(boss?26:mini?11:1),
-    spd:def.spd*sc.spd*rand(0.88,1.12)*(elite?1.08:1)*(boss?(bossKind==='hunter'?1.35:0.92):mini?1.02:1),
-    dmg:def.dmg*sc.dmg*(elite?1.6:1)*(boss?2.1:mini?1.55:1),
+    spd:def.spd*sc.spd*rand(0.88,1.12)*(elite?1.08:1)*(boss?(bossKind==='hunter'?1.35:bossKind==='warden'?1.04:0.92):mini?1.02:1),
+    dmg:def.dmg*sc.dmg*(elite?1.6:1)*(boss?(bossKind==='warden'?2.35:2.1):mini?1.55:1),
     r:def.r*(boss?2.5:mini?1.85:elite?1.35:1),xp:def.xp*(elite?12:boss?40:mini?22:1),
     elite,boss,mini,bossKind,dead:false,
     fireTarget:G.runMode==='campaign'&&nightDef(G.cNight).obj==='defend'&&!boss&&!mini&&Math.random()<0.42,
@@ -6421,7 +6571,7 @@ function spawnZombie(type,opts){
   rig.grp.position.set(x,0,y);
   rig.yaw=Math.atan2(-x,-y);
   zombies.push(z);
-  if(boss){G.boss=z;$('bossName').textContent='☠ '+(bossKind==='hunter'?'THE HUNTER':bossKind==='hollow'?'THE HOLLOW KING':'THE BRUTE')+' — NIGHT '+G.cNight+' ☠'}
+  if(boss){G.boss=z;$('bossName').textContent='☠ '+(bossKind==='hunter'?'THE HUNTER':bossKind==='hollow'?'THE HOLLOW KING':bossKind==='warden'?'THE WARDEN':'THE BRUTE')+(G.runMode==='campaign'?' — NIGHT '+G.cNight:'')+' ☠'}
   if(mini){G.mini=z;$('bossName').textContent='⚔ THE HUNTER — MINI-BOSS ⚔'}
   return z;
 }
@@ -6499,7 +6649,8 @@ function killZombie(z){
     G.shake=Math.max(G.shake,17);
     dropPickup('chest',z.x,z.y);
     dropPickup('heal',z.x+90,z.y+40);
-    banner((z.bossKind==='hunter'?'THE HUNTER FALLS':z.bossKind==='hollow'?'THE HOLLOW KING FALLS':'THE BRUTE FALLS'),'+15 CORES');
+    banner((z.bossKind==='hunter'?'THE HUNTER FALLS':z.bossKind==='hollow'?'THE HOLLOW KING FALLS':z.bossKind==='warden'?'THE WARDEN FALLS — THE CITY IS FREE':'THE BRUTE FALLS'),'+15 CORES');
+    if(z.bossKind==='warden')grantAch('warden');
     if(G.runMode==='campaign'&&nightDef(G.cNight).obj==='boss')G.objDone=true;
     AU.play('waveclear');
     G.boss=null;G.hitStop=Math.max(G.hitStop,0.12);
@@ -6631,6 +6782,14 @@ function bossAI(z,dt,dx,dy,d){
       for(let i=0;i<3;i++){const a=rand(0,TAU);
         spawnZombie('runner',{x:z.x+Math.cos(a)*260,y:z.y+Math.sin(a)*260})}
       hint('<b>The Hunter</b> calls its pack!',3)}
+    if(z.bossKind==='warden'&&z.summonT<=0){z.summonT=z.hp<z.maxhp*0.35?7.5:10.5;
+      banner('THE WARDEN OPENS THE GATES','THE DROWNED ANSWER');AU.play('roar',0.8);
+      for(let i=0;i<5;i++){const a=rand(0,TAU);
+        spawnZombie(pick(['exploder','stalker','runner','spitter']),{x:z.x+Math.cos(a)*260,y:z.y+Math.sin(a)*260})}}
+    if(z.bossKind==='warden'&&z.volleyT<=0&&d<780){z.volleyT=z.hp<z.maxhp*0.35?4.2:5.2;
+      triggerAtk(z.rig,'spit',0.5);AU.play('spit');
+      for(let i=-3;i<=3;i++){const a=Math.atan2(P.y-z.y,P.x-z.x)+i*0.15;
+        fireProj('spit',z.x,z.y,a,{spd:455,dmg:z.dmg*0.5,hostile:true,life:1.9,z:160})}}
     if(z.bossKind==='hollow'&&z.volleyT<=0&&d<720){z.volleyT=5.5;
       triggerAtk(z.rig,'spit',0.5);AU.play('spit');
       for(let i=-2;i<=2;i++){const a=Math.atan2(P.y-z.y,P.x-z.x)+i*0.16;
@@ -6722,7 +6881,7 @@ function startWave(w){
     AU.play('roar');
     G.shake=Math.max(G.shake,7);
     const bk=camp?nd.boss:'brute';
-    const bt=bk==='hunter'?'stalker':bk==='hollow'?'spitter':'brute';
+    const bt=bk==='hunter'?'stalker':bk==='hollow'?'spitter':'brute'; /* warden = brute body */
     spawnZombie(bt,{boss:true,bossKind:bk,angle:rand(0,TAU),r:ARENA_R+120});
   }else{
     banner(camp?'NIGHT '+G.cNight+' · WAVE '+w+'/'+nd.waves:'WAVE '+w,
@@ -7098,7 +7257,7 @@ function updateAllies(dt){
       if(a.shootT<=0){
         a.shootT=a.def.weapon==='shotgun'?1.35:a.def.weapon==='rifle'?0.62:0.5;
         triggerAtk(a.rig,a.def.weapon,0.25);
-        const dmg=(10+2.6*diffWave())*(1+0.35*META.camp5.build.tower)*settleBonus6().ally;
+        const dmg=(10+2.6*diffWave())*(1+0.35*META.camp5.build.tower)*settleBonus6().ally*allyGearFactor7(a.def.name);
         if(a.def.weapon==='shotgun'){
           AU.play('shotgun',0.55);muzzle(a.x,a.y,aimA,0xff9c2e);
           for(let i=0;i<5;i++)
@@ -7369,6 +7528,8 @@ function objectiveProgress(){
   return[G.wave,nd.waves];
 }
 function objectiveTarget(){
+  if(G.runMode==='expedition'&&G.exped)
+    return G.exped.phase==='extract'&&G.extract?{x:G.extract.x,y:G.extract.y,label:'EXTRACTION'}:{x:0,y:0,label:'LOOT ZONE'};
   const nd=nightDef(G.cNight);
   if(nd.obj==='defend')return{x:0,y:0,label:'FIRE'};
   if(nd.obj==='escort'&&G.escort&&!G.objDone)
@@ -7417,7 +7578,7 @@ function setupObjective(){
   if(G.runMode!=='campaign')return;
   const nd=nightDef(G.cNight),ch=chapterOf(G.cNight);
   if(nd.obj==='escort'){
-    const model=G.cNight<=5?'lis':G.cNight<=10?'matt':'sam';
+    const model=G.cNight<=5?'lis':G.cNight<=10?'matt':G.cNight<=15?'sam':'matt';
     const a=rand(0,TAU),r=ARENA_R*0.72;
     const ex=Math.cos(a)*r,ey=Math.sin(a)*r;
     const rig=buildRig(model,{weapon:'pistol',blob:35});
@@ -7456,13 +7617,20 @@ function setupObjective(){
   }
 }
 function updateObjective(dt){
-  if(G.runMode!=='campaign'||G.mode!=='play')return;
+  if(G.mode!=='play')return;
+  if(G.runMode==='expedition'){
+    G.zone='🗺 EXPEDITION';$('zoneText').textContent=G.zone;
+    G.mapT-=dt;if(G.mapT<=0){G.mapT=0.12;drawMinimap()}
+    return;
+  }
+  if(G.runMode!=='campaign')return;
   const nd=nightDef(G.cNight);
   /* zone name */
   const rr=Math.hypot(P.x,P.y);
   const zone=rr<430?'⛺ CAMP':rr<760?'🌲 THE CLEARING':
     chapterOf(G.cNight)===0?'🌲 DEEP PINES':chapterOf(G.cNight)===1?
-    (P.x>0?'🛣 OLD HIGHWAY':'🏚 THE RUINS'):(P.x<0?'🌊 HOLLOW LAKE':'🌲 DEEP FOREST');
+    (P.x>0?'🛣 OLD HIGHWAY':'🏚 THE RUINS'):chapterOf(G.cNight)===2?
+    (P.x<0?'🌊 HOLLOW LAKE':'🌲 DEEP FOREST'):(P.y<0?'📡 SIGNAL TOWER':'🌊 FLOODED RUINS');
   if(zone!==G.zone){G.zone=zone;$('zoneText').textContent=zone}
   if(nd.obj==='escort'&&G.escort&&!G.objDone){
     const e=G.escort,dP=Math.hypot(P.x-e.x,P.y-e.y);
@@ -7546,7 +7714,8 @@ function victory(){
   const prev=META.camp5.stars[G.cNight]||0;
   META.camp5.stars[G.cNight]=Math.max(prev,stars);
   const firstClear=G.cNight>=META.camp5.unlocked;
-  if(firstClear&&G.cNight<15)META.camp5.unlocked=G.cNight+1;
+  if(firstClear)META.camp5.unlocked=Math.max(META.camp5.unlocked,Math.min(21,G.cNight+1));
+  if(G.cNight>=20)grantAch('ch4');
   const coreReward=12+G.cNight*3,scrapReward=26+G.cNight*7;
   G.runCores+=coreReward;G.runScrap+=scrapReward;
   META.camp5.scrap+=G.runScrap;
@@ -7557,7 +7726,7 @@ function victory(){
   $('cardsSub').textContent='NIGHT '+G.cNight+' · '+nd.t.toUpperCase()+' COMPLETE';
   $('vKills').textContent=G.kills;$('vTime').textContent=fmtTime(G.time);
   $('vCores').textContent='+'+earnedCores;$('vScrap').textContent='+'+earnedScrap;
-  $('victoryNextBtn').textContent=G.cNight>=15?'🏆 CAMPAIGN COMPLETE':'NEXT NIGHT ▶';
+  $('victoryNextBtn').textContent=G.cNight>=20?'🏆 CAMPAIGN COMPLETE':'NEXT NIGHT ▶';
   $('hud').classList.add('hidden');$('joyBase').classList.add('hidden');
   $('dashBtn').classList.add('hidden');
   $('victoryScreen').classList.remove('hidden');
@@ -7668,14 +7837,14 @@ function buildZoneProps(){
 }
 /* campaign screens */
 function showScreen(id){
-  for(const s of['title','campaignScreen','storyScreen','prepScreen','howScreen','shopScreen','victoryScreen','deathScreen','pauseScreen','settlementScreen'])
+  for(const s of['title','campaignScreen','storyScreen','prepScreen','howScreen','shopScreen','victoryScreen','deathScreen','pauseScreen','settlementScreen','encounterScreen'])
     $(s).classList.toggle('hidden',s!==id);
   if(id&&id!=='title')G.mode='menu';
 }
 function renderCampaign(){
   const wrap=$('chapterWrap');wrap.innerHTML='';
   $('campSub').textContent='◆ '+META.cores+' CORES · ⚙ '+META.camp5.scrap+' SCRAP · '+
-    Object.keys(META.camp5.stars).length+'/15 NIGHTS CLEARED';
+    Object.keys(META.camp5.stars).length+'/20 NIGHTS CLEARED';
   CHAPTERS.forEach((ch,ci)=>{
     const block=document.createElement('div');block.className='chapterBlock';
     block.innerHTML='<h3>'+ch.name+'</h3><p>'+ch.desc+'<br><b>Zone:</b> '+ch.zone+'</p>';
@@ -7694,7 +7863,7 @@ function renderCampaign(){
 }
 function renderStory(){
   const n=G.selNight,nd=nightDef(n),ch=CHAPTERS[chapterOf(n)];
-  $('storyKicker').textContent=ch.name+' · NIGHT '+n+' / 15';
+  $('storyKicker').textContent=ch.name+' · NIGHT '+n+' / 20';
   $('storyTitle').textContent=nd.t;
   $('storyText').textContent=nd.story;
   $('storyObj').innerHTML='<b>🎯 Objective:</b> '+OBJ_LABEL[nd.obj]+
@@ -7796,9 +7965,10 @@ function clearRunEntities(){
 }
 function startRun(mode,night){
   AU.init();AU.play('click');
-  G.runMode=mode==='campaign'?'campaign':'endless';
-  if(G.runMode==='campaign')G.cNight=clamp(night||G.selNight||1,1,15);
-  ARENA_R=G.runMode==='campaign'?CHAPTERS[chapterOf(G.cNight)].radius:1120;
+  G.runMode=mode==='campaign'?'campaign':mode==='expedition'?'expedition':'endless';
+  if(G.runMode==='campaign')G.cNight=clamp(night||G.selNight||1,1,20);
+  ARENA_R=G.runMode==='campaign'?CHAPTERS[chapterOf(G.cNight)].radius:
+    G.runMode==='expedition'?860:1120;
   clearRunEntities();
   const oldRig=P?P.rig:null;
   P=newPlayer();P.rig=oldRig;
@@ -7824,12 +7994,18 @@ function startRun(mode,night){
     for(let i=0;i<want;i++){allies[i].joined=true;allies[i].rig.grp.visible=true}
     G.allyCount=want;
   }
+  if(G.runMode==='expedition'){
+    /* expedition team fights beside you at the loot zone */
+    for(let i=0;i<Math.min(2,allies.length);i++){allies[i].joined=true;allies[i].rig.grp.visible=true}
+    G.allyCount=Math.min(2,allies.length);
+  }
+  syncGuardActors7();
   G.time=0;G.kills=0;G.runCores=0;G.rerollsUsed=0;G.shake=0;G.combo=0;G.comboT=0;G.bestCombo=0;
   G.weather='clear';G.weatherT=0;G.weatherNext=rand(34,50);G.hitStop=0;G.statsCache=null;
   G.trickleT=14;G.eliteT=30;G.started=true;G.runScrap=0;G.failReason='';G.zone='';
   G.camX=P.x;G.camY=P.y;
   for(const id of['title','deathScreen','pauseScreen','shopScreen','cardsScreen',
-    'campaignScreen','storyScreen','prepScreen','howScreen','victoryScreen','settlementScreen'])
+    'campaignScreen','storyScreen','prepScreen','howScreen','victoryScreen','settlementScreen','encounterScreen'])
     $(id).classList.add('hidden');
   $('hud').classList.remove('hidden');
   $('joyBase').classList.remove('hidden');
@@ -7837,14 +8013,17 @@ function startRun(mode,night){
   joyHome();
   G.mode='play';
   setupObjective();
-  startWave(1);
+  if(G.runMode==='expedition'){startExpeditionArena7()}
+  else startWave(1);
   if(G.runMode==='campaign'){
     const nd=nightDef(G.cNight);
     hint('🎯 <b>'+OBJ_LABEL[nd.obj]+'</b><br>'+(nd.obj==='defend'?'Zombies will attack the fire — stay close!':
       nd.obj==='escort'?'Find the survivor, then lead them to the green ring.':
       nd.obj==='collect'?'Follow the gold beams and minimap marker.':
       nd.obj==='boss'?'It is coming. Be ready.':'Clear '+nd.waves+' waves to see dawn.'),8);
-  }else hint('Drag to <b>move</b> — weapons fire on their own.<br>Push the stick to the edge to <b>sprint</b>.',7.5);
+  }else if(G.runMode==='expedition'&&G.exped)
+    hint('🎯 <b>Clear '+G.exped.need+' dead</b>, then reach the <b>green extraction ring</b>.<br>Your team covers you. Do not die out here.',8);
+  else hint('Drag to <b>move</b> — weapons fire on their own.<br>Push the stick to the edge to <b>sprint</b>.',7.5);
   updateHUD();
 }
 function bankCores(){
@@ -7873,6 +8052,7 @@ function showDeath(){
   META.daily.best=Math.max(META.daily.best,G.wave);
   const earned=G.runCores;
   META.camp5.scrap+=G.runScrap;G.runScrap=0;
+  if(G.runMode==='expedition'&&G.exped)failExpedition7();
   bankCores();
   $('stTime').textContent=fmtTime(G.time);
   $('stWave').textContent=G.wave;
@@ -7896,6 +8076,9 @@ function pauseGame(){
   if(G.mode!=='play')return;
   G.mode='pause';
   syncToggles();
+  const si=$('saveInfo');
+  if(si)si.textContent='💾 SAVE v'+SAVE_VERSION+' · DAY '+(META.settle6?META.settle6.day:1)+
+    ' · NIGHT '+Math.min(20,META.camp5.unlocked)+' · '+(readSaveSlot(SAVE_BACKUP_KEY)?'BACKUP READY':'NO BACKUP YET');
   $('pauseScreen').classList.remove('hidden');
 }
 function resumeGame(){
@@ -7915,8 +8098,9 @@ function quitToTitle(){
   P.rig.grp.position.set(P.x,0,P.y);
   DOG.x=80;DOG.y=225;DOG.rig.grp.position.set(DOG.x,0,DOG.y);
   for(const a of allies){a.joined=false;a.rig.grp.visible=true}
-  G.allyCount=0;G.wave=0;ARENA_R=900;G.zone='';$('zoneText').textContent='';
-  for(const id of['pauseScreen','deathScreen','campaignScreen','storyScreen','prepScreen','howScreen','victoryScreen','shopScreen','settlementScreen'])
+  syncGuardActors7();
+  G.allyCount=0;G.wave=0;ARENA_R=900;G.exped=null;G.zone='';$('zoneText').textContent='';
+  for(const id of['pauseScreen','deathScreen','campaignScreen','storyScreen','prepScreen','howScreen','victoryScreen','shopScreen','settlementScreen','encounterScreen'])
     $(id).classList.add('hidden');
   $('hud').classList.add('hidden');
   $('joyBase').classList.add('hidden');
@@ -7927,10 +8111,10 @@ function quitToTitle(){
 function updateTitle(){
   $('topCores').textContent='◆ '+META.cores;
   $('topScrap').textContent='⚙ '+META.camp5.scrap+' SCRAP';
-  $('topProg').textContent=META.camp5.unlocked>15?'🏆 CAMPAIGN DONE':
-    'CH '+(chapterOf(Math.min(15,META.camp5.unlocked))+1)+' · NIGHT '+Math.min(15,META.camp5.unlocked);
+  $('topProg').textContent=META.camp5.unlocked>20?'🏆 CAMPAIGN DONE':
+    'CH '+(chapterOf(Math.min(20,META.camp5.unlocked))+1)+' · NIGHT '+Math.min(20,META.camp5.unlocked);
   const pb=$('playBtn');
-  if(!pb.disabled)pb.textContent='▶ CAMPAIGN · NIGHT '+Math.min(15,META.camp5.unlocked);
+  if(!pb.disabled)pb.textContent='▶ CAMPAIGN · NIGHT '+Math.min(20,META.camp5.unlocked);
   $('bestLine').textContent=META.bestWave>0
     ?'BEST WAVE '+META.bestWave+' · '+META.bestKills+' KILLS · ◆ '+META.cores+' CORES'
     :'◆ '+META.cores+' CORES · HOW LONG CAN YOU LAST?';
@@ -8005,6 +8189,10 @@ function updateEnvironment(dt){
   scene.fog.color.copy(FOG_DUSK).lerp(FOG_NIGHT,n);
   const wet=G.weather==='clear'?0:G.weather==='rain'?0.55:0.85;
   scene.fog.near=lerp(760,620,n)-wet*190;scene.fog.far=lerp(2250,1900,n)-wet*430;
+  if(G.runMode==='campaign'&&G.cNight>=16&&G.mode==='play'){
+    scene.background.lerp(new THREE.Color(0x0a2028),0.55);
+    scene.fog.color.lerp(new THREE.Color(0x123038),0.55);
+  }
   if(wet>0){scene.background.lerp(new THREE.Color(0x1a2836),wet*0.5);
     scene.fog.color.lerp(new THREE.Color(0x22344a),wet*0.5)}
   hemi.intensity=lerp(0.78,0.5,n);
@@ -8088,7 +8276,8 @@ function frame(now){
     if(G.mode==='play'){
       updatePlayer(sdt);
       updateWeapons(sdt);
-      updateWaves(sdt);
+      if(G.runMode==='expedition')updateExpedition7(sdt);else updateWaves(sdt);
+      updateGuards7(sdt);
       updateWeather(sdt);
       updateObjective(sdt);
     }
@@ -8113,6 +8302,7 @@ function frame(now){
       animateRig(DOG.rig,dt,{vx:0,vy:0,happy:Math.sin(G.time*0.4)>0.55},'dog');
       for(const a of allies)
         animateRig(a.rig,dt,{vx:0,vy:0,aimA:Math.atan2(-a.y,-a.x),faceAim:true,turnRate:2},'human');
+      animateGuardActors7(dt);
     }
   }else if(G.mode==='dead'){
     G.time+=sdt;
@@ -8134,9 +8324,9 @@ function frame(now){
 /* ---------------- UI wiring ---------------- */
 function bindUI(){
   $('playBtn').addEventListener('click',()=>{
-    G.selNight=Math.min(15,META.camp5.unlocked);renderCampaign();showScreen('campaignScreen')});
+    G.selNight=Math.min(20,META.camp5.unlocked);renderCampaign();showScreen('campaignScreen')});
   $('endlessBtn').addEventListener('click',()=>startRun('endless'));
-  $('campBtn').addEventListener('click',()=>{G.selNight=Math.min(15,META.camp5.unlocked);AU.init();AU.play('click');renderPrep()});
+  $('campBtn').addEventListener('click',()=>{G.selNight=Math.min(20,META.camp5.unlocked);AU.init();AU.play('click');renderPrep()});
   $('settleBtn').addEventListener('click',()=>{AU.init();AU.play('click');renderSettlement6('build')});
   $('expedBtn').addEventListener('click',()=>{AU.init();AU.play('click');renderSettlement6('exped')});
   document.querySelectorAll('.tabBtn').forEach(b=>b.addEventListener('click',()=>{AU.play('click');renderSettlement6(b.dataset.tab)}));
@@ -8150,10 +8340,12 @@ function bindUI(){
   $('prepStartBtn').addEventListener('click',()=>startRun('campaign',G.selNight));
   $('prepBackBtn').addEventListener('click',()=>{showScreen('title');G.mode='title';updateTitle()});
   $('victoryNextBtn').addEventListener('click',()=>{
-    if(G.cNight>=15){quitToTitle();return}
+    if(G.cNight>=20){quitToTitle();return}
     G.selNight=G.cNight+1;renderStory()});
   $('victoryTitleBtn').addEventListener('click',quitToTitle);
-  $('againBtn').addEventListener('click',()=>startRun(G.runMode,G.cNight));
+  $('againBtn').addEventListener('click',()=>{
+    if(G.runMode==='expedition'){quitToTitle();renderSettlement6('exped');return}
+    startRun(G.runMode,G.cNight)});
   $('deathTitleBtn').addEventListener('click',quitToTitle);
   $('shopBtn').addEventListener('click',()=>{
     AU.init();AU.play('click');renderShop();
@@ -8190,6 +8382,19 @@ function bindUI(){
     currentCards=rollCards();
     renderCards();updateRerollBtn();updateHUD();
   });
+  $('encRetreat').addEventListener('click',()=>{AU.play('click');G.exped=null;renderSettlement6('exped')});
+  $('exportSaveBtn').addEventListener('click',()=>{
+    saveMeta();
+    const blob=new Blob([localStorage.getItem(SAVE_KEY)||'{}'],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='last-night-save-v7.json';a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);AU.play('buy')});
+  let restoreArmed=false;
+  $('restoreSaveBtn').addEventListener('click',e=>{
+    if(!restoreArmed){restoreArmed=true;e.target.textContent='⚠ TAP AGAIN TO RESTORE';
+      setTimeout(()=>{restoreArmed=false;e.target.textContent='↩ RESTORE BACKUP'},3500);return}
+    if(restoreBackupSave())location.reload();
+    else{e.target.textContent='NO BACKUP FOUND';AU.play('deny')}});
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden&&G.mode==='play')pauseGame();
   });
@@ -8217,7 +8422,7 @@ function boot(){
     G.mode='title';
     const btn=$('playBtn');
     btn.disabled=false;updateTitle();
-    if(window.__LN5)window.__LN5.ready=true;if(window.__LN4)window.__LN4.ready=true;
+    if(window.__LN5)window.__LN5.ready=true;
   });
 }
 if(document.readyState==='loading')
@@ -8227,7 +8432,7 @@ else boot();
 
 /* ================================================================
    v6 SETTLEMENT — buildings, resources, survivors, expeditions
-   Phase 2/3 milestone. No music (standing user rule).
+   (v7 phases 4-7 module follows below). No music (standing user rule).
    ================================================================ */
 const RES6=[['food','🍞 Food'],['water','💧 Water'],['wood','🪵 Wood'],['metal','🔩 Metal'],['meds','💊 Medicine'],['ammo','🔫 Ammo']];
 const BUILD6=[
@@ -8274,9 +8479,12 @@ function initSettle6(){
 initSettle6();
 function settleBonus6(){
   const B=META.settle6.build;
-  return{dmg:1+0.04*(B.workshop||0),xp:1+0.07*(B.lab||0),core:1+0.06*(B.hq||0),
-    ally:1+0.15*(B.training||0),hp:10*(B.medbay||0),fireRed:0.15*(B.walls||0),
-    loot:1+0.10*(B.radio||0),prod:1+0.25*(B.storage||0)};
+  const gp=guardPower7();
+  return{dmg:1+0.04*(B.workshop||0),xp:1+0.07*(B.lab||0)+0.04*techLvl7('medgel'),core:1+0.06*(B.hq||0),
+    ally:(1+0.15*(B.training||0))*(1+0.15*techLvl7('ballistics'))*(1+Math.min(0.3,gp*0.004)),
+    hp:10*(B.medbay||0),fireRed:Math.min(0.72,0.15*(B.walls||0)+Math.min(0.32,gp*0.006)+0.05*techLvl7('fortify')),
+    loot:(1+0.10*(B.radio||0))*(1+0.12*techLvl7('radionet')),
+    prod:(1+0.25*(B.storage||0))*(1+0.1*techLvl7('scavdrones')),guardPower:gp};
 }
 function dawnTick6(){
   const S=META.settle6,B=S.build,prod=settleBonus6().prod;
@@ -8293,11 +8501,20 @@ function dawnTick6(){
     s.hunger=clamp(s.hunger+14,0,100);s.fatigue=clamp(s.fatigue+(s.job==='Rest'?-35:12),0,100);
     s.morale=clamp(s.morale+(8*(B.homes||0)>0?2:0)-(s.hunger>75?8:0)-(s.fatigue>80?6:0),5,100);
   }
+  const medgel=techLvl7('medgel');
+  if(medgel>0)for(const s of S.surv)s.hp=Math.min(100,s.hp+4*medgel);
+  for(const name of (S.guards||[])){const g=name&&findSurv7(name);
+    if(g&&!g.away)g.fatigue=clamp(g.fatigue+5,0,100)}
   const eat=S.surv.length,drink=S.surv.length;
   S.res.food-=eat;S.res.water-=drink;
   if(S.res.food<0){S.res.food=0;for(const s of S.surv)s.morale=clamp(s.morale-12,5,100);S.log='⚠ No food! Morale falls.'}
   else if(S.res.water<0){S.res.water=0;S.log='⚠ No water! The settlement suffers.'}
   else S.log='☀ Dawn of day '+S.day+'. The settlement endures.';
+  /* radio wanderer: a strong tower sometimes draws survivors on its own */
+  if((B.radio||0)>=2&&S.surv.length<survCapacity7()&&Math.random()<0.16+0.05*techLvl7('radionet')){
+    const s=addSurvivor7('radio');
+    if(s)S.log='☀ Dawn of day '+S.day+'. '+s.name+' followed the radio signal home and joined!';
+  }
   saveMeta();
 }
 let settleTab6='build';
@@ -8333,51 +8550,11 @@ function renderSettlement6(tab){
     }
     body.appendChild(grid);
   }else if(settleTab6==='people'){
-    const grid=document.createElement('div');grid.className='buildGrid';
-    S.surv.forEach((s,i)=>{
-      const card=document.createElement('div');card.className='survCard';
-      card.innerHTML='<div class="nm">'+s.name+' · '+s.trait+(s.away?' · ON EXPEDITION':'')+'</div>'+
-        '<div class="ds">⚔ Combat '+s.combat+' · 🎒 Scavenge '+s.scav+' · ✚ Medical '+s.med+' · 🔧 Engineering '+s.eng+'<br>Weapon: '+s.weapon+'</div>'+
-        '<div class="ds">Health '+Math.round(s.hp)+'</div><div class="meter"><i style="width:'+s.hp+'%"></i></div>'+
-        '<div class="ds">Morale '+Math.round(s.morale)+' · Hunger '+Math.round(s.hunger)+' · Fatigue '+Math.round(s.fatigue)+'</div>'+
-        '<div class="meter"><i style="width:'+s.morale+'%;background:#ffb02e"></i></div>';
-      const sel=document.createElement('select');
-      sel.innerHTML=JOBS6.map(j=>'<option'+(j===s.job?' selected':'')+'>'+j+'</option>').join('');
-      sel.disabled=!!s.away;
-      sel.addEventListener('change',()=>{s.job=sel.value;S.log=s.name+' assigned: '+sel.value+'.';saveMeta();AU.play('click');renderSettlement6()});
-      card.appendChild(sel);grid.appendChild(card);
-    });
-    body.appendChild(grid);
+    renderPeople7(body,S);
+  }else if(settleTab6==='research'){
+    renderResearch7(body,S);
   }else{
-    const grid=document.createElement('div');grid.className='buildGrid';
-    for(const ex of EXPED6){
-      const card=document.createElement('div');card.className='buildCard';
-      card.innerHTML='<div class="nm">'+ex.name+'</div><div class="ds">'+ex.desc+'<br>⚠ Risk '+'☠'.repeat(ex.risk)+'<br>Loot: '+costText6(ex.loot)+'</div>';
-      const btn=document.createElement('button');
-      const team=S.surv.filter(s=>!s.away).sort((a,b)=>(b.combat+b.scav)-(a.combat+a.scav)).slice(0,2);
-      btn.textContent='SEND '+team.map(s=>s.name).join(' + ');
-      btn.disabled=team.length<1;
-      btn.addEventListener('click',()=>{
-        const power=team.reduce((a,s)=>a+s.combat+s.scav,0)+3*(S.build.lab||0);
-        const roll=Math.random()*22+power;
-        const success=roll>ex.risk*4.2;
-        let msg;
-        if(success){
-          const loot={};for(const k in ex.loot){loot[k]=Math.round(ex.loot[k]*settleBonus6().loot*rand(0.8,1.25));S.res[k]+=loot[k]}
-          msg='✅ '+ex.name+': team returned with '+costText6(loot)+'.';
-          AU.play('chest');
-        }else{
-          const hurt=team[0];hurt.hp=clamp(hurt.hp-randi(12,30),5,100);hurt.morale=clamp(hurt.morale-10,5,100);
-          msg='🩸 '+ex.name+': ambushed! '+hurt.name+' is wounded, little loot.';
-          for(const k in ex.loot)S.res[k]+=Math.round(ex.loot[k]*0.25);
-          AU.play('hurt');
-        }
-        for(const s of team){s.fatigue=clamp(s.fatigue+22,0,100);s.hunger=clamp(s.hunger+16,0,100)}
-        S.expedDone++;S.log=msg;saveMeta();renderSettlement6();updateTitle();
-      });
-      card.appendChild(btn);grid.appendChild(card);
-    }
-    body.appendChild(grid);
+    renderExped7(body,S);
   }
   showScreen('settlementScreen');
 }
@@ -8403,6 +8580,7 @@ function rebuildSettleVisuals6(){
     g.position.set(x,0,y);g.rotation.y=Math.atan2(-x,-y);
     campBuildGroup.add(g);
   }
+  rebuildGuardVisuals7();
   if((B.walls||0)>0){
     const n=34+B.walls*10;
     for(let i=0;i<n;i++){
@@ -8414,70 +8592,632 @@ function rebuildSettleVisuals6(){
   }
 }
 
-/* ---------------- debug / test hooks ---------------- */
-window.__LN5={
-  ready:false,
-  state:()=>({mode:G.mode,wave:G.wave,time:Math.round(G.time),kills:G.kills,
-    hp:P?Math.round(P.hp):0,maxhp:P?P.maxhp:0,level:P?P.level:0,
-    zombies:aliveZombies(),queue:G.spawnQueue.length,gems:gems.length,
-    cores:META.cores,runCores:G.runCores,allies:G.allyCount,
-    weapons:P?Object.assign({},P.weapons):{},passives:P?Object.assign({},P.passives):{},
-    boss:!!(G.boss&&!G.boss.dead),mini:!!(G.mini&&!G.mini.dead),
-    combo:G.combo,bestCombo:G.bestCombo,weather:G.weather,
-    evolved:P?Object.assign({},P.evolved):{},
-    ach:Object.keys(META.ach).length,
-    px:P?Math.round(P.x):0,py:P?Math.round(P.y):0,
-    runMode:G.runMode,night:G.cNight,fireHp:Math.round(G.fireHp),shards:G.shardsGot,
-    objDone:G.objDone,escortHp:G.escort?Math.round(G.escort.hp):null,
-    unlocked:META.camp5.unlocked,scrap:META.camp5.scrap,arenaR:ARENA_R,zone:G.zone}),
-  start:()=>startRun('endless'),
-  campaign:(n)=>{G.selNight=n||1;startRun('campaign',n||1)},
-  map:()=>{renderCampaign();showScreen('campaignScreen')},
-  story:(n)=>{G.selNight=n||1;renderStory()},
-  prep:(n)=>{G.selNight=n||G.selNight;renderPrep()},
-  how:()=>showScreen('howScreen'),
-  win:()=>{G.objDone=true;victory()},
-  unlock:(n)=>{META.camp5.unlocked=n;saveMeta();updateTitle();return n},
-  scrap:(n)=>{META.camp5.scrap+=n||100;saveMeta();updateTitle();return META.camp5.scrap},
-  build:(id)=>{META.camp5.build[id]=Math.min(3,(META.camp5.build[id]||0)+1);saveMeta();rebuildCampVisuals();return META.camp5.build[id]},
-  hero:(id)=>{META.camp5.hero=id;saveMeta();return id},
-  collectShard:()=>{const sh=G.shards.find(x=>!x.got);if(sh){P.x=sh.x;P.y=sh.y}return G.shardsGot},
-  toEscort:()=>{if(G.escort){P.x=G.escort.x+40;P.y=G.escort.y}return!!G.escort},
-  escortHome:()=>{if(G.escort&&G.extract){G.escort.x=G.extract.x;G.escort.y=G.extract.y;P.x=G.extract.x+40;P.y=G.extract.y}return G.objDone},
-  hurtFire:(n)=>{damageFire(n||30);return G.fireHp},
-  spawn:(n,type)=>{for(let i=0;i<(n||5);i++)spawnZombie(type||'shambler',{});return aliveZombies()},
-  spawnAt:(type,x,y,opts)=>{const z=spawnZombie(type,Object.assign({x,y},opts||{}));return!!z},
-  levelup:()=>{gainXP(P.xpNext-P.xp+1);checkLevelUp()},
-  choose:(i)=>chooseCard(i||0),
-  boss:()=>{spawnZombie('brute',{boss:true,angle:0.6,r:620});return true},
-  elite:()=>{spawnZombie('brute',{elite:true,angle:2.2,r:560});return true},
-  mini:()=>{spawnZombie('brute',{mini:true,angle:1.1,r:560});return true},
-  rain:(kind)=>{G.weather=kind||'storm';G.weatherT=30;G.boltT=0.4;return G.weather},
-  dash:()=>{tryDash();return P.dashT>0},
-  evolve:(id)=>{P.weapons[id||'axe']=5;P.evolved[id||'axe']=1;grantAch('evo');return true},
-  give:(id,lvl)=>{if(WEAPONS[id])P.weapons[id]=lvl||3;else if(PASSIVES[id])P.passives[id]=lvl||3;return true},
-  setWave:(w)=>{G.spawnQueue=[];startWave(w)},
-  hurt:(n)=>{P.hurtT=0;hurtPlayer(n||20,P.x+60,P.y)},
-  kill:()=>{P.hurtT=0;P.hp=1;hurtPlayer(999,P.x+60,P.y,true)},
-  heal:()=>{P.hp=P.maxhp;updateHUD()},
-  cores:(n)=>{META.cores+=n||50;saveMeta();updateTitle();return META.cores},
-  chest:()=>{dropPickup('chest',P.x+46,P.y)},
-  gems:(n)=>{for(let i=0;i<(n||12);i++)dropGem(P.x+rand(-320,320),P.y+rand(-320,320),pick([1,1,5,20]))},
-  move:(x,y)=>{joy.active=true;joy.ox=100;joy.oy=window.innerHeight-120;
-    joy.dx=x;joy.dy=y;joy.mag=Math.min(1,Math.hypot(x,y));setJoyVisual()},
-  stopMove:()=>{joy.active=false;joy.dx=0;joy.dy=0;joy.mag=0;joyHome()},
-  pause:()=>pauseGame(),resume:()=>resumeGame(),title:()=>quitToTitle(),
-  shop:()=>{renderShop();$('shopScreen').classList.remove('hidden')},
-  setPix:(v)=>{G.pixLock=v;renderer.setPixelRatio(v);
-    renderer.setSize(window.innerWidth,window.innerHeight,false);return v},
-  info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,
-    pixRatio,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures}),
-  settlement:(tab)=>{renderSettlement6(tab||'build');return META.settle6},
-  giveRes:(n)=>{for(const k in META.settle6.res)META.settle6.res[k]+=n||100;saveMeta();return META.settle6.res},
-  build6:(id)=>{META.settle6.build[id]=Math.min(3,(META.settle6.build[id]||0)+1);saveMeta();rebuildCampVisuals();return META.settle6.build[id]},
-  dawn:()=>{dawnTick6();return META.settle6},
-  version:'6.0-dev'};
-window.__LN4=window.__LN5;
+
+/* ================================================================
+   v7 — PHASES 4-7
+   4: survivor recruitment / equipment / guard posts / training
+   5: playable expedition encounters + rare location
+   6: chapter 4 (nights 16-20, the Warden) + research tech
+   7: presentation polish (head7) · save v7 (top of file)
+   No music, no drivable transport (standing user rules).
+   ================================================================ */
+
+/* ---------------- equipment ---------------- */
+const GEAR_W7={
+  pipe:{name:'🔧 Pipe',dmg:0.55,range:300,cd:0.9,cost:{metal:6}},
+  machete:{name:'🔪 Machete',dmg:0.8,range:340,cd:0.75,cost:{metal:14,wood:6}},
+  bow:{name:'🏹 Bow',dmg:0.95,range:620,cd:0.85,cost:{wood:22}},
+  pistol:{name:'🔫 Pistol',dmg:1.1,range:600,cd:0.5,cost:{metal:26,ammo:8}},
+  rifle:{name:'🎯 Rifle',dmg:1.45,range:760,cd:0.68,cost:{metal:48,ammo:14}},
+  shotgun:{name:'💥 Shotgun',dmg:1.7,range:470,cd:1.25,cost:{metal:58,ammo:18}},
+  lmg:{name:'🔥 LMG',dmg:2.1,range:700,cd:0.34,cost:{metal:110,ammo:40}}};
+const GEAR_A7={
+  cloth:{name:'🧥 Cloth Coat',armor:1,cost:{wood:10}},
+  leather:{name:'🥋 Leather Armor',armor:2,cost:{wood:24,metal:10}},
+  plate:{name:'🛡 Plate Armor',armor:4,cost:{metal:55,wood:16}}};
+const GUARD_POSTS7=[{id:'north',name:'🧭 North Post',x:0,y:-560},
+  {id:'east',name:'🧭 East Post',x:560,y:0},
+  {id:'south',name:'🧭 South Post',x:0,y:560},
+  {id:'west',name:'🧭 West Post',x:-560,y:0}];
+const TECH7=[
+ {id:'ballistics',name:'🎯 Ballistics',max:3,req:1,desc:r=>'Guards & allies +15% damage per rank (now +'+(r*15)+'%).',
+  cost:[{metal:30,ammo:15},{metal:65,ammo:35},{metal:120,ammo:70}]},
+ {id:'plating',name:'🛡 Reinforced Plating',max:3,req:1,desc:r=>'Hero armor +1 per rank (now +'+r+').',
+  cost:[{metal:40,wood:20},{metal:85,wood:40},{metal:150,wood:75}]},
+ {id:'medgel',name:'💉 Med-Gel',max:3,req:1,desc:r=>'Hero regen +0.35 HP/s, XP +4%, survivors heal at dawn (rank '+r+').',
+  cost:[{meds:18,metal:15},{meds:40,metal:35},{meds:75,metal:70}]},
+ {id:'radionet',name:'📡 Radio Network',max:3,req:2,desc:r=>'Expedition loot +12%, rescue & recruit chance up (rank '+r+').',
+  cost:[{metal:45,ammo:10},{metal:95,ammo:25},{metal:170,ammo:50}]},
+ {id:'overclock',name:'⚙ Overclocked Forge',max:3,req:2,desc:r=>'All hero weapons +5% damage per rank (now +'+(r*5)+'%).',
+  cost:[{metal:55,wood:25},{metal:110,wood:55},{metal:200,wood:100}]},
+ {id:'fortify',name:'🧱 Fortification',max:3,req:1,desc:r=>'Campfire takes -5% damage per rank; guard posts hit harder (rank '+r+').',
+  cost:[{wood:60,metal:20},{wood:125,metal:50},{wood:220,metal:100}]},
+ {id:'scavdrones',name:'🛸 Scavenger Drones',max:2,req:3,desc:r=>'Dawn production +10% per rank (now +'+(r*10)+'%). Drones, not transport.',
+  cost:[{metal:90,meds:20},{metal:180,meds:45}]}];
+const RECRUIT7=[
+ {name:'VERA',trait:'Sniper',combat:9,scav:5,med:3,eng:4},
+ {name:'BORIS',trait:'Brawler',combat:8,scav:6,med:2,eng:5},
+ {name:'ANA',trait:'Field Medic',combat:4,scav:5,med:9,eng:4},
+ {name:'KAI',trait:'Scavenger',combat:5,scav:9,med:3,eng:5},
+ {name:'RUTH',trait:'Engineer',combat:5,scav:4,med:4,eng:9},
+ {name:'OMAR',trait:'Hunter',combat:8,scav:7,med:3,eng:3},
+ {name:'LENA',trait:'Botanist',combat:3,scav:7,med:6,eng:5},
+ {name:'DANTE',trait:'Demolitions',combat:7,scav:5,med:2,eng:7},
+ {name:'YUKI',trait:'Ghost',combat:7,scav:8,med:4,eng:4},
+ {name:'PETRA',trait:'Warden-Bane',combat:9,scav:4,med:5,eng:6}];
+const RARE_EXPED7={id:'vault',name:'🌟 THE SUNKEN VAULT',risk:6,rare:true,
+  loot:{food:55,water:45,meds:40,ammo:70,metal:65},
+  desc:'A pre-war vault under the floodwater. Sealed, stocked — and guarded by everything that drowned.'};
+
+function techLvl7(id){return (META.tech&&META.tech[id])||0}
+function survCapacity7(){return 6+2*(META.settle6.build.homes||0)}
+function gearW7(s){return GEAR_W7[s&&s.gearW]||GEAR_W7.pipe}
+function gearA7(s){return GEAR_A7[s&&s.gearA]||{name:'No armor',armor:0}}
+function findSurv7(name){return META.settle6.surv.find(s=>s.name===name)||null}
+function guardPower7(){
+  const S=META.settle6;if(!S||!S.guards)return 0;
+  let p=0;
+  for(const name of S.guards){const s=name&&findSurv7(name);
+    if(s&&!s.away)p+=s.combat*gearW7(s).dmg}
+  return p*(1+0.12*techLvl7('fortify'));
+}
+function allyGearFactor7(name){
+  const s=findSurv7(name);if(!s)return 1;
+  return (0.72+s.combat*0.045)*gearW7(s).dmg;
+}
+function initSettle7(){
+  const S=META.settle6;
+  if(!S.gear)S.gear={machete:2,bow:2,pistol:1,rifle:1,shotgun:0,lmg:0,pipe:2};
+  if(!S.armorGear)S.armorGear={cloth:3,leather:1,plate:0};
+  if(!Array.isArray(S.guards)||S.guards.length!==4)S.guards=[null,null,null,null];
+  if(S.rareIn===undefined)S.rareIn=4;
+  if(S.radioDay===undefined)S.radioDay=0;
+  if(S.recruited===undefined)S.recruited=0;
+  if(S.rescues===undefined)S.rescues=0;
+  const seedGear={LIS:'rifle',MATT:'shotgun',SAM:'pistol',NORA:'bow',IVAN:'machete',MIA:'bow'};
+  for(const s of S.surv){
+    if(!s.gearW)s.gearW=seedGear[s.name]||'pipe';
+    if(s.gearA===undefined)s.gearA=(s.name==='LIS'||s.name==='SAM')?'leather':'cloth';
+    if(s.trainedDay===undefined)s.trainedDay=0;
+    s.weapon=gearW7(s).name;
+  }
+  /* default guards: the two seeded Guards man north/east */
+  if(S.guards.every(g=>!g)){
+    const g=S.surv.filter(s=>s.job==='Guard');
+    if(g[0])S.guards[0]=g[0].name;
+    if(g[1])S.guards[1]=g[1].name;
+  }
+  return S;
+}
+initSettle7();
+saveMeta(); /* persist v7 migration + seed backup slot at boot */
+
+function makeSurvivor7(def){
+  return Object.assign({},def,{hp:randi(72,100),morale:randi(58,82),hunger:randi(25,55),
+    fatigue:randi(20,55),job:'Rest',away:false,
+    gearW:pick(['pipe','machete','bow','pistol']),gearA:pick(['cloth','cloth','leather']),
+    trainedDay:0,weapon:''});
+}
+function addSurvivor7(source){
+  const S=META.settle6;
+  if(S.surv.length>=survCapacity7()){
+    S.log='🏠 No beds free ('+S.surv.length+'/'+survCapacity7()+'). Build Residences to recruit more.';
+    return null;
+  }
+  const taken=new Set(S.surv.map(s=>s.name));
+  const pool=RECRUIT7.filter(r=>!taken.has(r.name));
+  const def=pool.length?pick(pool):{name:'WANDERER '+(S.recruited+1),trait:'Unknown',
+    combat:randi(3,8),scav:randi(3,8),med:randi(2,7),eng:randi(2,7)};
+  const s=makeSurvivor7(def);s.weapon=gearW7(s).name;
+  S.surv.push(s);S.recruited++;
+  if(source==='rescue'){S.rescues++;grantAch('rescue')}
+  if(S.surv.length>=8)grantAch('recruit');
+  S.log=(source==='rescue'?'🆘 Rescued ':'📻 Recruited ')+s.name+' ('+s.trait+') — '+
+    s.weapon+', '+gearA7(s).name+'. Settlement: '+S.surv.length+'/'+survCapacity7()+'.';
+  saveMeta();syncGuardActors7();
+  return s;
+}
+function radioCall7(){
+  const S=META.settle6,B=S.build;
+  if(!(B.radio>0)){S.log='📻 Build a Radio Tower first — nobody hears you shouting.';renderSettlement6();return null}
+  if(S.radioDay===S.day){S.log='📻 The frequency is silent today. Try again tomorrow.';renderSettlement6();return null}
+  const cost={food:10,ammo:5};
+  if(!canAfford6(cost)){S.log='📻 A radio call costs '+costText6(cost)+'.';renderSettlement6();return null}
+  for(const k in cost)S.res[k]-=cost[k];
+  S.radioDay=S.day;
+  const chance=0.5+0.11*(B.radio||0)+0.07*techLvl7('radionet');
+  AU.init();
+  if(Math.random()<chance){
+    const s=addSurvivor7('radio');
+    if(s){AU.play('ally');banner(s.name+' ANSWERS THE CALL','A NEW SURVIVOR JOINS')}
+    else AU.play('deny');
+  }else{
+    S.log='📻 Static… then a distant voice fades. Nobody comes today.';
+    if(Math.random()<0.4){S.res.food+=6;S.log+=' A supply cache location was broadcast: +6 food.'}
+    AU.play('click');
+  }
+  saveMeta();renderSettlement6();updateTitle();
+  return S.log;
+}
+function trainSurvivor7(s){
+  const S=META.settle6;
+  if(s.trainedDay===S.day||s.away)return false;
+  const cost=(S.build.training>0)?{ammo:4}:{ammo:8};
+  if(!canAfford6(cost)){S.log='🎯 Training '+s.name+' costs '+costText6(cost)+'.';renderSettlement6();return false}
+  for(const k in cost)S.res[k]-=cost[k];
+  s.trainedDay=S.day;
+  s.fatigue=clamp(s.fatigue+18,0,100);s.hunger=clamp(s.hunger+8,0,100);
+  let msg;
+  if(s.combat<12){s.combat++;msg='🎯 '+s.name+' trained hard. Combat → '+s.combat+'.'}
+  else{const k=pick(['scav','med','eng']);s[k]=Math.min(12,s[k]+1);
+    msg='🎯 '+s.name+' is a veteran — '+k+' → '+s[k]+'.'}
+  if(S.build.training>=2&&Math.random()<0.35){
+    const k=pick(['scav','med','eng']);s[k]=Math.min(12,s[k]+1);msg+=' Training Ground bonus: '+k+' → '+s[k]+'.'}
+  S.log=msg;AU.play('buy');saveMeta();renderSettlement6();
+  return true;
+}
+function assignGear7(s,kind,id){
+  const S=META.settle6,inv=kind==='w'?S.gear:S.armorGear,cur=kind==='w'?s.gearW:s.gearA;
+  if(id===cur)return true;
+  if(id&&!(inv[id]>0))return false;
+  if(cur&&inv[cur]!==undefined)inv[cur]++;
+  if(id)inv[id]--;
+  if(kind==='w'){s.gearW=id||'pipe';if(!id&&inv.pipe>0)inv.pipe--;s.weapon=gearW7(s).name}
+  else s.gearA=id||null;
+  S.log=s.name+' equipped: '+gearW7(s).name+' · '+gearA7(s).name+'.';
+  saveMeta();syncGuardActors7();renderSettlement6();
+  return true;
+}
+function craftGear7(kind,id){
+  const S=META.settle6,def=kind==='w'?GEAR_W7[id]:GEAR_A7[id];
+  if(!def||!canAfford6(def.cost))return false;
+  if(kind==='w'&&!(S.build.workshop>0)&&id!=='pipe'&&id!=='machete'&&id!=='bow'){
+    S.log='🛠 Guns need a Workshop. Build one to craft '+def.name+'.';renderSettlement6();return false}
+  for(const k in def.cost)S.res[k]-=def.cost[k];
+  const inv=kind==='w'?S.gear:S.armorGear;inv[id]=(inv[id]||0)+1;
+  S.log='🛠 Crafted '+def.name+'. Assign it in Survivors.';
+  AU.play('buy');saveMeta();renderSettlement6();
+  return true;
+}
+function assignGuard7(postIdx,name){
+  const S=META.settle6;
+  S.guards=S.guards.map(g=>g===name?null:g);
+  S.guards[postIdx]=name||null;
+  const s=name&&findSurv7(name);
+  if(s){s.job='Guard';S.log='🧭 '+s.name+' mans the '+GUARD_POSTS7[postIdx].name+
+    ' ('+gearW7(s).name+'). Guard power '+Math.round(guardPower7())+'.'}
+  else S.log='🧭 '+GUARD_POSTS7[postIdx].name+' is unmanned.';
+  if(S.guards.every(g=>g))grantAch('guardpost');
+  AU.play('click');saveMeta();rebuildCampVisuals();syncGuardActors7();renderSettlement6();
+}
+
+/* ---------------- guard post actors (visual + defense) ---------------- */
+const guardActors7=[];
+function initGuardActors7(){
+  if(guardActors7.length)return;
+  const models=['lis','matt','sam','hero'];
+  GUARD_POSTS7.forEach((post,i)=>{
+    const rig=buildRig(models[i],{weapon:'rifle',blob:34});
+    rig.grp.position.set(post.x,86,post.y);
+    rig.grp.visible=false;
+    scene.add(rig.grp);
+    guardActors7.push({post,rig,shootT:rand(0.2,0.8),aimA:Math.atan2(-post.y,-post.x),name:null});
+  });
+  syncGuardActors7();
+}
+function syncGuardActors7(){
+  const S=META.settle6;if(!S||!S.guards)return;
+  guardActors7.forEach((ga,i)=>{
+    ga.name=S.guards[i]||null;
+    ga.rig.grp.visible=!!ga.name;
+    ga.rig.grp.position.set(ga.post.x,86,ga.post.y);
+  });
+}
+function animateGuardActors7(dt){
+  for(const ga of guardActors7){
+    if(!ga.rig.grp.visible)continue;
+    animateRig(ga.rig,dt,{vx:0,vy:0,aimA:Math.atan2(-ga.post.y,-ga.post.x),faceAim:true,turnRate:2},'human');
+  }
+}
+function updateGuards7(dt){
+  if(G.mode!=='play'||G.runMode==='expedition')return;
+  for(const ga of guardActors7){
+    if(!ga.name)continue;
+    const s=findSurv7(ga.name);if(!s||s.away)continue;
+    const gw=gearW7(s),range=gw.range+70*(META.camp5.build.tower||0);
+    ga.shootT-=dt;
+    const z=nearestZombie(ga.post.x,ga.post.y,range);
+    let aimA=ga.aimA;
+    if(z){
+      aimA=Math.atan2(z.y-ga.post.y,z.x-ga.post.x);ga.aimA=aimA;
+      if(ga.shootT<=0){
+        ga.shootT=gw.cd;
+        triggerAtk(ga.rig,'rifle',0.22);
+        const dmg=(7+1.9*diffWave())*(0.6+s.combat*0.07)*gw.dmg*settleBonus6().ally;
+        AU.play(gw===GEAR_W7.shotgun?'shotgun':'shot',0.4);
+        muzzle(ga.post.x,ga.post.y,aimA,0xffd98a);
+        if(s.gearW==='shotgun'){
+          for(let i=0;i<4;i++)fireProj('pellet',ga.post.x,ga.post.y,aimA+rand(-0.18,0.18),
+            {spd:980,dmg:dmg*0.5,kb:340,life:0.5,z:150});
+        }else fireProj('bullet',ga.post.x,ga.post.y,aimA,{spd:1300,dmg,kb:120,life:0.72,z:150});
+      }
+    }
+    animateRig(ga.rig,dt,{vx:0,vy:0,aimA,aiming:!!z,faceAim:true,turnRate:7},'human');
+  }
+}
+/* guard post structures + signal tower (chapter 4 landmark) */
+function rebuildGuardVisuals7(){
+  const S=META.settle6,B=S.build;
+  const showPosts=S.guards.some(g=>g)||(B.walls||0)>0;
+  if(showPosts)GUARD_POSTS7.forEach((post,i)=>{
+    const g=new THREE.Group();
+    [[-34,-34],[34,-34],[-34,34],[34,34]].forEach(([x,y])=>{
+      const leg=new THREE.Mesh(cylGeo(7,9,92,7),lamb(0x4a3826));
+      leg.position.set(x,46,y);g.add(leg)});
+    const deck=new THREE.Mesh(boxGeo(118,14,118),lamb(0x6b4e33));deck.position.y=96;g.add(deck);
+    const rail=new THREE.Mesh(boxGeo(118,34,8),lamb(0x5e4630));rail.position.set(0,118,-55);g.add(rail);
+    const roof=new THREE.Mesh(new THREE.ConeGeometry(96,52,4),lamb(0x37474a));
+    roof.position.y=196;roof.rotation.y=Math.PI/4;g.add(roof);
+    const lamp=new THREE.Mesh(sphGeo(11,9),new THREE.MeshBasicMaterial({color:0xffd98a}));
+    lamp.position.y=158;g.add(lamp);
+    const bags=new THREE.Mesh(boxGeo(104,30,26),lamb(0x7a6e52));bags.position.set(0,15,58);g.add(bags);
+    g.position.set(post.x,0,post.y);
+    g.rotation.y=Math.atan2(-post.x,-post.y);
+    campBuildGroup.add(g);
+  });
+  /* signal tower NE — chapter 4 landmark, always on the horizon */
+  const tw=new THREE.Group();
+  const mast=new THREE.Mesh(cylGeo(10,26,560,8),lamb(0x5c6a70));mast.position.y=280;tw.add(mast);
+  for(let i=0;i<4;i++){
+    const arm=new THREE.Mesh(boxGeo(150-i*24,9,9),lamb(0x6e7c82));
+    arm.position.y=380+i*52;arm.rotation.y=i*0.7;tw.add(arm);
+  }
+  const beacon=new THREE.Mesh(sphGeo(17,10),new THREE.MeshBasicMaterial({color:0xff3a2a}));
+  beacon.position.y=578;tw.add(beacon);
+  const hut=new THREE.Mesh(boxGeo(150,92,130),lamb(0x4a5a5e));hut.position.set(96,46,40);tw.add(hut);
+  const water=new THREE.Mesh(new THREE.CircleGeometry(300,30),
+    new THREE.MeshBasicMaterial({color:0x14404e,transparent:true,opacity:0.8}));
+  water.rotation.x=-Math.PI/2;water.position.y=3;tw.add(water);
+  tw.position.set(1240,0,-1180);
+  campBuildGroup.add(tw);
+}
+
+/* ---------------- settlement UI: people / expeditions / research ---------------- */
+function secHead7(html){const d=document.createElement('div');d.className='secHead';d.innerHTML=html;return d}
+function renderPeople7(body,S){
+  const grid=document.createElement('div');grid.className='buildGrid';
+  grid.appendChild(secHead7('👥 SURVIVORS '+S.surv.length+' / '+survCapacity7()+' BEDS'+
+    '<small>Recruit by radio or rescue them on expeditions. Equip weapons &amp; armor, train daily, man the guard posts — guards shoot from their posts every night and shield the campfire.</small>'));
+  /* radio recruitment */
+  const radioCard=document.createElement('div');radioCard.className='survCard';
+  radioCard.innerHTML='<div class="nm">📻 RADIO RECRUITMENT</div><div class="ds">'+
+    ((S.build.radio>0)?'Broadcast a call for survivors. Cost: 10 🍞 Food · 5 🔫 Ammo. Once per day. Chance rises with Radio Tower level &amp; Radio Network research.'
+      :'Build a 📻 Radio Tower (Buildings) to call new survivors.')+'</div>';
+  const rb=document.createElement('button');rb.className='miniBtn alt';
+  rb.textContent=S.radioDay===S.day?'📻 CALLED TODAY — WAIT FOR DAWN':'📻 CALL FOR SURVIVORS';
+  rb.disabled=!(S.build.radio>0)||S.radioDay===S.day||S.surv.length>=survCapacity7();
+  if(S.surv.length>=survCapacity7())rb.textContent='🏠 NO BEDS — BUILD RESIDENCES';
+  rb.addEventListener('click',()=>radioCall7());
+  radioCard.appendChild(rb);grid.appendChild(radioCard);
+  /* guard posts */
+  const guardCard=document.createElement('div');guardCard.className='survCard';
+  guardCard.innerHTML='<div class="nm">🧭 GUARD POSTS · POWER '+Math.round(guardPower7())+'</div>'+
+    '<div class="ds">Manned posts shoot zombies at night, boost ally damage and shield the campfire (-'+
+    Math.round(Math.min(0.32,guardPower7()*0.006)*100)+'% fire damage).</div>';
+  GUARD_POSTS7.forEach((post,i)=>{
+    const row=document.createElement('div');row.className='row2';
+    const lab=document.createElement('span');lab.textContent=post.name;lab.style.cssText='flex:0 0 104px;font-size:12px;font-weight:900;align-self:center';
+    const sel=document.createElement('select');
+    sel.innerHTML='<option value="">— unmanned —</option>'+S.surv.filter(s=>!s.away)
+      .map(s=>'<option value="'+s.name+'"'+(S.guards[i]===s.name?' selected':'')+'>'+s.name+' ⚔'+s.combat+' '+gearW7(s).name+'</option>').join('');
+    sel.addEventListener('change',()=>assignGuard7(i,sel.value||null));
+    row.appendChild(lab);row.appendChild(sel);guardCard.appendChild(row);
+  });
+  grid.appendChild(guardCard);
+  /* gear crafting */
+  const craftCard=document.createElement('div');craftCard.className='survCard';
+  craftCard.innerHTML='<div class="nm">🛠 CRAFT GEAR</div><div class="ds">Stock: '+
+    Object.entries(S.gear).filter(([,n])=>n>0).map(([k,n])=>GEAR_W7[k].name+' ×'+n).join(' · ')+
+    (Object.entries(S.armorGear).filter(([,n])=>n>0).map(([k,n])=>' · '+GEAR_A7[k].name+' ×'+n).join(''))+
+    '<br>Guns need a Workshop.</div>';
+  const craftSel=document.createElement('select');
+  craftSel.innerHTML=
+    Object.entries(GEAR_W7).map(([k,g])=>'<option value="w:'+k+'">'+g.name+' · dmg ×'+g.dmg+' · '+costText6(g.cost)+'</option>').join('')+
+    Object.entries(GEAR_A7).map(([k,g])=>'<option value="a:'+k+'">'+g.name+' · armor '+g.armor+' · '+costText6(g.cost)+'</option>').join('');
+  const cb=document.createElement('button');cb.className='miniBtn';cb.textContent='🛠 CRAFT';
+  cb.addEventListener('click',()=>{
+    const [kind,id]=craftSel.value.split(':');
+    if(!craftGear7(kind,id)){S.log='🛠 Cannot craft that yet — check resources / Workshop.';renderSettlement6()}
+  });
+  craftCard.appendChild(craftSel);craftCard.appendChild(cb);grid.appendChild(craftCard);
+  /* survivor cards */
+  S.surv.forEach(s=>{
+    const card=document.createElement('div');card.className='survCard';
+    const post=S.guards.indexOf(s.name);
+    card.innerHTML='<div class="nm">'+s.name+' · '+s.trait+(s.away?' · ON EXPEDITION':'')+
+      (post>=0?' · 🧭 '+GUARD_POSTS7[post].name.toUpperCase():'')+'</div>'+
+      '<div class="ds">⚔ Combat '+s.combat+' · 🎒 Scavenge '+s.scav+' · ✚ Medical '+s.med+' · 🔧 Engineering '+s.eng+'</div>'+
+      '<div class="gearLine">'+gearW7(s).name+' (dmg ×'+gearW7(s).dmg+') · '+gearA7(s).name+
+      (gearA7(s).armor?' (armor '+gearA7(s).armor+')':'')+'</div>'+
+      '<div class="ds">Health '+Math.round(s.hp)+'</div><div class="meter"><i style="width:'+s.hp+'%"></i></div>'+
+      '<div class="ds">Morale '+Math.round(s.morale)+' · Hunger '+Math.round(s.hunger)+' · Fatigue '+Math.round(s.fatigue)+'</div>'+
+      '<div class="meter"><i style="width:'+s.morale+'%;background:#ffb02e"></i></div>';
+    const jobSel=document.createElement('select');
+    jobSel.innerHTML=JOBS6.map(j=>'<option'+(j===s.job?' selected':'')+'>'+j+'</option>').join('');
+    jobSel.disabled=!!s.away;
+    jobSel.addEventListener('change',()=>{s.job=jobSel.value;S.log=s.name+' assigned: '+jobSel.value+'.';saveMeta();AU.play('click');renderSettlement6()});
+    card.appendChild(jobSel);
+    const row=document.createElement('div');row.className='row2';
+    const wSel=document.createElement('select');
+    wSel.innerHTML=Object.entries(GEAR_W7).map(([k,g])=>{
+      const have=S.gear[k]||0,cur=s.gearW===k;
+      return '<option value="'+k+'"'+(cur?' selected':'')+((!cur&&have<1)?' disabled':'')+'>'+g.name+(cur?' (equipped)':' ×'+have)+'</option>'}).join('');
+    wSel.disabled=!!s.away;
+    wSel.addEventListener('change',()=>assignGear7(s,'w',wSel.value));
+    const aSel=document.createElement('select');
+    aSel.innerHTML='<option value="">No armor</option>'+Object.entries(GEAR_A7).map(([k,g])=>{
+      const have=S.armorGear[k]||0,cur=s.gearA===k;
+      return '<option value="'+k+'"'+(cur?' selected':'')+((!cur&&have<1)?' disabled':'')+'>'+g.name+(cur?' (worn)':' ×'+have)+'</option>'}).join('');
+    aSel.disabled=!!s.away;
+    aSel.addEventListener('change',()=>assignGear7(s,'a',aSel.value||null));
+    row.appendChild(wSel);row.appendChild(aSel);card.appendChild(row);
+    const tb=document.createElement('button');tb.className='miniBtn';
+    tb.textContent=s.trainedDay===S.day?'🎯 TRAINED TODAY':'🎯 TRAIN · '+((S.build.training>0)?'4':'8')+' 🔫 AMMO';
+    tb.disabled=!!s.away||s.trainedDay===S.day;
+    tb.addEventListener('click',()=>trainSurvivor7(s));
+    card.appendChild(tb);
+    grid.appendChild(card);
+  });
+  body.appendChild(grid);
+}
+function expedTeam7(S){
+  return S.surv.filter(s=>!s.away)
+    .sort((a,b)=>(b.combat*gearW7(b).dmg+b.scav)-(a.combat*gearW7(a).dmg+a.scav)).slice(0,2);
+}
+function renderExped7(body,S){
+  const grid=document.createElement('div');grid.className='buildGrid';
+  grid.appendChild(secHead7('🗺 EXPEDITIONS · '+S.expedDone+' COMPLETED'+
+    '<small>Every expedition is a playable encounter: choose how to approach, then fight it out in the arena and reach extraction. Survivors can be rescued out there. '+
+    (S.rareIn>0?'A rare location signal grows stronger ('+S.rareIn+' expeditions)…':'🌟 A RARE LOCATION IS REACHABLE NOW!')+'</small>'));
+  const list=S.rareIn<=0?[RARE_EXPED7].concat(EXPED6):EXPED6;
+  for(const ex of list){
+    const card=document.createElement('div');card.className='buildCard'+(ex.rare?' rare':'');
+    const team=expedTeam7(S);
+    card.innerHTML='<div class="nm">'+ex.name+'</div><div class="ds">'+ex.desc+'<br>⚠ Risk '+'☠'.repeat(ex.risk)+
+      '<br>Loot: '+costText6(ex.loot)+'<br>Team power: '+Math.round(teamPower7(team))+'</div>';
+    const btn=document.createElement('button');
+    btn.textContent='▶ GO · '+team.map(s=>s.name).join(' + ');
+    btn.disabled=team.length<1;
+    btn.addEventListener('click',()=>openEncounter7(ex,team));
+    card.appendChild(btn);grid.appendChild(card);
+  }
+  body.appendChild(grid);
+}
+function renderResearch7(body,S){
+  const grid=document.createElement('div');grid.className='buildGrid';
+  const lab=S.build.lab||0;
+  grid.appendChild(secHead7('🔬 RESEARCH · LAB LEVEL '+lab+
+    '<small>'+(lab>0?'Spend resources to unlock permanent tech. Higher tech needs a better Lab.'
+      :'Build a 🔬 Research Lab (Buildings) to unlock technology.')+'</small>'));
+  for(const t of TECH7){
+    const rank=techLvl7(t.id),maxed=rank>=t.max,cost=maxed?null:t.cost[rank];
+    const locked=lab<t.req;
+    const card=document.createElement('div');card.className='buildCard';
+    card.innerHTML='<div class="nm">'+t.name+' '+'●'.repeat(rank)+'○'.repeat(t.max-rank)+'</div>'+
+      '<div class="ds">'+t.desc(rank)+(maxed?'':'<br>Next: '+t.desc(rank+1))+
+      (locked?'<br>🔒 Requires Research Lab level '+t.req:'')+'</div>';
+    const btn=document.createElement('button');
+    btn.textContent=maxed?'MAX RANK':locked?'🔒 LAB LV '+t.req:'RESEARCH · '+costText6(cost);
+    btn.disabled=maxed||locked||!canAfford6(cost);
+    btn.addEventListener('click',()=>{
+      if(!canAfford6(cost)||lab<t.req)return;
+      for(const k in cost)S.res[k]-=cost[k];
+      META.tech[t.id]=rank+1;
+      S.log='🔬 Researched '+t.name+' rank '+(rank+1)+'.';
+      if(TECH7.reduce((a,x)=>a+techLvl7(x.id),0)>=3)grantAch('research');
+      G.statsCache=null;
+      AU.init();AU.play('buy');saveMeta();renderSettlement6();updateTitle();
+    });
+    card.appendChild(btn);grid.appendChild(card);
+  }
+  body.appendChild(grid);
+}
+
+/* ---------------- playable expedition encounters ---------------- */
+function teamPower7(team){
+  return team.reduce((a,s)=>a+s.combat*gearW7(s).dmg*1.6+s.scav+s.med*0.4+s.eng*0.4,0);
+}
+function teamStat7(team,k){return team.reduce((a,s)=>a+(s[k]||0),0)}
+const ENC_EVENTS7=[
+ {t:'A barricaded door breathes behind its planks. Something scratches from inside — slowly, like it is listening back.',
+  special:{k:'eng',label:'🔧 Force the mechanism',win:'The lock gives with a sigh. Inside: untouched supplies.'}},
+ {t:'Fresh footprints circle a cold campfire. A note reads: "IF YOU READ THIS, WE WENT DOWN. DO NOT FOLLOW."',
+  special:{k:'scav',label:'🎒 Track the footprints',win:'You find their cache before the dead find you.'}},
+ {t:'A survivor screams from a rooftop, waving a flare. The street below is already moving.',
+  special:{k:'med',label:'✚ Reach the wounded survivor',win:'You patch them up under fire. They can walk. They can fight.',rescue:true}},
+ {t:'An old generator coughs to life when you touch it. Lights flicker on across the whole block — beautiful, and very loud.',
+  special:{k:'eng',label:'🔧 Strip the generator quietly',win:'Copper, fuel, parts. The lights die before anything arrives.'}},
+ {t:'A pharmacy cage, still locked, shelves full. The pharmacist is still inside too, in a manner of speaking.',
+  special:{k:'med',label:'✚ Pick the cage, dose the pharmacist',win:'Medicine, bandages, and one quiet mercy.'}},
+ {t:'Radio static resolves into a voice: coordinates, a name, then screaming. The signal is close.',
+  special:{k:'scav',label:'📻 Follow the signal',win:'You find the transmitter — and its owner, alive and armed.',rescue:true}}];
+function openEncounter7(ex,team){
+  const S=META.settle6;
+  const ev=pick(ENC_EVENTS7);
+  G.exped={id:ex.id,name:ex.name,risk:ex.risk,loot:ex.loot,rare:!!ex.rare,
+    team:team.map(s=>s.name),teamNames:team.map(s=>s.name).join(' + '),
+    phase:'choice',need:14+ex.risk*5,lootMul:1,rescueBonus:0,spawnT:0,spawned:0,event:ev};
+  $('encKicker').textContent=(ex.rare?'🌟 RARE LOCATION · ':'🗺 EXPEDITION · ')+'RISK '+'☠'.repeat(ex.risk);
+  $('encTitle').textContent=ex.name;
+  $('encTeam').textContent='Team: '+G.exped.teamNames+' · Power '+Math.round(teamPower7(team))+
+    ' · Loot: '+costText6(ex.loot);
+  $('encText').textContent=ex.desc+' '+ev.t;
+  const wrap=$('encChoices');wrap.innerHTML='';
+  const mk=(label,sub,fn,rare)=>{
+    const b=document.createElement('button');
+    b.className='encChoice'+(rare?' rare':'');
+    b.innerHTML=label+'<small>'+sub+'</small>';
+    b.addEventListener('click',fn);wrap.appendChild(b);return b;
+  };
+  mk('⚔ FIGHT THROUGH',
+    'Playable arena: clear <span class="odds">'+G.exped.need+' dead</span>, then reach extraction. Full loot, best rescue chance. You control the hero; your team covers you.',
+    ()=>{G.exped.lootMul=1.15;G.exped.rescueBonus=0.15;startRun('expedition')});
+  const scav=teamStat7(team,'scav'),sneakOdds=clamp(38+scav*4-ex.risk*7,15,90);
+  mk('🎒 SNEAK &amp; SCAVENGE',
+    'Scavenge check <span class="odds">~'+sneakOdds+'%</span> (team 🎒 '+scav+'). Success: quiet loot, no fight. Failure: ambush arena.',
+    ()=>resolveChoice7('sneak',sneakOdds,ex,team,ev));
+  const sp=ev.special,stat=teamStat7(team,sp.k);
+  const spOdds=clamp(42+stat*4-ex.risk*6+techLvl7('radionet')*4,15,92);
+  mk(sp.label.toUpperCase(),
+    'Check <span class="odds">~'+spOdds+'%</span> (team stat '+stat+'). '+(sp.rescue?'Success may rescue a survivor.':'Success: bonus loot.')+' Failure: injury'+(ex.risk>=4?', then an ambush arena.':'.'),
+    ()=>resolveChoice7('special',spOdds,ex,team,ev));
+  AU.init();AU.play('click');
+  showScreen('encounterScreen');
+}
+function hurtTeam7(team,lo,hi){
+  const hurt=pick(team);
+  const red=gearA7(hurt).armor*4;
+  const dmg=Math.max(3,randi(lo,hi)-red);
+  hurt.hp=clamp(hurt.hp-dmg,5,100);
+  hurt.morale=clamp(hurt.morale-8,5,100);
+  return hurt.name+' wounded (-'+dmg+' HP'+(red?', armor helped':'')+')';
+}
+function grantExpedLoot7(ex,mul){
+  const S=META.settle6,loot={};
+  for(const k in ex.loot){
+    loot[k]=Math.round(ex.loot[k]*mul*settleBonus6().loot*rand(0.85,1.25));
+    S.res[k]+=loot[k];
+  }
+  return loot;
+}
+function finishExpedBookkeeping7(team){
+  const S=META.settle6;
+  for(const s of team){s.fatigue=clamp(s.fatigue+20,0,100);s.hunger=clamp(s.hunger+14,0,100);s.away=false}
+  S.expedDone++;
+  if(S.rareIn>0)S.rareIn--;
+  if(G.exped&&G.exped.rare)S.rareIn=randi(5,8);
+  if(S.expedDone>=10)grantAch('exped10');
+}
+function resolveChoice7(kind,odds,ex,team,ev){
+  const S=META.settle6,roll=Math.random()*100,ok=roll<odds;
+  if(ok){
+    const mul=kind==='sneak'?0.72:0.95;
+    const loot=grantExpedLoot7(ex,mul);
+    let msg=(kind==='sneak'?'🤫 '+ex.name+': slipped in and out unseen. ':'✅ '+ev.special.win+' ')+
+      'Loot: '+costText6(loot)+'.';
+    if(kind==='special'&&ev.special.rescue){
+      const s=addSurvivor7('rescue');
+      if(s)msg+=' '+s.name+' joins the settlement!';
+    }
+    finishExpedBookkeeping7(team);
+    S.log=msg;G.exped=null;
+    AU.play('chest');saveMeta();renderSettlement6('exped');updateTitle();
+  }else if(kind==='sneak'||ex.risk>=4){
+    const msg=hurtTeam7(team,8,20);
+    S.log='🩸 Ambush at '+ex.name+'! '+msg+'. Fight your way to extraction!';
+    G.exped.lootMul=0.9;G.exped.need+=6;
+    saveMeta();AU.play('hurt');
+    startRun('expedition');
+  }else{
+    const msg=hurtTeam7(team,10,24);
+    const loot=grantExpedLoot7(ex,0.3);
+    finishExpedBookkeeping7(team);
+    S.log='🩸 '+ex.name+' went wrong: '+msg+'. Grabbed what you could: '+costText6(loot)+'.';
+    G.exped=null;AU.play('hurt');saveMeta();renderSettlement6('exped');updateTitle();
+  }
+}
+function startExpeditionArena7(){
+  const ex=G.exped;if(!ex)return;
+  ex.phase='fight';ex.spawnT=0.6;ex.spawned=0;
+  G.wave=1;G.waveState='active';
+  banner('🗺 '+ex.name.replace(/^[^A-Za-z]+/,'').toUpperCase(),'CLEAR '+ex.need+' DEAD · THEN EXTRACT');
+  AU.play('horn');
+  for(let i=0;i<5+ex.risk;i++)
+    spawnZombie(pick(['shambler','shambler','runner']),{angle:rand(0,TAU),r:rand(560,760)});
+  ex.spawned=5+ex.risk;
+}
+function updateExpedition7(dt){
+  const ex=G.exped;if(!ex||G.mode!=='play')return;
+  if(ex.phase==='fight'){
+    ex.spawnT-=dt;
+    const totalToSpawn=ex.need+8;
+    if(ex.spawnT<=0&&ex.spawned<totalToSpawn&&aliveZombies()<26&&G.kills<ex.need){
+      ex.spawnT=Math.max(1.1,2.6-ex.risk*0.22);
+      const n=randi(2,3+Math.min(3,ex.risk));
+      for(let i=0;i<n&&ex.spawned<totalToSpawn;i++){
+        const roll=Math.random();
+        const type=ex.risk>=4&&roll<0.14?'exploder':ex.risk>=3&&roll<0.3?'spitter':
+          roll<0.55?'runner':roll<0.68&&ex.risk>=3?'stalker':'shambler';
+        spawnZombie(type,{angle:rand(0,TAU),r:rand(640,860)});
+        ex.spawned++;
+      }
+      if(ex.rare&&ex.spawned>totalToSpawn*0.55&&!ex.eliteSpawned){
+        ex.eliteSpawned=true;
+        spawnZombie('brute',{elite:true,angle:rand(0,TAU),r:700});
+        banner('★ VAULT GUARDIAN ★','IT KEPT THE VAULT. NOW IT KEEPS YOU.');
+        AU.play('roar',0.85);
+      }
+    }
+    if(G.kills>=ex.need){
+      ex.phase='extract';
+      const a=rand(0,TAU);
+      G.extract={x:Math.cos(a)*ARENA_R*0.62,y:Math.sin(a)*ARENA_R*0.62};
+      if(extractMesh)fxGroup.remove(extractMesh);
+      extractMesh=new THREE.Group();
+      const ring=new THREE.Mesh(new THREE.RingGeometry(88,104,44),
+        new THREE.MeshBasicMaterial({color:0x37e8c8,transparent:true,opacity:0.9,
+          side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}));
+      ring.rotation.x=-Math.PI/2;ring.position.y=6;extractMesh.add(ring);
+      const beam=new THREE.Mesh(new THREE.CylinderGeometry(46,70,520,18,1,true),
+        new THREE.MeshBasicMaterial({color:0x37e8c8,transparent:true,opacity:0.15,
+          blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+      beam.position.y=260;extractMesh.add(beam);
+      extractMesh.position.set(G.extract.x,0,G.extract.y);
+      fxGroup.add(extractMesh);
+      banner('✅ AREA CLEAR','REACH THE GREEN EXTRACTION RING');
+      AU.play('waveclear');updateHUD();
+    }
+  }else if(ex.phase==='extract'&&G.extract){
+    if(extractMesh)extractMesh.rotation.y+=dt*0.9;
+    if(Math.hypot(P.x-G.extract.x,P.y-G.extract.y)<108)finishExpedition7();
+  }
+}
+function finishExpedition7(){
+  const ex=G.exped,S=META.settle6;
+  if(!ex||G.mode!=='play')return;
+  const team=ex.team.map(findSurv7).filter(Boolean);
+  const loot=grantExpedLoot7(ex,ex.lootMul||1);
+  let msg='🏆 '+ex.name+' cleared! Loot: '+costText6(loot)+'.';
+  const rescueChance=0.2+(ex.rescueBonus||0)+0.05*(S.build.radio||0)+0.06*techLvl7('radionet')+(ex.rare?0.2:0);
+  if(Math.random()<rescueChance){
+    const s=addSurvivor7('rescue');
+    if(s){msg+=' 🆘 Rescued '+s.name+' ('+s.trait+')!';banner('🆘 '+s.name+' RESCUED','A NEW SURVIVOR JOINS')}
+  }
+  if(ex.rare){META.cores+=25;msg+=' 🌟 Vault bonus: +25 cores.'}
+  finishExpedBookkeeping7(team);
+  S.log=msg;
+  G.runCores+=Math.round((4+ex.risk*2)*stats().coreMul);
+  bankCores();saveMeta();
+  G.exped=null;G.mode='menu';
+  clearRunEntities();
+  $('hud').classList.add('hidden');$('joyBase').classList.add('hidden');$('dashBtn').classList.add('hidden');
+  AU.play('chest');
+  quitToTitle();
+  renderSettlement6('exped');
+}
+function failExpedition7(){
+  const ex=G.exped,S=META.settle6;
+  const team=ex.team.map(findSurv7).filter(Boolean);
+  const loot=grantExpedLoot7(ex,0.25);
+  const msg=team.length?hurtTeam7(team,14,30):'';
+  finishExpedBookkeeping7(team);
+  S.log='🩸 Expedition to '+ex.name+' failed. '+msg+'. Salvaged: '+costText6(loot)+'.';
+  saveMeta();
+}
+
+
+/* ---------------- debug / test hooks (stripped from production build) ---------------- */
+/* debug hooks stripped in production build */
 
 </script>
 </body>
