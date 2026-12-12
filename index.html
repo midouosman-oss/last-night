@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b1410">
-<title>LAST NIGHT — V5.0</title>
+<title>LAST NIGHT — V6.0 DEV</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;overflow:hidden;background:#0b1410;overscroll-behavior:none;
@@ -288,6 +288,16 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .tutRow b{color:#ffb02e}.tutNum{flex:0 0 30px;height:30px;border-radius:50%;background:#ffb02e;color:#2a1500;display:flex;align-items:center;justify-content:center;font-weight:900}
 #victoryStars{font-size:46px;letter-spacing:.18em;color:#ffb02e;text-shadow:0 0 30px rgba(255,176,46,.6)}
 @media(max-width:560px){#minimap{width:84px;height:84px;top:calc(150px + env(safe-area-inset-top))}#objPanel{top:calc(104px + env(safe-area-inset-top));width:58vw}.buildGrid{grid-template-columns:1fr}.heroGrid{grid-template-columns:1fr 1fr}}
+
+.tabRow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.tabBtn{padding:9px 13px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);font-weight:900;font-size:12px;letter-spacing:.1em}
+.tabBtn.sel{background:#ffb02e;color:#2a1500}
+.resBar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.resBar span{background:rgba(6,14,13,.8);border:1px solid rgba(255,190,100,.4);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:900}
+.survCard{text-align:left;border-radius:16px;padding:13px;background:rgba(18,32,29,.92);border:1px solid rgba(255,255,255,.2)}
+.survCard .nm{font-weight:900}.survCard .ds{font-size:12px;color:#c9ddc9;line-height:1.5;margin:4px 0}
+.survCard select{width:100%;padding:9px;border-radius:10px;background:#12211e;color:#fff;border:1px solid rgba(255,255,255,.3);font-weight:800}
+.meter{height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden;margin:3px 0 7px}.meter i{display:block;height:100%;background:#37d99a}
 </style>
 </head>
 <body>
@@ -330,9 +340,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 
 <div id="title" class="screen"><div id="topBar"><span class="resPill" id="topCores">◆ 0</span><span class="resPill" id="topScrap">⚙ 0 SCRAP</span><span class="resPill" id="topProg">CH 1 · NIGHT 1</span></div>
   <div id="logoWrap">
-    <div id="badge">★ V5.0 — LAST NIGHT ★</div>
+    <div id="badge">★ V6.0 DEV — LAST NIGHT ★</div>
     <div id="logo">LAST <span>NIGHT</span></div>
-    <div id="tagline">THE CAMPAIGN BEGINS</div>
+    <div id="tagline">BUILD BY DAY · SURVIVE BY NIGHT</div>
   </div>
   <div id="titlePanel">
     <div id="bestLine"></div>
@@ -341,6 +351,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       <button id="endlessBtn" class="modeBtn">☠ ENDLESS<small>Survive as long as you can</small></button>
       <button id="shopBtn" class="modeBtn">⬆ UPGRADES<small>Spend cores · achievements</small></button>
       <button id="campBtn" class="modeBtn">⛺ CAMP<small>Build before the night</small></button>
+      <button id="settleBtn" class="modeBtn">🏘 SETTLEMENT<small>Buildings · people · resources</small></button>
+      <button id="expedBtn" class="modeBtn">🗺 EXPEDITIONS<small>Scavenge the dead world</small></button>
       <button id="howBtn" class="modeBtn">? HOW TO PLAY<small>Tutorial &amp; objectives</small></button>
     </div>
     <div class="rowBtns"><button id="soundBtnT" class="ghostBtn">SOUND ON</button></div>
@@ -370,6 +382,13 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 <button id="prepStartBtn" class="bigBtn">🌙 START NIGHT</button>
 <button id="prepBackBtn" class="ghostBtn">BACK</button></div></div></div>
 
+
+<div id="settlementScreen" class="screen dim hidden"><div class="panel">
+<h2 id="settleTitle">🏘 SETTLEMENT</h2><div class="sub" id="settleSub">The last human settlement.</div>
+<div class="resBar" id="resBar"></div>
+<div class="tabRow"><button class="tabBtn" data-tab="build">BUILDINGS</button><button class="tabBtn" data-tab="people">SURVIVORS</button><button class="tabBtn" data-tab="exped">EXPEDITIONS</button></div>
+<div id="settleBody"></div>
+<div class="closeRow"><button id="settleClose" class="ghostBtn">BACK</button></div></div></div>
 <div id="howScreen" class="screen dim hidden"><div class="panel">
 <h2>HOW TO PLAY</h2><div class="sub">You move. Your weapons do the killing.</div>
 <div class="tutRow"><span class="tutNum">1</span><span><b>Drag anywhere</b> for the joystick. Push to the edge to sprint. <b>DASH</b> gives brief invincibility.</span></div>
@@ -4817,7 +4836,7 @@ const ASSET_DEF={
  pine:{s:185},birch:{s:102},autumn:{s:112},bunny:{s:0.34,clips:'bunny'},bow:{s:0.55}};
 'use strict';
 /* ================================================================
-   LAST NIGHT v5.0 — campaign survival. Three chapters, fifteen nights, one fire.
+   LAST NIGHT v6.0-dev — settlement survival. Three chapters, fifteen nights, one fire.
    Weapons fire themselves; you just have to not die.
    ================================================================ */
 const $=id=>document.getElementById(id);
@@ -5808,14 +5827,14 @@ function stats(){
   const w=P.passives;
   const B=META.camp5.build,H=META.camp5.hero;
   G.statsCache={
-    dmgMul:(1+0.12*(w.might||0))*(1+0.06*META.shop.dmg)*(1+0.08*B.forge)*(H==='hero'?1.10:1),
+    dmgMul:(1+0.12*(w.might||0))*(1+0.06*META.shop.dmg)*(1+0.08*B.forge)*(H==='hero'?1.10:1)*settleBonus6().dmg,
     speedMul:(1+0.07*(w.boots||0))*(1+0.03*META.shop.spd)*(H==='lis'?1.12:H==='matt'?0.94:1),
     magnet:118*(1+0.45*(w.magnet||0))*(1+0.18*META.shop.mag)*(1+0.22*B.lanterns),
     armor:2*(w.armor||0)+META.shop.arm,
     regen:0.7*(w.regen||0),
     crit:0.05+0.08*(w.crit||0)+(H==='sam'?0.10:0),
-    xpMul:1+0.06*META.shop.xp,
-    coreMul:1+0.08*META.shop.luck};
+    xpMul:(1+0.06*META.shop.xp)*settleBonus6().xp,
+    coreMul:(1+0.08*META.shop.luck)*settleBonus6().core};
   return G.statsCache;
 }
 function comboMul(){return G.combo>=50?3:G.combo>=25?2:G.combo>=10?1.5:1}
@@ -7079,7 +7098,7 @@ function updateAllies(dt){
       if(a.shootT<=0){
         a.shootT=a.def.weapon==='shotgun'?1.35:a.def.weapon==='rifle'?0.62:0.5;
         triggerAtk(a.rig,a.def.weapon,0.25);
-        const dmg=(10+2.6*diffWave())*(1+0.35*META.camp5.build.tower);
+        const dmg=(10+2.6*diffWave())*(1+0.35*META.camp5.build.tower)*settleBonus6().ally;
         if(a.def.weapon==='shotgun'){
           AU.play('shotgun',0.55);muzzle(a.x,a.y,aimA,0xff9c2e);
           for(let i=0;i<5;i++)
@@ -7365,7 +7384,7 @@ function objectiveTarget(){
 }
 function damageFire(amount){
   if(G.mode!=='play'||G.fireHp<=0)return;
-  const red=1-0.22*META.camp5.build.palisade;
+  const red=Math.max(0.15,1-0.22*META.camp5.build.palisade-settleBonus6().fireRed);
   G.fireHp-=amount*red;
   burst(rand(-30,30),90,rand(-30,30),8,{color:[0xff6a16,0x9a9a9a],speed:130,up:220,life:0.6,size:12,grav:120});
   if(G.fireHp<=35&&G.fireHp>0&&Math.random()<0.3)hint('⚠ <b>The campfire is dying!</b> Defend it!',3);
@@ -7532,7 +7551,7 @@ function victory(){
   G.runCores+=coreReward;G.runScrap+=scrapReward;
   META.camp5.scrap+=G.runScrap;
   const earnedCores=G.runCores,earnedScrap=G.runScrap;G.runScrap=0;
-  bankCores();saveMeta();
+  bankCores();dawnTick6();saveMeta();
   AU.play('waveclear');setTimeout(()=>AU.play('chest'),350);
   $('victoryStars').textContent='★'.repeat(stars)+'☆'.repeat(3-stars);
   $('cardsSub').textContent='NIGHT '+G.cNight+' · '+nd.t.toUpperCase()+' COMPLETE';
@@ -7602,7 +7621,7 @@ function rebuildCampVisuals(){
       lamp.position.set(x,182,y);campBuildGroup.add(lamp);
     }
   }
-  worldGroup.add(campBuildGroup);
+  worldGroup.add(campBuildGroup);rebuildSettleVisuals6();
 }
 function buildZoneProps(){
   if(zoneGroup)return;
@@ -7649,7 +7668,7 @@ function buildZoneProps(){
 }
 /* campaign screens */
 function showScreen(id){
-  for(const s of['title','campaignScreen','storyScreen','prepScreen','howScreen','shopScreen','victoryScreen','deathScreen','pauseScreen'])
+  for(const s of['title','campaignScreen','storyScreen','prepScreen','howScreen','shopScreen','victoryScreen','deathScreen','pauseScreen','settlementScreen'])
     $(s).classList.toggle('hidden',s!==id);
   if(id&&id!=='title')G.mode='menu';
 }
@@ -7783,7 +7802,7 @@ function startRun(mode,night){
   clearRunEntities();
   const oldRig=P?P.rig:null;
   P=newPlayer();P.rig=oldRig;
-  P.maxhp=100+12*META.shop.hp+15*META.camp5.build.infirmary+
+  P.maxhp=100+12*META.shop.hp+15*META.camp5.build.infirmary+settleBonus6().hp+
     (META.camp5.hero==='matt'?30:META.camp5.hero==='lis'?-10:0);P.hp=P.maxhp;
   /* swap hero model to selected survivor */
   const heroDef=HEROES.find(h=>h.id===META.camp5.hero)||HEROES[0];
@@ -7810,7 +7829,7 @@ function startRun(mode,night){
   G.trickleT=14;G.eliteT=30;G.started=true;G.runScrap=0;G.failReason='';G.zone='';
   G.camX=P.x;G.camY=P.y;
   for(const id of['title','deathScreen','pauseScreen','shopScreen','cardsScreen',
-    'campaignScreen','storyScreen','prepScreen','howScreen','victoryScreen'])
+    'campaignScreen','storyScreen','prepScreen','howScreen','victoryScreen','settlementScreen'])
     $(id).classList.add('hidden');
   $('hud').classList.remove('hidden');
   $('joyBase').classList.remove('hidden');
@@ -7897,7 +7916,7 @@ function quitToTitle(){
   DOG.x=80;DOG.y=225;DOG.rig.grp.position.set(DOG.x,0,DOG.y);
   for(const a of allies){a.joined=false;a.rig.grp.visible=true}
   G.allyCount=0;G.wave=0;ARENA_R=900;G.zone='';$('zoneText').textContent='';
-  for(const id of['pauseScreen','deathScreen','campaignScreen','storyScreen','prepScreen','howScreen','victoryScreen','shopScreen'])
+  for(const id of['pauseScreen','deathScreen','campaignScreen','storyScreen','prepScreen','howScreen','victoryScreen','shopScreen','settlementScreen'])
     $(id).classList.add('hidden');
   $('hud').classList.add('hidden');
   $('joyBase').classList.add('hidden');
@@ -8118,6 +8137,10 @@ function bindUI(){
     G.selNight=Math.min(15,META.camp5.unlocked);renderCampaign();showScreen('campaignScreen')});
   $('endlessBtn').addEventListener('click',()=>startRun('endless'));
   $('campBtn').addEventListener('click',()=>{G.selNight=Math.min(15,META.camp5.unlocked);AU.init();AU.play('click');renderPrep()});
+  $('settleBtn').addEventListener('click',()=>{AU.init();AU.play('click');renderSettlement6('build')});
+  $('expedBtn').addEventListener('click',()=>{AU.init();AU.play('click');renderSettlement6('exped')});
+  document.querySelectorAll('.tabBtn').forEach(b=>b.addEventListener('click',()=>{AU.play('click');renderSettlement6(b.dataset.tab)}));
+  $('settleClose').addEventListener('click',()=>{showScreen('title');G.mode='title';updateTitle()});
   $('howBtn').addEventListener('click',()=>{AU.init();AU.play('click');showScreen('howScreen')});
   $('howClose').addEventListener('click',()=>{META.camp5.tutorial=1;saveMeta();showScreen('title');G.mode='title';updateTitle()});
   $('campaignClose').addEventListener('click',()=>{showScreen('title');G.mode='title';updateTitle()});
@@ -8201,6 +8224,196 @@ if(document.readyState==='loading')
   document.addEventListener('DOMContentLoaded',boot);
 else boot();
 
+
+/* ================================================================
+   v6 SETTLEMENT — buildings, resources, survivors, expeditions
+   Phase 2/3 milestone. No music (standing user rule).
+   ================================================================ */
+const RES6=[['food','🍞 Food'],['water','💧 Water'],['wood','🪵 Wood'],['metal','🔩 Metal'],['meds','💊 Medicine'],['ammo','🔫 Ammo']];
+const BUILD6=[
+ {id:'hq',name:'🏠 Headquarters',desc:l=>'Command of the settlement. +'+(l*6)+'% cores, unlocks higher tiers.',cost:[{wood:30,metal:15},{wood:70,metal:40},{wood:140,metal:90}]},
+ {id:'homes',name:'🛖 Residences',desc:l=>'Beds for survivors. Capacity '+(3+l*2)+', morale +'+(l*8)+'.',cost:[{wood:35},{wood:80,metal:20},{wood:150,metal:50}]},
+ {id:'farm',name:'🌾 Farm',desc:l=>'Produces +'+(l*6)+' food each dawn.',cost:[{wood:25,water:10},{wood:60,water:25},{wood:120,metal:30}]},
+ {id:'well',name:'🚰 Water Collector',desc:l=>'Produces +'+(l*6)+' water each dawn.',cost:[{wood:20,metal:10},{wood:50,metal:30},{wood:100,metal:70}]},
+ {id:'workshop',name:'🛠 Workshop',desc:l=>'Craft ammo: +'+(l*8)+' ammo/dawn, weapons +'+(l*4)+'% damage.',cost:[{metal:30,wood:20},{metal:70,wood:40},{metal:140,wood:80}]},
+ {id:'lab',name:'🔬 Research Lab',desc:l=>'Study the infection. +'+(l*7)+'% XP, expeditions safer.',cost:[{metal:40,meds:10},{metal:90,meds:25},{metal:180,meds:50}]},
+ {id:'generator',name:'⚡ Generator',desc:l=>'Power for lights & turrets. Zombies near camp -'+(l*5)+'% speed.',cost:[{metal:45},{metal:100,wood:30},{metal:200,wood:60}]},
+ {id:'radio',name:'📻 Radio Tower',desc:l=>'Call survivors & hear expeditions. +'+(l*10)+'% expedition loot.',cost:[{metal:35,wood:25},{metal:80,wood:50},{metal:160,wood:100}]},
+ {id:'training',name:'🎯 Training Ground',desc:l=>'Survivors fight harder. Ally damage +'+(l*15)+'%.',cost:[{wood:40,ammo:15},{wood:90,ammo:35},{wood:170,ammo:70}]},
+ {id:'storage',name:'📦 Storage',desc:l=>'Keep more of everything. +'+(l*25)+'% dawn production.',cost:[{wood:30},{wood:70,metal:25},{wood:140,metal:60}]},
+ {id:'walls',name:'🧱 Defensive Walls',desc:l=>'Real walls. Campfire takes -'+(l*15)+'% damage.',cost:[{wood:45,metal:15},{wood:100,metal:45},{wood:190,metal:100}]},
+ {id:'medbay',name:'🏥 Medical Bay',desc:l=>'Heal survivors, +'+(l*10)+' max HP at night start.',cost:[{wood:30,meds:12},{wood:70,meds:30},{wood:140,meds:60}]}];
+const JOBS6=['Guard','Scavenger','Medic','Engineer','Farmer','Rest'];
+const SURV6_SEED=[
+ {name:'LIS',trait:'Fearless',combat:8,scav:6,med:3,eng:4,job:'Guard'},
+ {name:'MATT',trait:'Handy',combat:6,scav:5,med:3,eng:9,job:'Engineer'},
+ {name:'SAM',trait:'Deadeye',combat:9,scav:4,med:4,eng:3,job:'Guard'},
+ {name:'NORA',trait:'Healer',combat:3,scav:5,med:9,eng:4,job:'Medic'},
+ {name:'IVAN',trait:'Strong Back',combat:7,scav:8,med:2,eng:5,job:'Scavenger'},
+ {name:'MIA',trait:'Green Thumb',combat:4,scav:6,med:5,eng:6,job:'Farmer'}];
+const EXPED6=[
+ {id:'homes',name:'🏚 Abandoned District',risk:1,loot:{food:18,wood:22},desc:'Empty houses. Wood, cans, memories.'},
+ {id:'market',name:'🛒 Supermarket',risk:2,loot:{food:38,water:24},desc:'Shelves picked clean — almost.'},
+ {id:'hospital',name:'🏥 Hospital',risk:3,loot:{meds:26,food:10},desc:'Medicine behind a ward of the dead.'},
+ {id:'police',name:'🚓 Police Station',risk:3,loot:{ammo:34,metal:16},desc:'Locked armory. Worth the noise.'},
+ {id:'factory',name:'🏭 Industrial Plant',risk:4,loot:{metal:52,wood:26},desc:'Steel, tools, and things in the dark.'},
+ {id:'military',name:'🪖 Military Base',risk:5,loot:{ammo:60,meds:18,metal:30},desc:'The best loot. The worst welcome.'},
+ {id:'bunker',name:'☢ Underground Bunker',risk:5,loot:{food:40,water:40,meds:22},desc:'Sealed since day one. Maybe still sealed.'},
+ {id:'lab6',name:'🧪 Research Facility',risk:6,loot:{meds:34,metal:26},desc:'Where it started. Answers, or teeth.'}];
+function initSettle6(){
+  if(!META.settle6)META.settle6={day:1,res:{food:40,water:40,wood:60,metal:30,meds:15,ammo:30},build:{},surv:null,expedDone:0,log:'The settlement wakes.'};
+  const S=META.settle6;
+  if(!S.res)S.res={food:40,water:40,wood:60,metal:30,meds:15,ammo:30};
+  for(const [k] of RES6)if(S.res[k]===undefined)S.res[k]=20;
+  if(!S.build)S.build={};
+  for(const b of BUILD6)if(!S.build[b.id])S.build[b.id]=0;
+  if(!S.surv||!S.surv.length)S.surv=SURV6_SEED.map(s=>Object.assign({},s,{hp:100,morale:70,hunger:30,fatigue:20,weapon:'Rifle',away:false}));
+  if(!S.day)S.day=1;if(S.expedDone===undefined)S.expedDone=0;
+  return S;
+}
+initSettle6();
+function settleBonus6(){
+  const B=META.settle6.build;
+  return{dmg:1+0.04*(B.workshop||0),xp:1+0.07*(B.lab||0),core:1+0.06*(B.hq||0),
+    ally:1+0.15*(B.training||0),hp:10*(B.medbay||0),fireRed:0.15*(B.walls||0),
+    loot:1+0.10*(B.radio||0),prod:1+0.25*(B.storage||0)};
+}
+function dawnTick6(){
+  const S=META.settle6,B=S.build,prod=settleBonus6().prod;
+  S.day++;
+  const gains={food:Math.round(6*(B.farm||0)*prod),water:Math.round(6*(B.well||0)*prod),ammo:Math.round(8*(B.workshop||0)*prod)};
+  for(const k in gains)S.res[k]+=gains[k];
+  /* jobs produce / consume */
+  for(const s of S.surv){
+    if(s.away)continue;
+    if(s.job==='Farmer')S.res.food+=Math.round(s.scav*0.7);
+    if(s.job==='Scavenger'){S.res.wood+=Math.round(s.scav*0.8);S.res.metal+=Math.round(s.scav*0.4)}
+    if(s.job==='Engineer')S.res.metal+=Math.round(s.eng*0.6);
+    if(s.job==='Medic'){s.hp=Math.min(100,s.hp+12);S.res.meds+=1}
+    s.hunger=clamp(s.hunger+14,0,100);s.fatigue=clamp(s.fatigue+(s.job==='Rest'?-35:12),0,100);
+    s.morale=clamp(s.morale+(8*(B.homes||0)>0?2:0)-(s.hunger>75?8:0)-(s.fatigue>80?6:0),5,100);
+  }
+  const eat=S.surv.length,drink=S.surv.length;
+  S.res.food-=eat;S.res.water-=drink;
+  if(S.res.food<0){S.res.food=0;for(const s of S.surv)s.morale=clamp(s.morale-12,5,100);S.log='⚠ No food! Morale falls.'}
+  else if(S.res.water<0){S.res.water=0;S.log='⚠ No water! The settlement suffers.'}
+  else S.log='☀ Dawn of day '+S.day+'. The settlement endures.';
+  saveMeta();
+}
+let settleTab6='build';
+function resBar6(){
+  const S=META.settle6;
+  $('resBar').innerHTML='<span>📅 DAY '+S.day+'</span><span>⚙ '+META.camp5.scrap+' Scrap</span><span>◆ '+META.cores+' Cores</span>'+
+    RES6.map(([k,label])=>'<span>'+label+' '+S.res[k]+'</span>').join('');
+  $('settleSub').textContent=S.log||'Build during the day. Prepare before dark. Survive the night.';
+}
+function costText6(cost){return Object.entries(cost).map(([k,v])=>v+' '+(RES6.find(r=>r[0]===k)||[k,k])[1]).join(' · ')}
+function canAfford6(cost){return Object.entries(cost).every(([k,v])=>META.settle6.res[k]>=v)}
+function renderSettlement6(tab){
+  settleTab6=tab||settleTab6;initSettle6();resBar6();
+  document.querySelectorAll('.tabBtn').forEach(b=>b.classList.toggle('sel',b.dataset.tab===settleTab6));
+  const body=$('settleBody');body.innerHTML='';
+  const S=META.settle6;
+  if(settleTab6==='build'){
+    const grid=document.createElement('div');grid.className='buildGrid';
+    for(const bd of BUILD6){
+      const lvl=S.build[bd.id],maxed=lvl>=3,cost=maxed?null:bd.cost[lvl];
+      const card=document.createElement('div');card.className='buildCard';
+      card.innerHTML='<div class="nm">'+bd.name+' '+'●'.repeat(lvl)+'○'.repeat(3-lvl)+'</div><div class="ds">'+bd.desc(Math.max(1,lvl))+(maxed?'':'<br>Next: '+bd.desc(lvl+1))+'</div>';
+      const btn=document.createElement('button');
+      btn.textContent=maxed?'MAX LEVEL':'BUILD · '+costText6(cost);
+      btn.disabled=maxed||!canAfford6(cost);
+      btn.addEventListener('click',()=>{
+        if(!canAfford6(cost))return;
+        for(const k in cost)S.res[k]-=cost[k];
+        S.build[bd.id]=lvl+1;S.log=bd.name+' upgraded to level '+(lvl+1)+'.';
+        saveMeta();AU.init();AU.play('buy');rebuildCampVisuals();renderSettlement6();updateTitle();
+      });
+      card.appendChild(btn);grid.appendChild(card);
+    }
+    body.appendChild(grid);
+  }else if(settleTab6==='people'){
+    const grid=document.createElement('div');grid.className='buildGrid';
+    S.surv.forEach((s,i)=>{
+      const card=document.createElement('div');card.className='survCard';
+      card.innerHTML='<div class="nm">'+s.name+' · '+s.trait+(s.away?' · ON EXPEDITION':'')+'</div>'+
+        '<div class="ds">⚔ Combat '+s.combat+' · 🎒 Scavenge '+s.scav+' · ✚ Medical '+s.med+' · 🔧 Engineering '+s.eng+'<br>Weapon: '+s.weapon+'</div>'+
+        '<div class="ds">Health '+Math.round(s.hp)+'</div><div class="meter"><i style="width:'+s.hp+'%"></i></div>'+
+        '<div class="ds">Morale '+Math.round(s.morale)+' · Hunger '+Math.round(s.hunger)+' · Fatigue '+Math.round(s.fatigue)+'</div>'+
+        '<div class="meter"><i style="width:'+s.morale+'%;background:#ffb02e"></i></div>';
+      const sel=document.createElement('select');
+      sel.innerHTML=JOBS6.map(j=>'<option'+(j===s.job?' selected':'')+'>'+j+'</option>').join('');
+      sel.disabled=!!s.away;
+      sel.addEventListener('change',()=>{s.job=sel.value;S.log=s.name+' assigned: '+sel.value+'.';saveMeta();AU.play('click');renderSettlement6()});
+      card.appendChild(sel);grid.appendChild(card);
+    });
+    body.appendChild(grid);
+  }else{
+    const grid=document.createElement('div');grid.className='buildGrid';
+    for(const ex of EXPED6){
+      const card=document.createElement('div');card.className='buildCard';
+      card.innerHTML='<div class="nm">'+ex.name+'</div><div class="ds">'+ex.desc+'<br>⚠ Risk '+'☠'.repeat(ex.risk)+'<br>Loot: '+costText6(ex.loot)+'</div>';
+      const btn=document.createElement('button');
+      const team=S.surv.filter(s=>!s.away).sort((a,b)=>(b.combat+b.scav)-(a.combat+a.scav)).slice(0,2);
+      btn.textContent='SEND '+team.map(s=>s.name).join(' + ');
+      btn.disabled=team.length<1;
+      btn.addEventListener('click',()=>{
+        const power=team.reduce((a,s)=>a+s.combat+s.scav,0)+3*(S.build.lab||0);
+        const roll=Math.random()*22+power;
+        const success=roll>ex.risk*4.2;
+        let msg;
+        if(success){
+          const loot={};for(const k in ex.loot){loot[k]=Math.round(ex.loot[k]*settleBonus6().loot*rand(0.8,1.25));S.res[k]+=loot[k]}
+          msg='✅ '+ex.name+': team returned with '+costText6(loot)+'.';
+          AU.play('chest');
+        }else{
+          const hurt=team[0];hurt.hp=clamp(hurt.hp-randi(12,30),5,100);hurt.morale=clamp(hurt.morale-10,5,100);
+          msg='🩸 '+ex.name+': ambushed! '+hurt.name+' is wounded, little loot.';
+          for(const k in ex.loot)S.res[k]+=Math.round(ex.loot[k]*0.25);
+          AU.play('hurt');
+        }
+        for(const s of team){s.fatigue=clamp(s.fatigue+22,0,100);s.hunger=clamp(s.hunger+16,0,100)}
+        S.expedDone++;S.log=msg;saveMeta();renderSettlement6();updateTitle();
+      });
+      card.appendChild(btn);grid.appendChild(card);
+    }
+    body.appendChild(grid);
+  }
+  showScreen('settlementScreen');
+}
+/* extra settlement visuals in camp */
+function rebuildSettleVisuals6(){
+  if(!worldGroup)return;
+  const B=META.settle6.build;
+  const spots={hq:[0,-430,0x8a5a34],homes:[-430,-260,0x6b7a4a],farm:[430,330,0x7a9a3a],well:[330,-380,0x4a6b8a],
+    workshop:[-430,300,0x7a4a2e],lab:[470,-80,0x9ab8c8],generator:[-500,40,0xd8a02e],radio:[520,180,0xb84a3a],
+    training:[-260,520,0xa87a4a],storage:[260,540,0x8a7a5a],medbay:[150,-520,0xe8e2d2]};
+  for(const id in spots){
+    const lvl=B[id]||0;if(!lvl)continue;
+    const [x,y,col]=spots[id];
+    const g=new THREE.Group();
+    const base=new THREE.Mesh(boxGeo(120+lvl*22,70+lvl*34,110+lvl*18),lamb(col));
+    base.position.y=(70+lvl*34)/2;g.add(base);
+    const roof=new THREE.Mesh(new THREE.ConeGeometry(96+lvl*16,54+lvl*14,4),lamb(0x4a3426));
+    roof.position.y=70+lvl*34+27;roof.rotation.y=Math.PI/4;g.add(roof);
+    if(id==='radio'){const mast=new THREE.Mesh(cylGeo(4,7,300,7),lamb(0x8d959e));mast.position.y=260;g.add(mast);
+      const lamp=new THREE.Mesh(sphGeo(11,9),new THREE.MeshBasicMaterial({color:0xff3a2a}));lamp.position.y=416;g.add(lamp)}
+    if(id==='farm'){for(let i=0;i<6;i++){const crop=new THREE.Mesh(new THREE.ConeGeometry(20,54,7),lamb(0x5e8a34));
+      crop.position.set(-70+i*28,27,90);g.add(crop)}}
+    g.position.set(x,0,y);g.rotation.y=Math.atan2(-x,-y);
+    campBuildGroup.add(g);
+  }
+  if((B.walls||0)>0){
+    const n=34+B.walls*10;
+    for(let i=0;i<n;i++){
+      const a=i/n*TAU;if(Math.abs(angDiff(a,Math.PI/2))<0.2)continue;
+      const wall=new THREE.Mesh(boxGeo(74,86+B.walls*30,20),lamb(0x6e6258));
+      wall.position.set(Math.cos(a)*640,(86+B.walls*30)/2,Math.sin(a)*640);
+      wall.rotation.y=-a+Math.PI/2;campBuildGroup.add(wall);
+    }
+  }
+}
+
 /* ---------------- debug / test hooks ---------------- */
 window.__LN5={
   ready:false,
@@ -8259,7 +8472,11 @@ window.__LN5={
     renderer.setSize(window.innerWidth,window.innerHeight,false);return v},
   info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles,
     pixRatio,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures}),
-  version:'5.0'};
+  settlement:(tab)=>{renderSettlement6(tab||'build');return META.settle6},
+  giveRes:(n)=>{for(const k in META.settle6.res)META.settle6.res[k]+=n||100;saveMeta();return META.settle6.res},
+  build6:(id)=>{META.settle6.build[id]=Math.min(3,(META.settle6.build[id]||0)+1);saveMeta();rebuildCampVisuals();return META.settle6.build[id]},
+  dawn:()=>{dawnTick6();return META.settle6},
+  version:'6.0-dev'};
 window.__LN4=window.__LN5;
 
 </script>
