@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b1410">
-<title>LAST NIGHT — V12.0 · CLEAR VIEW</title>
+<title>LAST NIGHT — V13.0 · THE LONG ROAD</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;overflow:hidden;background:#0b1410;overscroll-behavior:none;
@@ -512,7 +512,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 
 <div id="title" class="screen"><div id="topBar"><span class="resPill" id="topCores">◆ 0</span><span class="resPill" id="topScrap">⚙ 0 SCRAP</span><span class="resPill" id="topProg">CH 1 · NIGHT 1</span></div>
   <div id="logoWrap">
-    <div id="badge">★ V12.0 — CLEAR VIEW ★</div>
+    <div id="badge">★ V13.0 — THE LONG ROAD ★</div>
     <div id="logo">LAST <span>NIGHT</span></div>
     <div id="tagline">EXPLORE FAR · LOOT RICH · COME HOME ALIVE</div><div id="ch4line">👑 SURVIVOR → ELDER → MAYOR → GOVERNOR → LEADER</div>
   </div>
@@ -6517,6 +6517,7 @@ function updateWeaponChip11(){
 }
 /* returns true if the equipped gun may fire this shot (day/hunt ammo rules) */
 function gunTryFire11(id,ws){
+  V13.noiseT=Math.max(V13.noiseT,2.2);
   if(G.runMode!=='day'&&G.runMode!=='hunt')return true; /* campaign: infinite */
   if(id==='bow')return true;
   const a=GUN11.ammo[id]||(GUN11.ammo[id]={mag:ws.mag,reserve:ws.mag*2});
@@ -8932,6 +8933,7 @@ function updateZombies(dt){
     }
     z.orbitHitT=Math.max(0,z.orbitHitT-dt);
     let txp=P.x,typ=P.y;
+    if(stealthHidden13()&&V13.noiseT<=0&&!z.boss&&!z.mini){txp=z.x+Math.sin(G.time*0.4+z.wob)*300;typ=z.y+Math.cos(G.time*0.33+z.wob)*300}
     if(z.fireTarget&&G.fireHp>0){txp=0;typ=0}
     else if(z.escortTarget&&G.escort&&G.escort.hp>0){txp=G.escort.x;typ=G.escort.y}
     /* v8: outside zombie + inside target -> funnel to the gate */
@@ -10048,7 +10050,8 @@ function victory(){
   $('hud').classList.add('hidden');$('joyBase').classList.add('hidden');
   $('dashBtn').classList.add('hidden');$('weaponChip').classList.add('hidden');
   $('victoryScreen').classList.remove('hidden');
-  clearRunEntities();updateTitle();
+  clearRunEntities();
+  resetV13();updateTitle();
 }
 
 /* ================================================================
@@ -10797,6 +10800,7 @@ function frame(now){
     updateDog(sdt);
     updateAllies(sdt);
     updateZombies(sdt);
+    updateV13(sdt);
     updateProjs(sdt);
     updateGems(sdt);
     updatePickups(sdt);
@@ -10944,6 +10948,7 @@ function boot(){
     buildZoneProps();
     buildOpenWorld11();
     buildWildlife11();
+    buildV13();
     rebuildCampVisuals();
     createActors();
     for(const a of allies)a.rig.grp.visible=true;
@@ -11739,6 +11744,414 @@ function failExpedition7(){
 
 /* ---------------- debug / test hooks (stripped from production build) ---------------- */
 /* debug hooks stripped in production build */
+
+/* ================================================================
+   v13 — THE LONG ROAD (original, TLOU-inspired mechanics, no copied
+   names/assets): horses, stealth, listening, crafting, companion,
+   echolocator infected, spore zones + mask, overgrown ruins,
+   quiet guitar moment at the campfire.
+   ================================================================ */
+const V13={built:false,horses:[],mounted:null,stamina:100,crouch:false,listening:false,
+  grass:[],spores:[],companion:null,inv:{cloth:2,alcohol:2,medkit:1,molotov:1},
+  echoT:14,guitarT:0,noiseT:0,btns:null,listenRings:[],sporeFx:null,maskOn:false};
+function stealthHidden13(){
+  if(!V13.crouch||!P||V13.mounted)return false;
+  if(Math.hypot(P.vx,P.vy)>150)return false;
+  return V13.grass.some(g=>dist2(P.x,P.y,g.x,g.y)<g.r*g.r);
+}
+function mat13(c,r){return new THREE.MeshStandardMaterial({color:c,roughness:r===undefined?0.9:r,metalness:0.02})}
+function box13(parent,w,h,d,x,y,z,c,rz,rx){
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat13(c));
+  m.position.set(x,y,z);if(rz)m.rotation.z=rz;if(rx)m.rotation.x=rx;
+  m.castShadow=false;m.receiveShadow=true;parent.add(m);return m;
+}
+function buildHorse13(x,y,rot,coat){
+  const g=new THREE.Group();g.position.set(x,0,y);g.rotation.y=rot;
+  const body=box13(g,150,62,52,0,108,0,coat);body.geometry.translate(0,0,0);
+  box13(g,58,44,44,58,112,0,coat);                       /* chest */
+  const neck=box13(g,66,26,30,92,142,0,coat,-0.7);       /* neck */
+  box13(g,58,24,26,128,168,0,coat,0.25);                 /* head */
+  box13(g,26,18,20,152,158,0,coat);                      /* muzzle */
+  box13(g,8,20,6,112,190,10,coat);box13(g,8,20,6,112,190,-10,coat); /* ears */
+  box13(g,70,10,8,78,168,0,0x241a12,-0.7);               /* mane */
+  box13(g,52,12,56,-2,144,0,0x5a3a22);                   /* saddle */
+  box13(g,40,8,44,-2,152,0,0x7a4a28);
+  const tail=box13(g,52,12,10,-88,112,0,0x241a12,0.8);
+  const legs=[];
+  for(const[lx,lz]of[[52,18],[52,-18],[-56,18],[-56,-18]]){
+    const leg=new THREE.Group();leg.position.set(lx,86,lz);g.add(leg);
+    box13(leg,15,86,15,0,-43,0,coat);box13(leg,17,12,17,2,-86,0,0x2a2018);
+    legs.push(leg);
+  }
+  const blob=makeBlob(86);blob.position.y=3;g.add(blob);
+  worldGroup.add(g);
+  const h={x,y,rot,grp:g,legs,tail,phase:rand(0,TAU),name:pick(['ASH','JUNIPER','COPPER','WILLOW'])};
+  V13.horses.push(h);return h;
+}
+function buildOvergrowth13(){
+  const grp=new THREE.Group();worldGroup.add(grp);
+  const vineM=mat13(0x3d6b2e),leafM=mat13(0x4d7d34),mossM=mat13(0x55703a);
+  const rnd=mulberry(1313);
+  /* ivy + moss on POI ruins and camp structures */
+  const spots=[];
+  for(const poi of POIS11)spots.push([poi.x,poi.y,190]);
+  spots.push([-330,-260,150],[360,-300,150],[-90,430,140],[0,0,260]);
+  const ivyGeo=new THREE.ConeGeometry(16,54,5);
+  const ivy=new THREE.InstancedMesh(ivyGeo,leafM,420);
+  const dummy=new THREE.Object3D();let ii=0;
+  for(const[sx,sy,sr]of spots){
+    for(let i=0;i<34&&ii<420;i++){
+      const a=rnd()*TAU,r=sr*(0.45+rnd()*0.75);
+      dummy.position.set(sx+Math.cos(a)*r,26+rnd()*150,sy+Math.sin(a)*r);
+      dummy.rotation.set((rnd()-0.5)*0.9,rnd()*TAU,(rnd()-0.5)*0.9);
+      const s=0.7+rnd()*1.5;dummy.scale.set(s,s*(1+rnd()),s);
+      dummy.updateMatrix();ivy.setMatrixAt(ii++,dummy.matrix);
+    }
+    /* hanging vine strands */
+    for(let i=0;i<7;i++){
+      const a=rnd()*TAU,r=sr*(0.5+rnd()*0.5);
+      const v=new THREE.Mesh(new THREE.CylinderGeometry(2.2,3.4,90+rnd()*130,5),vineM);
+      v.position.set(sx+Math.cos(a)*r,120,sy+Math.sin(a)*r);grp.add(v);
+    }
+    /* moss carpet */
+    const moss=new THREE.Mesh(new THREE.CircleGeometry(sr*0.85,22),
+      new THREE.MeshStandardMaterial({color:0x46662f,roughness:1,transparent:true,opacity:0.35}));
+    moss.rotation.x=-Math.PI/2;moss.position.set(sx,4,sy);grp.add(moss);
+  }
+  ivy.count=ii;ivy.instanceMatrix.needsUpdate=true;grp.add(ivy);
+  /* tall grass stealth patches (visual + gameplay) */
+  const grassGeo=new THREE.ConeGeometry(9,118,5);
+  const grassMat=new THREE.MeshStandardMaterial({color:0x6d8f3a,roughness:1});
+  const patches=[[520,760],[-640,820],[900,300],[-980,240],[260,1250],[-420,1420],
+    [1250,980],[-1300,1050],[700,-620],[-760,-700],[150,620],[-210,560]];
+  let total=0;for(const p of patches)total+=90;
+  const gm=new THREE.InstancedMesh(grassGeo,grassMat,total);let gi=0;
+  for(const[px,py]of patches){
+    V13.grass.push({x:px,y:py,r:150});
+    for(let i=0;i<90;i++){
+      const a=rnd()*TAU,r=Math.sqrt(rnd())*150;
+      dummy.position.set(px+Math.cos(a)*r,52,py+Math.sin(a)*r);
+      dummy.rotation.set((rnd()-0.5)*0.35,rnd()*TAU,(rnd()-0.5)*0.35);
+      const s=0.8+rnd()*0.9;dummy.scale.set(s,s,s);
+      dummy.updateMatrix();gm.setMatrixAt(gi++,dummy.matrix);
+    }
+  }
+  gm.count=gi;gm.instanceMatrix.needsUpdate=true;grp.add(gm);
+  /* spore zones: drifting motes, mask required */
+  V13.spores=[{x:POIS11[3].x,y:POIS11[3].y,r:330},{x:-1050,y:1180,r:300},{x:1180,y:-420,r:280}];
+  const sporeMat=new THREE.MeshBasicMaterial({color:0xb8c46a,transparent:true,opacity:0.16,
+    blending:THREE.AdditiveBlending,depthWrite:false});
+  for(const s of V13.spores){
+    const dome=new THREE.Mesh(new THREE.SphereGeometry(s.r,20,12),sporeMat);
+    dome.scale.y=0.32;dome.position.set(s.x,26,s.y);grp.add(dome);s.dome=dome;
+    const pts=new THREE.BufferGeometry();const arr=new Float32Array(240*3);
+    for(let i=0;i<240;i++){const a=rnd()*TAU,r=Math.sqrt(rnd())*s.r;
+      arr[i*3]=s.x+Math.cos(a)*r;arr[i*3+1]=14+rnd()*130;arr[i*3+2]=s.y+Math.sin(a)*r}
+    pts.setAttribute('position',new THREE.BufferAttribute(arr,3));
+    const pm=new THREE.Points(pts,new THREE.PointsMaterial({color:0xd8e28a,size:5,
+      transparent:true,opacity:0.75,depthWrite:false}));
+    grp.add(pm);s.pts=pm;
+  }
+  /* listening rings pool */
+  for(let i=0;i<26;i++){
+    const ring=new THREE.Mesh(new THREE.RingGeometry(30,38,26),
+      new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:0,
+        side:THREE.DoubleSide,depthWrite:false}));
+    ring.rotation.x=-Math.PI/2;ring.position.y=8;ring.visible=false;
+    fxGroup.add(ring);V13.listenRings.push(ring);
+  }
+  /* god-ray cones through trees + warmer grade */
+  const rayMat=new THREE.MeshBasicMaterial({color:0xffe2b0,transparent:true,opacity:0.05,
+    blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+  for(let i=0;i<14;i++){
+    const a=rnd()*TAU,r=500+rnd()*1500;
+    const cone=new THREE.Mesh(new THREE.ConeGeometry(90+rnd()*90,760,10,1,true),rayMat);
+    cone.position.set(Math.cos(a)*r,330,Math.sin(a)*r);
+    cone.rotation.z=0.42;grp.add(cone);
+  }
+  if(hemi){hemi.intensity=1.02;hemi.color.setHex(0xa8c8b8)}
+  if(sun){sun.intensity=1.58;sun.color.setHex(0xffc078)}
+}
+function buildV13(){
+  if(V13.built||!worldGroup)return;V13.built=true;
+  buildHorse13(238,318,2.4,0x6b4a2e);
+  buildHorse13(322,392,2.9,0x3d2c20);
+  const farm=POIS11.find(p=>p.id==='farm');
+  if(farm)buildHorse13(farm.x+180,farm.y+120,0.8,0x8a6a44);
+  buildOvergrowth13();
+  /* companion survivor — follows, shoots, comments via toasts */
+  const rig=getRig('lis',{weapon:'rifle',blob:34});
+  V13.companion={x:120,y:180,vx:0,vy:0,rig,shootT:1,aimA:0,talkT:26};
+  rig.grp.position.set(120,0,180);
+  makeButtons13();
+}
+function makeButtons13(){
+  if(V13.btns)return;
+  const wrap=document.createElement('div');wrap.id='v13btns';
+  wrap.style.cssText='position:fixed;right:calc(10px + env(safe-area-inset-right));'+
+    'bottom:calc(158px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;z-index:7';
+  const mk=(id,label,title)=>{
+    const b=document.createElement('button');b.id=id;b.textContent=label;b.title=title;
+    b.style.cssText='pointer-events:auto;min-width:46px;height:34px;border-radius:12px;'+
+      'border:1px solid rgba(255,217,160,.4);background:rgba(8,18,16,.62);color:#ffe9c4;'+
+      'font:700 13px system-ui;backdrop-filter:blur(3px);padding:0 8px';
+    wrap.appendChild(b);return b;
+  };
+  const bHorse=mk('btnHorse13','🐎','Mount / dismount (E)');
+  const bCrouch=mk('btnCrouch13','🧎','Crouch / stealth (C)');
+  const bListen=mk('btnListen13','👂','Hold: listening sense (R)');
+  const bMed=mk('btnMed13','🩹 1','Craft/use medkit (H)');
+  const bMol=mk('btnMol13','🔥 1','Craft/throw molotov (G)');
+  document.body.appendChild(wrap);V13.btns=wrap;
+  bHorse.addEventListener('click',()=>toggleMount13());
+  bCrouch.addEventListener('click',()=>toggleCrouch13());
+  bMed.addEventListener('click',()=>medkit13());
+  bMol.addEventListener('click',()=>molotov13());
+  const on=e=>{e.preventDefault();V13.listening=true};
+  const off=()=>{V13.listening=false};
+  bListen.addEventListener('pointerdown',on);
+  bListen.addEventListener('pointerup',off);
+  bListen.addEventListener('pointerleave',off);
+  window.addEventListener('keydown',e=>{
+    if(G.mode!=='play')return;const k=e.key.toLowerCase();
+    if(k==='e')toggleMount13();
+    if(k==='c')toggleCrouch13();
+    if(k==='r')V13.listening=true;
+    if(k==='h')medkit13();
+    if(k==='g')molotov13();
+  });
+  window.addEventListener('keyup',e=>{if(e.key.toLowerCase()==='r')V13.listening=false});
+  refreshButtons13();
+}
+function refreshButtons13(){
+  if(!V13.btns)return;
+  const show=G.mode==='play';
+  V13.btns.style.display=show?'flex':'none';
+  $('btnMed13').textContent='🩹 '+V13.inv.medkit;
+  $('btnMol13').textContent='🔥 '+V13.inv.molotov;
+  $('btnHorse13').style.background=V13.mounted?'rgba(120,74,28,.85)':'rgba(8,18,16,.62)';
+  $('btnCrouch13').style.background=V13.crouch?'rgba(52,92,44,.85)':'rgba(8,18,16,.62)';
+}
+function nearestHorse13(){
+  let best=null,bd=1e12;
+  for(const h of V13.horses){const d=dist2(P.x,P.y,h.x,h.y);if(d<bd){bd=d;best=h}}
+  return bd<210*210?best:null;
+}
+function toggleMount13(){
+  if(G.mode!=='play'||!P||P.dead)return;
+  if(V13.mounted){
+    const h=V13.mounted;V13.mounted=null;
+    P.x=h.x+Math.cos(h.rot+Math.PI/2)*70;P.y=h.y-Math.sin(h.rot+Math.PI/2)*70;
+    P.rig.grp.position.set(P.x,0,P.y);
+    hint('🐎 '+h.name+' waits here',2.5);
+  }else{
+    const h=nearestHorse13();
+    if(!h){hint('🐎 No horse nearby — two wait by the camp tents',3);return}
+    V13.mounted=h;V13.crouch=false;
+    hint('🐎 Riding '+h.name+' — hold sprint to gallop',3);
+    AU.play('pickup',0.6);
+  }
+  refreshButtons13();
+}
+function toggleCrouch13(){
+  if(G.mode!=='play'||V13.mounted)return;
+  V13.crouch=!V13.crouch;
+  hint(V13.crouch?'🧎 Crouched — tall grass hides you':'🧍 Standing',2.5);
+  refreshButtons13();
+}
+function medkit13(){
+  if(G.mode!=='play'||!P||P.dead)return;
+  if(V13.inv.medkit<=0){
+    if(V13.inv.cloth>0&&V13.inv.alcohol>0){
+      V13.inv.cloth--;V13.inv.alcohol--;V13.inv.medkit++;
+      hint('🩹 Crafted a medkit (cloth + alcohol)',3);refreshButtons13();return;
+    }
+    hint('🩹 Need cloth + alcohol — scavenge landmarks',3);return;
+  }
+  if(P.hp>=P.maxhp){hint('🩹 Already at full health',2);return}
+  V13.inv.medkit--;P.hp=Math.min(P.maxhp,P.hp+P.maxhp*0.45);
+  burst(P.x,80,P.y,14,{color:[0x9fe08a,0xd8ffb0],speed:90,up:120,life:0.6,size:12,grav:-60});
+  AU.play('heal',0.7);hint('🩹 Patched up',2);refreshButtons13();
+}
+function molotov13(){
+  if(G.mode!=='play'||!P||P.dead)return;
+  if(V13.inv.molotov<=0){
+    if(V13.inv.cloth>0&&V13.inv.alcohol>0){
+      V13.inv.cloth--;V13.inv.alcohol--;V13.inv.molotov++;
+      hint('🔥 Crafted a molotov (cloth + alcohol)',3);refreshButtons13();return;
+    }
+    hint('🔥 Need cloth + alcohol — scavenge landmarks',3);return;
+  }
+  V13.inv.molotov--;
+  const foe=nearestZombie(P.x,P.y,720);
+  const a=foe?Math.atan2(foe.y-P.y,foe.x-P.x):P.facing;
+  const tx=P.x+Math.cos(a)*330,ty=P.y+Math.sin(a)*330;
+  ignitePool(tx,ty,{radius:170,dps:46,dur:5});
+  V13.noiseT=3;refreshButtons13();
+}
+function spawnEcho13(){
+  /* original infected: blind echolocator — hears noise, clicks to navigate */
+  const a=rand(0,TAU),r=rand(700,950);
+  const z=spawnZombie('stalker',{x:P.x+Math.cos(a)*r,y:P.y+Math.sin(a)*r});
+  if(!z)return;
+  z.echo13=true;z.spd*=0.82;z.dmg*=1.5;z.hp*=1.7;z.maxhp=z.hp;
+  setRigTint(z.rig,0x2a2410,[1.15,1.05,0.55]);
+  banner('👂 SOMETHING CLICKS IN THE DARK','IT HUNTS BY SOUND — CROUCH, STAY QUIET');
+}
+function updateV13(dt){
+  if(!V13.built)return;
+  refreshButtons13();
+  const playing=G.mode==='play'&&P&&!P.dead;
+  /* horses idle / gallop animation */
+  for(const h of V13.horses){
+    const mounted=V13.mounted===h;
+    const spd=mounted?Math.hypot(P.vx,P.vy):0;
+    h.phase+=dt*(mounted?2+spd*0.028:1.4);
+    const amp=mounted?clamp(spd/420,0,1)*0.75:0.05;
+    h.legs[0].rotation.z=Math.sin(h.phase)*amp;
+    h.legs[3].rotation.z=Math.sin(h.phase)*amp;
+    h.legs[1].rotation.z=Math.sin(h.phase+Math.PI)*amp;
+    h.legs[2].rotation.z=Math.sin(h.phase+Math.PI)*amp;
+    h.tail.rotation.y=Math.sin(G.time*1.7+h.phase)*0.4;
+    if(!mounted){
+      h.grp.position.y=Math.sin(G.time*1.3+h.phase)*1.6;
+      h.grp.rotation.y=h.rot+Math.sin(G.time*0.22+h.phase)*0.14;
+    }
+  }
+  if(!playing)return;
+  /* --- mounted travel: faster, stamina-gated gallop --- */
+  if(V13.mounted){
+    const h=V13.mounted,inp=inputVector();
+    const gallop=inp.sprint&&V13.stamina>1;
+    if(gallop)V13.stamina=Math.max(0,V13.stamina-dt*17);
+    else V13.stamina=Math.min(100,V13.stamina+dt*11);
+    if(inp.mag>0.1){
+      const extra=gallop?430:235;
+      P.x+=inp.x/(inp.mag||1)*extra*dt;
+      P.y+=inp.y/(inp.mag||1)*extra*dt;
+      collideWorld(P,P.r*0.82);collideFence8(P,P.r*0.82,true);
+      const rr=Math.hypot(P.x,P.y);
+      if(rr>ARENA_R){P.x*=ARENA_R/rr;P.y*=ARENA_R/rr}
+      h.rot=Math.atan2(-(inp.y),inp.x);
+      if(gallop&&Math.random()<dt*10)V13.noiseT=Math.max(V13.noiseT,0.6);
+    }
+    h.x=P.x;h.y=P.y;
+    h.grp.position.set(P.x,Math.abs(Math.sin(h.phase))*7,P.y);
+    h.grp.rotation.y=h.rot;
+    P.rig.grp.position.set(P.x,118,P.y);
+    if(Math.random()<dt*8)
+      spawnP(P.x+rand(-30,30),10,P.y+rand(-30,30),
+        {vy:rand(20,70),life:0.5,grav:160,color:0x9a8a6e,size:11,alpha:0.4});
+  }else{
+    V13.stamina=Math.min(100,V13.stamina+dt*14);
+    if(V13.crouch){
+      /* crouch = slower, quieter, lower profile */
+      P.x-=P.vx*dt*0.45;P.y-=P.vy*dt*0.45;
+      P.rig.grp.scale.y=0.76;
+      if(stealthHidden13()&&Math.random()<dt*3)
+        spawnP(P.x+rand(-24,24),60,P.y+rand(-24,24),
+          {vy:rand(10,40),life:0.7,grav:-30,color:0xa8c46a,size:9,alpha:0.5});
+    }else if(P.rig.grp.scale.y!==1)P.rig.grp.scale.y=1;
+  }
+  V13.noiseT=Math.max(0,V13.noiseT-dt);
+  if(Math.hypot(P.vx,P.vy)>290)V13.noiseT=Math.max(V13.noiseT,0.4);
+  /* --- companion follows + helps --- */
+  const c=V13.companion;
+  if(c){
+    const tx=P.x-Math.cos(P.facing)*120,ty=P.y-Math.sin(P.facing)*120;
+    const dx=tx-c.x,dy=ty-c.y,d=Math.hypot(dx,dy);
+    if(d>70){const sp=clamp(d*1.6,120,V13.mounted?620:360);
+      c.vx=dx/d*sp;c.vy=dy/d*sp;c.x+=c.vx*dt;c.y+=c.vy*dt;
+      collideFence8(c,26,true);}
+    else{c.vx*=0.8;c.vy*=0.8}
+    c.shootT-=dt;
+    const z=nearestZombie(c.x,c.y,640);
+    if(z){c.aimA=Math.atan2(z.y-c.y,z.x-c.x);
+      if(c.shootT<=0&&!stealthHidden13()){
+        c.shootT=0.85;triggerAtk(c.rig,'rifle',0.25);
+        AU.play('shot',0.4);muzzle(c.x,c.y,c.aimA);
+        fireProj('bullet',c.x,c.y,c.aimA,{spd:1250,dmg:16+2*diffWave(),kb:120,life:0.6,z:88});
+      }
+    }
+    c.rig.grp.position.set(c.x,0,c.y);
+    animateRig(c.rig,dt,{vx:c.vx,vy:c.vy,aimA:c.aimA,aiming:!!z,faceAim:d<=70},'human');
+    c.talkT-=dt;
+    if(c.talkT<=0){c.talkT=rand(38,70);
+      hint('💬 LIS: '+pick(['“Quiet road. I like quiet.”','“We get home before dark, right?”',
+        '“Horse suits you.”','“Smell that? Spores. Mask on.”','“One more run. Then we rest.”']),4)}
+  }
+  /* --- listening sense: see infected through walls --- */
+  let ri=0;
+  if(V13.listening){
+    for(const z of zombies){
+      if(z.dead||ri>=V13.listenRings.length)continue;
+      if(dist2(P.x,P.y,z.x,z.y)>950*950)continue;
+      const ring=V13.listenRings[ri++];
+      ring.visible=true;ring.position.x=z.x;ring.position.z=z.y;
+      const pulse=1+0.35*Math.sin(G.time*6+z.wob);
+      ring.scale.set(pulse,pulse,pulse);
+      ring.material.opacity=z.echo13?0.95:0.6;
+      ring.material.color.setHex(z.echo13?0xff6a4d:0xffd9a0);
+    }
+    if(Math.random()<dt*2)AU.play('pickup',0.18);
+  }
+  for(;ri<V13.listenRings.length;ri++)V13.listenRings[ri].visible=false;
+  /* --- echolocator spawns + sound hunting --- */
+  V13.echoT-=dt;
+  if(V13.echoT<=0){V13.echoT=rand(55,85);
+    if(G.runMode==='day'&&Math.hypot(P.x,P.y)>CAMP_R8+120)spawnEcho13();}
+  for(const z of zombies){
+    if(!z.echo13||z.dead)continue;
+    if(Math.random()<dt*0.8)AU.play('spit',0.35);
+    if(stealthHidden13()&&V13.noiseT<=0){
+      /* blind: loses a hidden, quiet hero and wanders */
+      z.x+=Math.sin(G.time*0.6+z.wob)*z.spd*0.4*dt;
+      z.y+=Math.cos(G.time*0.5+z.wob)*z.spd*0.4*dt;
+      z.rig.grp.position.set(z.x,0,z.y);
+    }else if(V13.noiseT>0){
+      z.spd=Math.min(z.spd*1.002,240);
+    }
+  }
+  /* --- spore zones: mask auto-on, slow drain without one --- */
+  let inSpores=false;
+  for(const s of V13.spores){
+    if(s.pts)s.pts.rotation.y+=dt*0.05;
+    if(dist2(P.x,P.y,s.x,s.y)<s.r*s.r)inSpores=true;
+  }
+  if(inSpores&&!V13.maskOn){V13.maskOn=true;hint('😷 Spores — mask on. Rich loot, bad air',3.5)}
+  if(!inSpores&&V13.maskOn){V13.maskOn=false;hint('😷 Clear air — mask off',2)}
+  if(inSpores){
+    if(Math.random()<dt*14)
+      spawnP(P.x+rand(-60,60),rand(40,150),P.y+rand(-60,60),
+        {vy:rand(-10,30),life:0.9,grav:-24,color:0xd8e28a,size:8,alpha:0.65});
+    /* mask filters most, not all: gentle pressure to not linger */
+    P.hp=Math.max(1,P.hp-dt*0.55);
+  }
+  /* --- quiet guitar moment by the campfire --- */
+  if(Math.hypot(P.x,P.y)<240&&Math.hypot(P.vx,P.vy)<40&&!V13.mounted){
+    V13.guitarT+=dt;
+    if(V13.guitarT>4&&V13.guitarT<4.2){
+      hint('🎸 A quiet song by the fire. The city breathes.',5);
+      if(P.hp<P.maxhp)P.hp=Math.min(P.maxhp,P.hp+6);
+    }
+    if(V13.guitarT>4&&Math.random()<dt*2.2){
+      AU.play('pickup',0.22);
+      spawnP(P.x+rand(-30,30),90,P.y+rand(-30,30),
+        {vy:rand(26,60),life:1.1,grav:-40,color:0xffd9a0,size:9,alpha:0.7});
+    }
+  }else V13.guitarT=0;
+  /* crafting scraps trickle from scavenging */
+  if(Math.random()<dt*0.012){
+    const k=Math.random()<0.5?'cloth':'alcohol';V13.inv[k]++;
+    hint((k==='cloth'?'🧵 Found cloth':'🍾 Found alcohol')+' — craft with 🩹/🔥',2.5);
+  }
+}
+function resetV13(){
+  V13.mounted=null;V13.crouch=false;V13.listening=false;V13.stamina=100;
+  V13.inv={cloth:2,alcohol:2,medkit:1,molotov:1};V13.echoT=rand(40,70);
+  if(P&&P.rig)P.rig.grp.scale.y=1;
+  refreshButtons13();
+}
 
 </script>
 </body>
