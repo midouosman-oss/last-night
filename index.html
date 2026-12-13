@@ -287,7 +287,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .tutRow{display:flex;gap:12px;text-align:left;padding:11px 4px;border-top:1px solid rgba(255,255,255,.09);font-size:14px;line-height:1.5}
 .tutRow b{color:#ffb02e}.tutNum{flex:0 0 30px;height:30px;border-radius:50%;background:#ffb02e;color:#2a1500;display:flex;align-items:center;justify-content:center;font-weight:900}
 #victoryStars{font-size:46px;letter-spacing:.18em;color:#ffb02e;text-shadow:0 0 30px rgba(255,176,46,.6)}
-@media(max-width:560px){#minimap{width:84px;height:84px;top:calc(150px + env(safe-area-inset-top))}#objPanel{top:calc(104px + env(safe-area-inset-top));width:58vw}.buildGrid{grid-template-columns:1fr}.heroGrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){#minimap{width:84px;height:84px;top:calc(150px + env(safe-area-inset-top))}#objPanel{top:calc(148px + env(safe-area-inset-top));width:56vw}.buildGrid{grid-template-columns:1fr}.heroGrid{grid-template-columns:1fr 1fr}}
 
 .tabRow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}
 .tabBtn{padding:9px 13px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);font-weight:900;font-size:12px;letter-spacing:.1em}
@@ -438,14 +438,15 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 
 <div id="title" class="screen"><div id="topBar"><span class="resPill" id="topCores">◆ 0</span><span class="resPill" id="topScrap">⚙ 0 SCRAP</span><span class="resPill" id="topProg">CH 1 · NIGHT 1</span></div>
   <div id="logoWrap">
-    <div id="badge">★ V9.0 — THE CITY ★</div>
+    <div id="badge">★ V10.0 — THE MAINLAND ★</div>
     <div id="logo">LAST <span>NIGHT</span></div>
-    <div id="tagline">BUILD A CITY · EARN LEADERSHIP</div><div id="ch4line">👑 SURVIVOR → ELDER → MAYOR → GOVERNOR → LEADER</div>
+    <div id="tagline">THE CITY LIVES · YOU FEED IT</div><div id="ch4line">👑 SURVIVOR → ELDER → MAYOR → GOVERNOR → LEADER</div>
   </div>
   <div id="titlePanel">
     <div id="bestLine"></div>
     <button id="playBtn" class="bigBtn" disabled>LOADING…</button>
     <div class="menuGrid">
+      <button id="campaignBtn" class="modeBtn">🌙 CAMPAIGN<small>20 nights · story objectives</small></button>
       <button id="cityBtn" class="modeBtn" style="grid-column:1/-1;border-color:rgba(255,190,100,.85);background:linear-gradient(180deg,rgba(74,48,14,.92),rgba(24,34,28,.92))">🏙 THE CITY<small>Districts · council · laws · caravans · rival settlements</small></button>
       <button id="endlessBtn" class="modeBtn">☠ ENDLESS<small>Survive as long as you can</small></button>
       <button id="shopBtn" class="modeBtn">⬆ UPGRADES<small>Spend cores · achievements</small></button>
@@ -455,7 +456,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       <button id="howBtn" class="modeBtn">? HOW TO PLAY<small>Tutorial &amp; objectives</small></button>
     </div>
     <div class="rowBtns"><button id="soundBtnT" class="ghostBtn">SOUND ON</button></div>
-    <div id="howto">Grow Emberfall from camp to city: house citizens, hold council, pass laws,<br>trade by caravan, face rival settlements — and lead them all.</div>
+    <div id="howto">Press PLAY: you wake inside a living city. Exit the south gate, gather on the mainland,<br>fight the infected on the road, and bring it all home before dark.</div>
   </div>
 </div>
 
@@ -510,7 +511,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 <div class="tutRow"><span class="tutNum">3</span><span>Every night has an <b>objective</b> in the top-left panel. Follow the gold marker on the minimap.</span></div>
 <div class="tutRow"><span class="tutNum">4</span><span><b>Defend:</b> zombies attack the campfire. <b>Escort:</b> stay near the survivor and lead them to the ring. <b>Collect:</b> grab gold core shards in the zones.</span></div>
 <div class="tutRow"><span class="tutNum">5</span><span>By day, spend <b>scrap</b> on camp buildings. New zones, weapons, survivors and bosses unlock as chapters fall.</span></div>
-<div class="tutRow"><span class="tutNum">6</span><span><b>The City:</b> build residential / market / industrial / civic districts, feed and house citizens, hold council, pass laws, send caravans, deal with rivals — rise from <b>Survivor to Leader</b>. End the day in council to grow the city; the night still tests it.</span></div>
+<div class="tutRow"><span class="tutNum">6</span><span><b>PLAY = instant:</b> you start inside the built, populated city. Walk out the south gate, gather wood / food / medicine / scrap at the glowing nodes, kill infected on the road, return through the gate to deposit — the city grows every day you come home loaded.</span></div>
+<div class="tutRow"><span class="tutNum">7</span><span><b>The City:</b> build residential / market / industrial / civic districts, feed and house citizens, hold council, pass laws, send caravans, deal with rivals — rise from <b>Survivor to Leader</b>. End the day in council to grow the city; the night still tests it.</span></div>
 <div class="closeRow"><button id="howClose" class="ghostBtn">GOT IT</button></div></div></div>
 
 <div id="victoryScreen" class="screen dim hidden">
@@ -5302,16 +5304,16 @@ const CITY_RANKS9=[
  {name:'Governor',icon:'🦁',prestige:280,pop:45,desc:'Rival settlements send envoys, not raiders.'},
  {name:'Leader',icon:'👑',prestige:550,pop:75,desc:'A city stands because you led it here.'}];
 const DISTRICTS9=[
- {id:'residential',name:'🏠 Residential',x:-650,y:130,col:0xb06a35,
+ {id:'residential',name:'🏠 Residential',x:-255,y:-55,col:0xb06a35,
   desc:l=>'Homes for citizens. Housing for '+(10+l*16)+' · population can grow to '+(14+l*18)+'.',
   costs:[{scrap:35,wood:25},{scrap:80,wood:60,metal:15},{scrap:160,wood:120,metal:45}]},
- {id:'market',name:'🧺 Market',x:575,y:575,col:0xd8a02e,
+ {id:'market',name:'🧺 Market',x:255,y:185,col:0xd8a02e,
   desc:l=>'Stalls by the causeway. Trade prices +'+(l*12)+'%, caravans return +'+(l*25)+'%, daily tax in scrap.',
   costs:[{scrap:40,wood:20,food:10},{scrap:90,wood:45,metal:20},{scrap:180,wood:90,metal:55,food:30}]},
- {id:'industrial',name:'🏭 Industrial',x:690,y:-300,col:0x7a4a2e,
+ {id:'industrial',name:'🏭 Industrial',x:265,y:-215,col:0x7a4a2e,
   desc:l=>'Workshops & forge-yard. +'+(l*5)+' metal and +'+(l*4)+' ammo each dawn, city power +'+(l*10)+'.',
   costs:[{scrap:45,metal:25,wood:15},{scrap:100,metal:60,wood:35},{scrap:200,metal:130,wood:70,ammo:30}]},
- {id:'civic',name:'🏛 Civic',x:0,y:-660,col:0x9ab8c8,
+ {id:'civic',name:'🏛 Civic',x:-45,y:-305,col:0x9ab8c8,
   desc:l=>'Town hall & council circle. +'+(l*6)+' prestige and +'+(l*4)+' influence each dawn, happiness +'+(l*5)+'.',
   costs:[{scrap:50,wood:30,metal:15},{scrap:110,wood:65,metal:40},{scrap:220,wood:130,metal:90,meds:25}]}];
 const LAWS9=[
@@ -5363,6 +5365,22 @@ function initCity9(){
   return C;
 }
 initCity9();
+function seedCity10(){
+  const C=initCity9(),S=initSettle6();
+  const fresh=DISTRICTS9.every(d=>!C.districts[d.id])&&C.pop<=10&&!C.seeded10;
+  if(fresh){
+    C.districts={residential:2,market:1,industrial:1,civic:1};
+    C.pop=Math.max(C.pop,24);C.prestige=Math.max(C.prestige,45);C.influence=Math.max(C.influence,25);
+    S.res.food=Math.max(S.res.food,60);S.res.water=Math.max(S.res.water,50);
+    S.res.wood=Math.max(S.res.wood,50);S.res.metal=Math.max(S.res.metal,30);
+    S.res.meds=Math.max(S.res.meds,14);S.res.ammo=Math.max(S.res.ammo,36);
+    META.camp5.scrap=Math.max(META.camp5.scrap,80);
+    C.seeded10=1;
+    cityLog9('🏙 '+C.name+' already stands: homes, market, workshops, council circle — and people who need feeding.');
+    saveMeta();
+  }
+  return C;
+}
 function cityLog9(msg){const C=initCity9();C.log.unshift(msg);C.log=C.log.slice(0,9)}
 function districtLvl9(id){return initCity9().districts[id]||0}
 function cityHousing9(){return 10+districtLvl9('residential')*16+((META.settle6&&META.settle6.build.homes)||0)*6}
@@ -5698,7 +5716,7 @@ function citizen9(parent,x,y,col){
   const head=new THREE.Mesh(sphGeo(13,9),lamb(0xd8a878));head.position.y=72;g.add(head);
   const hat=new THREE.Mesh(new THREE.ConeGeometry(17,16,8),lamb(0x5e4630));hat.position.y=86;g.add(hat);
   g.position.set(x,0,y);parent.add(g);
-  CITY_VIS9.citizens.push({g,ph:rand(0,TAU),x,y});
+  CITY_VIS9.citizens.push({g,ph:rand(0,TAU),x,y,tx:x,ty:y,wait:rand(0,3),spd:rand(34,58)});
   return g;
 }
 function flag9(parent,x,y,h,col){
@@ -5740,32 +5758,32 @@ function buildCity9(parent){
   /* ---- district plots ---- */
   for(const d of DISTRICTS9){
     const lvl=C.districts[d.id];
-    const plot=new THREE.Mesh(new THREE.CircleGeometry(215+lvl*28,30),
+    const plot=new THREE.Mesh(new THREE.CircleGeometry(148+lvl*16,30),
       lamb(lvl?0x4a5540:0x3d4a3a));
     plot.rotation.x=-Math.PI/2;plot.position.set(d.x,2.5,d.y);parent.add(plot);
     const sign=new THREE.Mesh(boxGeo(10,92,10),lamb(0x453222));
-    sign.position.set(d.x,46,d.y+196);parent.add(sign);
+    sign.position.set(d.x,46,d.y+138);parent.add(sign);
     const board=new THREE.Mesh(boxGeo(96,42,7),lamb(d.col));
-    board.position.set(d.x,104,d.y+196);parent.add(board);
+    board.position.set(d.x,104,d.y+138);parent.add(board);
     if(d.id==='residential'){
-      const spots=[[-90,-70,0.4],[80,-80,-0.3],[-105,55,1.2],[95,60,-1.1],[0,-140,0],[-30,130,2.8],[130,-10,-1.6],[-150,-15,1.7]];
+      const spots=[[-62,-48,0.4],[58,-55,-0.3],[-72,42,1.2],[66,46,-1.1],[0,-98,0],[-20,92,2.8],[92,-8,-1.6],[-104,-10,1.7]];
       const n=1+lvl*2+(lvl>=3?1:0);
       for(let i=0;i<Math.min(n,spots.length);i++)
-        house9(parent,d.x+spots[i][0],d.y+spots[i][1],spots[i][2],0.92+lvl*0.07,
+        house9(parent,d.x+spots[i][0],d.y+spots[i][1],spots[i][2],0.72+lvl*0.06,
           pick([0x9a7a54,0x8a6a4a,0xa8845e,0x7d6850]));
       if(lvl>=2)flag9(parent,d.x,d.y,190,0xffb02e);
     }else if(d.id==='market'){
-      const spots=[[-95,-60,0.3],[85,-70,-0.4],[-90,70,2.7],[90,75,-2.8],[0,-130,0],[0,135,3.1]];
+      const spots=[[-66,-42,0.3],[60,-50,-0.4],[-62,50,2.7],[64,54,-2.8],[0,-92,0],[0,96,3.1]];
       const n=1+lvl*2;
       for(let i=0;i<Math.min(n,spots.length);i++)
         stall9(parent,d.x+spots[i][0],d.y+spots[i][1],spots[i][2],
           pick([0xd84a3a,0x2e8a7a,0xd8a02e,0x7a4a9a]));
-      cart9(parent,d.x-150,d.y+130,0.7);
-      if(lvl>=1)flag9(parent,d.x,d.y-150,210,0xd8a02e);
+      cart9(parent,d.x-104,d.y+92,0.7);
+      if(lvl>=1)flag9(parent,d.x,d.y-108,210,0xd8a02e);
     }else if(d.id==='industrial'){
       const n=1+lvl;
       for(let i=0;i<n;i++){
-        const sx=d.x-110+i*115,sy=d.y+(i%2?55:-55);
+        const sx=d.x-78+i*82,sy=d.y+(i%2?40:-40);
         const shed=new THREE.Mesh(boxGeo(128,86,104),lamb(0x6e5a4a));
         shed.position.set(sx,43,sy);parent.add(shed);
         const roof=new THREE.Mesh(boxGeo(140,12,116),lamb(0x4a3a30));
@@ -5778,14 +5796,14 @@ function buildCity9(parent){
       }
       for(let i=0;i<2+lvl*2;i++){
         const cr=new THREE.Mesh(boxGeo(46,42,46),lamb(0x8a6a3e));
-        cr.position.set(d.x+rand(-150,150),21,d.y+rand(95,150));cr.rotation.y=rand(0,3);parent.add(cr);
+        cr.position.set(d.x+rand(-104,104),21,d.y+rand(66,104));cr.rotation.y=rand(0,3);parent.add(cr);
       }
     }else if(d.id==='civic'){
       /* council circle always; town hall grows with level */
       for(let i=0;i<9;i++){
         const a=i/9*TAU;
         const stone=new THREE.Mesh(new THREE.DodecahedronGeometry(24,0),lamb(0x7a7e76));
-        stone.position.set(d.x+Math.cos(a)*118,20,d.y+150+Math.sin(a)*118);
+        stone.position.set(d.x+Math.cos(a)*82,20,d.y+104+Math.sin(a)*82);
         stone.scale.y=0.75;parent.add(stone);
       }
       if(lvl>=1){
@@ -5804,15 +5822,15 @@ function buildCity9(parent){
           const troof=new THREE.Mesh(new THREE.ConeGeometry(48,52,4),lamb(0x6b3a26));
           troof.position.set(0,292,-40);troof.rotation.y=Math.PI/4;hall.add(troof);
         }
-        hall.position.set(d.x,0,d.y-40);parent.add(hall);
-        flag9(parent,d.x-150,d.y+70,250,0x37e8c8);
-        flag9(parent,d.x+150,d.y+70,250,0xf08a12);
+        hall.scale.setScalar(0.72);hall.position.set(d.x,0,d.y-28);parent.add(hall);
+        flag9(parent,d.x-106,d.y+50,250,0x37e8c8);
+        flag9(parent,d.x+106,d.y+50,250,0xf08a12);
       }
       if(lvl>=3){
         const statue=new THREE.Mesh(cylGeo(16,26,150,9),lamb(0x9aa2a8));
-        statue.position.set(d.x,95,d.y+150);parent.add(statue);
+        statue.position.set(d.x,95,d.y+104);parent.add(statue);
         const orb=new THREE.Mesh(sphGeo(26,12),new THREE.MeshBasicMaterial({color:0xffc44d}));
-        orb.position.set(d.x,196,d.y+150);parent.add(orb);
+        orb.position.set(d.x,196,d.y+104);parent.add(orb);
       }
     }
   }
@@ -5821,7 +5839,7 @@ function buildCity9(parent){
   const nCit=clamp(Math.round(C.pop*0.7),5,14);
   for(let i=0;i<nCit;i++){
     const d=DISTRICTS9[i%DISTRICTS9.length];
-    citizen9(parent,d.x+rand(-150,150),d.y+rand(-130,160),pick(cols));
+    citizen9(parent,d.x+rand(-104,104),d.y+rand(-92,112),pick(cols));
   }
   /* caravan on the causeway */
   if(C.caravan.active){
@@ -5840,8 +5858,18 @@ function updateCityAmbient9(dt){
   for(const f of CITY_VIS9.flags){f.rotation.y=Math.sin(t*2.2+f.position.x*0.02)*0.35;
     f.scale.x=1+Math.sin(t*3.1+f.position.z*0.03)*0.08}
   for(const c of CITY_VIS9.citizens){
-    c.g.position.y=Math.abs(Math.sin(t*2.4+c.ph))*5;
-    c.g.rotation.y=Math.sin(t*0.35+c.ph)*0.9;
+    /* citizens walk between home / market / council / workshops */
+    if(c.wait>0){c.wait-=dt;c.g.position.y=Math.abs(Math.sin(t*2.4+c.ph))*3;
+      c.g.rotation.y+=Math.sin(t*0.5+c.ph)*dt*0.6}
+    else{
+      const dx=c.tx-c.x,dy=c.ty-c.y,d=Math.hypot(dx,dy);
+      if(d<14){const dd=pick(DISTRICTS9);c.tx=dd.x+rand(-104,104);c.ty=dd.y+rand(-86,108);
+        if(Math.hypot(c.tx,c.ty)>CAMP_R8-60){c.tx*=0.55;c.ty*=0.55}
+        c.wait=rand(1.5,5)}
+      else{c.x+=dx/d*c.spd*dt;c.y+=dy/d*c.spd*dt;
+        c.g.position.set(c.x,Math.abs(Math.sin(t*7+c.ph))*6,c.y);
+        c.g.rotation.y=Math.atan2(dx,dy)}
+    }
   }
   if(CITY_VIS9.caravan){
     const z=620+((t*26)%560);
@@ -6121,6 +6149,164 @@ function finishHunt9(full){
   quitToTitle();
   renderCity9('council');
 }
+
+/* ================================================================
+   v10 — INSTANT PLAY / THE MAINLAND
+   PLAY drops you INSIDE the already-built, populated city.
+   No prep menus. Walk out the south gate, gather resources on
+   the mainland, infected meet you on the road, come home
+   through the gate and deposit — the city grows. Day loop.
+   ================================================================ */
+const NODES10=[
+ {id:'wood',icon:'🪵',name:'Timber pile',col:0x8a6a3e,amt:[14,22]},
+ {id:'food',icon:'🍞',name:'Food cache',col:0xd8a02e,amt:[12,20]},
+ {id:'meds',icon:'💊',name:'Medicine crate',col:0xe8e2d2,amt:[5,9]},
+ {id:'scrap',icon:'⚙',name:'Scrap wreck',col:0x9aa2a8,amt:[16,26]},
+ {id:'metal',icon:'🔩',name:'Metal salvage',col:0xb8c4cc,amt:[8,14]},
+ {id:'ammo',icon:'🔫',name:'Ammo box',col:0x5d7263,amt:[8,14]}];
+let nodeMeshes10=[];
+function nodeVisual10(nd){
+  const g=new THREE.Group();
+  const base=new THREE.Mesh(boxGeo(86,40,64),lamb(nd.def.col));base.position.y=20;g.add(base);
+  const top=new THREE.Mesh(boxGeo(64,30,48),lamb(0x6e5a42));top.position.y=54;top.rotation.y=0.4;g.add(top);
+  if(nd.def.id==='wood')for(let i=0;i<4;i++){const log=new THREE.Mesh(cylGeo(11,11,96,7),lamb(0x7a5c38));
+    log.rotation.z=Math.PI/2;log.position.set(0,16+i*17,-24+i*15);g.add(log)}
+  if(nd.def.id==='meds'){const cross=new THREE.Mesh(boxGeo(34,12,4),new THREE.MeshBasicMaterial({color:0xd8342a}));
+    cross.position.set(0,44,34);g.add(cross);
+    const cross2=new THREE.Mesh(boxGeo(12,34,4),new THREE.MeshBasicMaterial({color:0xd8342a}));
+    cross2.position.set(0,44,34);g.add(cross2)}
+  const beam=new THREE.Mesh(cylGeo(7,16,340,8,1),
+    new THREE.MeshBasicMaterial({color:0xffd23e,transparent:true,opacity:0.34}));
+  beam.position.y=190;g.add(beam);nd.beam=beam;
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(66,5,8,28),
+    new THREE.MeshBasicMaterial({color:0xffd23e}));
+  ring.rotation.x=Math.PI/2;ring.position.y=7;g.add(ring);nd.ring=ring;
+  g.position.set(nd.x,0,nd.y);fxGroup.add(g);nd.mesh=g;nodeMeshes10.push(g);
+}
+function spawnNodes10(){
+  for(const m of nodeMeshes10)fxGroup.remove(m);
+  nodeMeshes10=[];
+  const D=G.day10;D.nodes=[];
+  const spots=[[0,640],[-240,820],[260,900],[-430,1080],[440,1160],[-170,1260],[180,1330],
+    [-560,760],[580,840],[-620,1240],[630,1300],[0,1480]];
+  spots.forEach((s,i)=>{
+    const def=NODES10[i%NODES10.length];
+    const nd={def,x:s[0]+rand(-60,60),y:s[1]+rand(-50,50),got:false,
+      amt:randi(def.amt[0],def.amt[1])};
+    D.nodes.push(nd);nodeVisual10(nd);
+  });
+}
+function bagTotal10(){const D=G.day10;if(!D)return 0;
+  return Object.values(D.bag).reduce((a,v)=>a+v,0)}
+function setupDay10(){
+  seedCity10();
+  G.day10={phase:'exit',bag:{},nodes:[],quota:55,timer:270,spawnT:6,ambushT:0,
+    alphaSpawned:false,dark:false,day:(META.settle6?META.settle6.day:1),deposits:0};
+  G.wave=1;G.waveState='active';G.spawnQueue=[];
+  P.weapons={axe:2,bow:2};P.timers={};
+  spawnNodes10();
+  banner('☀ DAY '+G.day10.day+' — '+initCity9().name,'THE CITY IS AWAKE · GO OUT THE SOUTH GATE');
+  AU.play('horn');
+}
+function nearestNode10(){
+  const D=G.day10;if(!D)return null;let best=null,bd=1e18;
+  for(const nd of D.nodes){if(nd.got)continue;
+    const d=dist2(P.x,P.y,nd.x,nd.y);if(d<bd){bd=d;best=nd}}
+  return best;
+}
+function collectNode10(nd){
+  const D=G.day10;nd.got=true;fxGroup.remove(nd.mesh);
+  D.bag[nd.def.id]=(D.bag[nd.def.id]||0)+nd.amt;
+  AU.play('chest');
+  burst(nd.x,70,nd.y,26,{color:[0xffd23e,nd.def.col],speed:240,up:300,life:0.8,size:12,grav:420});
+  banner(nd.def.icon+' +'+nd.amt+' '+nd.def.id.toUpperCase(),
+    'BAG '+bagTotal10()+' / '+D.quota+(bagTotal10()>=D.quota?' · COME HOME':''));
+  /* the mainland answers: infected heard you */
+  const pack=bagTotal10()>=D.quota?3:2;
+  for(let i=0;i<pack;i++){
+    const a=rand(0,TAU);
+    spawnZombie(Math.random()<0.55?'runner':'shambler',
+      {x:nd.x+Math.cos(a)*rand(300,430),y:nd.y+Math.sin(a)*rand(300,430)});
+  }
+  if(bagTotal10()>=D.quota&&D.phase==='gather'){
+    D.phase='return';
+    hint('🎒 <b>Bag full.</b> Run home through the <b>south gate</b> — deposit and the city grows.',7);
+    if(!D.alphaSpawned&&Math.random()<0.4){
+      D.alphaSpawned=true;
+      spawnZombie('alpha',{alpha:true,x:P.x+rand(-160,160),y:P.y+520});
+      banner('☠ THE ALPHA SMELLS YOU','RUN OR FIGHT');
+      AU.play('roar');G.shake=Math.max(G.shake,12);
+    }
+  }
+  updateHUD();
+}
+function depositDay10(){
+  const D=G.day10,S=initSettle6(),C=initCity9();
+  const total=bagTotal10();if(total<=0)return;
+  const parts=[];
+  for(const[k,v]of Object.entries(D.bag)){
+    if(k==='scrap')META.camp5.scrap+=v;else S.res[k]=(S.res[k]||0)+v;
+    parts.push('+'+v+' '+k);
+  }
+  D.bag={};D.deposits++;
+  const prestige=Math.round(6+total*0.22);
+  gainPrestige9(prestige);C.influence+=5;
+  C.buffHappy=8;C.buffUntilDay=S.day+2;
+  let grew='';
+  if(C.pop<cityPopCap9()&&S.res.food>20){C.pop++;grew=' · 👥 +1 citizen ('+C.pop+')'}
+  cityLog9('🎒 You come home through the gate loaded: '+parts.join(', ')+'. The city eats tonight.');
+  P.hp=Math.min(P.maxhp,P.hp+Math.round(P.maxhp*0.45));
+  AU.play('waveclear');setTimeout(()=>AU.play('chest'),280);
+  banner('🏙 THE CITY GROWS',parts.join(' · ')+grew);
+  bankCores();
+  dawnTick6(); /* a new day: citizens eat, work, arrive */
+  saveMeta();rebuildCampVisuals();
+  /* next day starts immediately — you are already home */
+  D.phase='exit';D.timer=270;D.dark=false;D.alphaSpawned=false;
+  D.day=META.settle6.day;D.quota=55+Math.min(45,D.deposits*7);
+  spawnNodes10();
+  hint('☀ <b>Day '+D.day+'.</b> The gate is open. Gather <b>'+D.quota+'</b> and come home before dark.',7);
+  updateHUD();
+}
+function updateDay10(dt){
+  const D=G.day10;if(!D||G.mode!=='play')return;
+  D.timer-=dt;
+  const inside=Math.hypot(P.x,P.y)<CAMP_R8-40;
+  if(D.phase==='exit'&&Math.hypot(P.x,P.y)>CAMP_R8+30){
+    D.phase='gather';
+    banner('🌲 THE MAINLAND','GATHER '+D.quota+' · WATCH THE ROAD');
+    hint('🎒 Walk to the <b>gold beams</b> to gather. Infected hunt the road — weapons fire on their own.',7);
+  }
+  if(D.timer<=0&&!D.dark){
+    D.dark=true;D.phase='return';
+    banner('🌒 DARK IS FALLING','GET HOME THROUGH THE GATE');
+    AU.play('roar',0.7);
+    for(let i=0;i<5;i++)spawnZombie(pick(['runner','shambler','runner']),
+      {x:P.x+rand(-520,520),y:P.y+rand(320,620)});
+  }
+  /* road encounters while outside */
+  if(!inside){
+    D.spawnT-=dt;
+    if(D.spawnT<=0&&aliveZombies()<8){
+      D.spawnT=D.dark?rand(3.5,6):rand(7,12);
+      const n=D.dark?3:randi(1,2);
+      for(let i=0;i<n;i++){
+        const a=rand(0,TAU);
+        spawnZombie(Math.random()<0.5?'runner':'shambler',
+          {x:P.x+Math.cos(a)*rand(560,760),y:P.y+Math.sin(a)*rand(560,760)});
+      }
+    }
+  }
+  for(const nd of D.nodes){
+    if(nd.got)continue;
+    if(nd.beam)nd.beam.material.opacity=0.26+0.14*Math.sin(G.time*3.4+nd.x);
+    if(nd.ring){nd.ring.rotation.z+=dt*1.4;const s=1+0.08*Math.sin(G.time*3.4+nd.x);nd.ring.scale.set(s,s,1)}
+    if(!inside&&dist2(P.x,P.y,nd.x,nd.y)<86*86)collectNode10(nd);
+  }
+  if(inside&&bagTotal10()>0&&(D.phase==='return'||bagTotal10()>=D.quota))depositDay10();
+  G.mapT-=dt;if(G.mapT<=0){G.mapT=0.12;drawMinimap()}
+}
+
 /* random night events (banner + real effect, rotating) */
 function rollNightEvent9(){
   const C=initCity9();
@@ -7014,15 +7200,27 @@ function updateHUD(){
   const hpC=clamp(P.hp,0,P.maxhp);
   $('hpFill').style.width=(hpC/P.maxhp*100)+'%';
   $('hpText').textContent=Math.ceil(hpC)+' / '+P.maxhp;
-  const camp=G.runMode==='campaign',expd=G.runMode==='expedition'&&G.exped;
-  $('waveText').textContent=G.runMode==='hunt'?'🏹 THE FIRST HUNT':
+  const camp=G.runMode==='campaign',expd=G.runMode==='expedition'&&G.exped,day=G.runMode==='day'&&G.day10;
+  $('waveText').textContent=day?'☀ DAY '+G.day10.day+' · '+initCity9().name:G.runMode==='hunt'?'🏹 THE FIRST HUNT':
     camp?'NIGHT '+G.cNight+' · WAVE '+Math.max(1,G.wave):
     expd?'🗺 '+G.exped.name.replace(/^[^A-Za-z]+/,'').toUpperCase():'WAVE '+Math.max(1,G.wave);
   const left=aliveZombies()+G.spawnQueue.length;
   $('subText').textContent=fmtTime(G.time)+' · '+(G.waveState==='breather'
     ?'NEXT WAVE IN '+Math.ceil(G.waveTimer):left+' LEFT');
   const op=$('objPanel');
-  if(G.runMode==='hunt'&&G.hunt){
+  if(day){
+    op.classList.remove('hidden');$('minimap').classList.remove('hidden');
+    const D=G.day10,inside=Math.hypot(P.x,P.y)<CAMP_R8-40;
+    $('objTitle').textContent='🎒 GATHER & COME HOME';
+    $('objText').textContent=D.phase==='exit'?'Exit through the SOUTH GATE':
+      D.phase==='return'?'🏠 Return through the gate · bag '+bagTotal10():
+      'Gather at gold beams · bag '+bagTotal10()+' / '+D.quota;
+    $('objFill').style.width=clamp(bagTotal10()/D.quota*100,0,100)+'%';
+    const tg=objectiveTarget();
+    $('objMeta').textContent=(D.dark?'🌒 DARK':'☀ '+fmtTime(Math.max(0,D.timer)))+' · ➤ '+tg.label+' '+
+      Math.round(Math.hypot(P.x-tg.x,P.y-tg.y)/10)+'m · 👥 '+initCity9().pop;
+    $('subText').textContent=(inside?'INSIDE THE WALLS':'ON THE MAINLAND')+' · '+left+' INFECTED NEAR';
+  }else if(G.runMode==='hunt'&&G.hunt){
     op.classList.remove('hidden');$('minimap').classList.remove('hidden');
     const H=G.hunt;
     $('objTitle').textContent='🏹 FIRST HUNT · '+initCity9().name;
@@ -8507,6 +8705,12 @@ function objectiveProgress(){
   return[G.wave,nd.waves];
 }
 function objectiveTarget(){
+  if(G.runMode==='day'&&G.day10){
+    if(G.day10.phase==='return'||bagTotal10()>=G.day10.quota)return{x:0,y:430,label:'GATE — HOME'};
+    const nd=nearestNode10();
+    if(nd)return{x:nd.x,y:nd.y,label:nd.def.icon+' '+nd.def.name.toUpperCase()};
+    return{x:0,y:430,label:'GATE'};
+  }
   if(G.runMode==='hunt')return{x:0,y:430,label:'GATE'};
   if(G.runMode==='expedition'&&G.exped)
     return G.exped.phase==='extract'&&G.extract?{x:G.extract.x,y:G.extract.y,label:'EXTRACTION'}:{x:0,y:0,label:'LOOT ZONE'};
@@ -8677,6 +8881,7 @@ function drawMinimap(){
   {const g=gatePos8();dot(g.x,g.y,GATE8.breached?'#ff2a16':'#ffd23e',6)}
   for(const z of zombies)if(!z.dead)dot(z.x,z.y,z.boss||z.mini||z.alpha?'#ff2a16':'rgba(255,90,70,.8)',z.boss||z.alpha?7:3.4);
   for(const sh of G.shards)if(!sh.got)dot(sh.x,sh.y,'#ffd23e',5.5);
+  if(G.day10)for(const nd of G.day10.nodes)if(!nd.got)dot(nd.x,nd.y,'#ffd23e',5.5);
   if(G.escort)dot(G.escort.x,G.escort.y,'#37e8c8',6);
   if(G.extract)dot(G.extract.x,G.extract.y,'#37e8c8',8);
   const t=objectiveTarget();
@@ -9102,7 +9307,8 @@ function clearRunEntities(){
   for(const f of fxMeshes)fxGroup.remove(f.mesh);
   fxMeshes.length=0;
   syncOrbitAxes(null);syncDrones(null);
-  G.boss=null;G.mini=null;G.alpha=null;G.hunt=null;G.fog9=0;G.spawnQueue=[];G.levelQueue=0;G.combo=0;G.comboT=0;
+  G.boss=null;G.mini=null;G.alpha=null;G.hunt=null;G.day10=null;
+  for(const m of nodeMeshes10)fxGroup.remove(m);nodeMeshes10=[];G.fog9=0;G.spawnQueue=[];G.levelQueue=0;G.combo=0;G.comboT=0;
   if(G.escort){scene.remove(G.escort.rig.grp);G.escort=null}
   for(const m of shardMeshes)fxGroup.remove(m);
   shardMeshes=[];G.shards=[];G.extract=null;
@@ -9110,10 +9316,10 @@ function clearRunEntities(){
 }
 function startRun(mode,night){
   AU.init();AU.play('click');
-  G.runMode=mode==='campaign'?'campaign':mode==='expedition'?'expedition':mode==='hunt'?'hunt':'endless';
+  G.runMode=['campaign','expedition','hunt','day'].includes(mode)?mode:'endless';
   if(G.runMode==='campaign')G.cNight=clamp(night||G.selNight||1,1,20);
   ARENA_R=G.runMode==='campaign'?CHAPTERS[chapterOf(G.cNight)].radius:
-    G.runMode==='expedition'?860:G.runMode==='hunt'?1450:1120;
+    G.runMode==='expedition'?860:G.runMode==='hunt'?1450:G.runMode==='day'?1580:1120;
   clearRunEntities();
   const oldRig=P?P.rig:null;
   P=newPlayer();P.rig=oldRig;
@@ -9127,6 +9333,7 @@ function startRun(mode,night){
     scene.add(P.rig.grp);
   }
   P.rig.grp.visible=true;
+  if(G.runMode==='day'){P.x=0;P.y=150}
   P.rig.grp.position.set(P.x,0,P.y);
   setRigTint(P.rig,0,null);
   setHeldWeapon(P.rig,'axe',true);
@@ -9161,6 +9368,7 @@ function startRun(mode,night){
   setupObjective();
   if(G.runMode==='expedition'){startExpeditionArena7()}
   else if(G.runMode==='hunt'){setupHunt9()}
+  else if(G.runMode==='day'){setupDay10()}
   else{startWave(1);rollNightEvent9()}
   if(G.runMode==='campaign'){
     const nd=nightDef(G.cNight);
@@ -9168,7 +9376,9 @@ function startRun(mode,night){
       nd.obj==='escort'?'Find the survivor, then lead them to the green ring.':
       nd.obj==='collect'?'Follow the gold beams and minimap marker.':
       nd.obj==='boss'?'It is coming. Be ready.':'Clear '+nd.waves+' waves to see dawn.'),8);
-  }else if(G.runMode==='hunt')
+  }else if(G.runMode==='day')
+    hint('🏙 <b>'+initCity9().name+' is alive</b> — citizens, market, council. Exit the <b>south gate</b>,<br>gather on the mainland, fight the infected, bring it home.',9);
+  else if(G.runMode==='hunt')
     hint('🏹 <b>The First Hunt.</b> Exit the south gate, hunt '+G.hunt.need+' infected along the causeway,<br>face the <b>ALPHA</b>, then return through the gate to be named hunter.',9);
   else if(G.runMode==='expedition'&&G.exped)
     hint('🎯 <b>Clear '+G.exped.need+' dead</b>, then reach the <b>green extraction ring</b>.<br>Your team covers you. Do not die out here.',8);
@@ -9202,6 +9412,7 @@ function showDeath(){
   const earned=G.runCores;
   META.camp5.scrap+=G.runScrap;G.runScrap=0;
   if(G.runMode==='expedition'&&G.exped)failExpedition7();
+  if(G.runMode==='day'){cityLog9('🩸 The gatherer did not come home. The bag is lost on the mainland.')}
   if(G.runMode==='hunt'){initCity9().prestige=Math.max(0,initCity9().prestige-10);
     cityLog9('🩸 A hunter did not come home. The council mourns. -10 prestige.')}
   bankCores();
@@ -9265,7 +9476,7 @@ function updateTitle(){
   $('topProg').textContent=META.camp5.unlocked>20?'🏆 CAMPAIGN DONE':
     'CH '+(chapterOf(Math.min(20,META.camp5.unlocked))+1)+' · NIGHT '+Math.min(20,META.camp5.unlocked);
   const pb=$('playBtn');
-  if(!pb.disabled)pb.textContent='▶ CAMPAIGN · NIGHT '+Math.min(20,META.camp5.unlocked);
+  if(!pb.disabled)pb.textContent='▶ PLAY';
   $('bestLine').textContent=META.bestWave>0
     ?'BEST WAVE '+META.bestWave+' · '+META.bestKills+' KILLS · ◆ '+META.cores+' CORES'
     :'◆ '+META.cores+' CORES · HOW LONG CAN YOU LAST?';
@@ -9337,7 +9548,7 @@ function updateWeather(dt){
 function updateEnvironment(dt){
   const t=G.time;
   /* dusk deepens into night across the first ~6 waves */
-  const target=G.runMode==='hunt'&&G.mode==='play'?0.08:(G.mode==='title'||G.mode==='menu'||G.mode==='victory')?0.35:clamp(0.25+G.wave*0.13,0,1);
+  const target=G.runMode==='day'&&G.mode==='play'?(G.day10&&G.day10.dark?0.72:0.04):G.runMode==='hunt'&&G.mode==='play'?0.08:(G.mode==='title'||G.mode==='menu'||G.mode==='victory')?0.35:clamp(0.25+G.wave*0.13,0,1);
   G.night=lerp(G.night,target,dampF(0.25,dt));
   const n=G.night;
   scene.background.copy(SKY_DUSK).lerp(SKY_NIGHT,n);
@@ -9431,7 +9642,7 @@ function frame(now){
     if(G.mode==='play'){
       updatePlayer(sdt);
       updateWeapons(sdt);
-      if(G.runMode==='expedition')updateExpedition7(sdt);else if(G.runMode==='hunt')updateHunt9(sdt);else updateWaves(sdt);
+      if(G.runMode==='expedition')updateExpedition7(sdt);else if(G.runMode==='hunt')updateHunt9(sdt);else if(G.runMode==='day')updateDay10(sdt);else updateWaves(sdt);
       updateGuards7(sdt);
       updateWeather(sdt);
       updateObjective(sdt);
@@ -9480,8 +9691,9 @@ function frame(now){
 
 /* ---------------- UI wiring ---------------- */
 function bindUI(){
-  $('playBtn').addEventListener('click',()=>{
-    G.selNight=Math.min(20,META.camp5.unlocked);renderCampaign();showScreen('campaignScreen')});
+  $('playBtn').addEventListener('click',()=>startRun('day'));
+  $('campaignBtn').addEventListener('click',()=>{
+    G.selNight=Math.min(20,META.camp5.unlocked);AU.init();AU.play('click');renderCampaign();showScreen('campaignScreen')});
   $('endlessBtn').addEventListener('click',()=>startRun('endless'));
   $('campBtn').addEventListener('click',()=>{G.selNight=Math.min(20,META.camp5.unlocked);AU.init();AU.play('click');renderPrep()});
   $('settleBtn').addEventListener('click',()=>{AU.init();AU.play('click');renderSettlement6('build')});
@@ -9508,6 +9720,7 @@ function bindUI(){
   $('againBtn').addEventListener('click',()=>{
     if(G.runMode==='expedition'){quitToTitle();renderSettlement6('exped');return}
     if(G.runMode==='hunt'){startRun('hunt');return}
+    if(G.runMode==='day'){startRun('day');return}
     startRun(G.runMode,G.cNight)});
   $('deathTitleBtn').addEventListener('click',quitToTitle);
   $('shopBtn').addEventListener('click',()=>{
@@ -9576,6 +9789,7 @@ function boot(){
   syncToggles();
   requestAnimationFrame(frame);
   loadAssets(()=>{loadCars8(()=>{
+    seedCity10();
     buildForest();
     buildCamp();
     buildZoneProps();
