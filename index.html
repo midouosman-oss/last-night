@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b1410">
-<title>LAST NIGHT — V11.0 · OPEN WORLD</title>
+<title>LAST NIGHT — V12.0 · CLEAR VIEW</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;overflow:hidden;background:#0b1410;overscroll-behavior:none;
@@ -421,6 +421,54 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   #titlePanel{gap:6px}
   #howto{display:none}
 }
+
+/* ===== v12 CLEAR VIEW: tiny corner HUD, world owns the screen ===== */
+#vignette{background:radial-gradient(ellipse at 50% 46%,transparent 72%,rgba(2,6,8,.30) 100%)}
+#xpWrap{height:calc(4px + env(safe-area-inset-top))}
+#hudLeft{top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left))}
+#lvlBadge{font-size:11px;padding:2px 7px;border-radius:6px}
+#hpWrap{margin-top:4px;width:min(118px,30vw);height:13px;border-radius:7px}
+#hpText{font-size:10px}
+#hudCenter{top:calc(8px + env(safe-area-inset-top));background:rgba(6,14,13,.45);border-radius:999px;padding:3px 12px 4px;backdrop-filter:blur(3px)}
+#waveText{font-size:12.5px;letter-spacing:.14em}
+#subText{font-size:9.5px;letter-spacing:.12em;margin-top:0}
+#hudRight{top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));gap:5px}
+.pill{padding:3px 8px;font-size:11.5px}
+#pauseBtn{width:32px;height:32px;border-radius:9px;font-size:13px}
+#objPanel{top:calc(52px + env(safe-area-inset-top));left:10px;width:auto;max-width:min(230px,52vw);
+  background:rgba(6,14,13,.55);border:none;border-left:3px solid #ffb02e;border-radius:9px;
+  padding:4px 9px 5px;backdrop-filter:blur(3px)}
+#objTitle{display:none}
+#objText{font-size:11.5px;line-height:1.25;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#objBar{height:3px;margin-top:3px}
+#objMeta{font-size:10px;letter-spacing:.06em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#minimap{right:10px;top:calc(52px + env(safe-area-inset-top));width:72px;height:72px;border-width:1.5px;opacity:.92}
+#banner{top:calc(48px + env(safe-area-inset-top));padding:4px 12px 5px;background:rgba(8,18,16,.62)}
+#bannerMain{font-size:12.5px;letter-spacing:.12em}
+#bannerSub{font-size:9px}
+#hint{bottom:auto;top:calc(92px + env(safe-area-inset-top));max-width:min(420px,80vw);
+  background:rgba(8,18,16,.55);border-radius:999px;padding:4px 12px;font-size:11px;line-height:1.35}
+#comboPill{top:calc(112px + env(safe-area-inset-top));left:10px;padding:4px 9px;font-size:12px;border-radius:9px}
+#comboPill small{display:none}
+#bossWrap{top:calc(52px + env(safe-area-inset-top));width:min(340px,62vw)}
+#bossName{font-size:11px;margin-bottom:2px}#bossBar{height:8px}
+#dashBtn{width:62px;height:62px;font-size:12px;right:calc(14px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));opacity:.94}
+#weaponChip{right:calc(12px + env(safe-area-inset-right));bottom:calc(92px + env(safe-area-inset-bottom));
+  padding:5px 9px 6px;border-radius:10px;min-width:0;background:rgba(8,18,16,.62)}
+#weaponName{font-size:11.5px}#weaponAmmo{font-size:10.5px;margin-top:0}#weaponHint{display:none}
+#achToast{top:calc(176px + env(safe-area-inset-top));padding:5px 12px;border-radius:11px}
+#achToast .t2{font-size:13px}#achToast .t3{display:none}
+#zoneText{bottom:calc(150px + env(safe-area-inset-bottom));left:12px;font-size:10px;letter-spacing:.22em}
+#joyBase{width:112px;height:112px;opacity:.42}
+#joyKnob{width:48px;height:48px}
+@media(max-width:560px){
+  #hudCenter{display:none} /* portrait: obj chip carries timer, no center stack */
+  #objPanel{top:calc(52px + env(safe-area-inset-top));width:auto;max-width:52vw}
+  #minimap{width:62px;height:62px;top:calc(52px + env(safe-area-inset-top))}
+  #banner{top:calc(88px + env(safe-area-inset-top))}
+  #hint{top:calc(128px + env(safe-area-inset-top))}
+  #bossWrap{top:calc(88px + env(safe-area-inset-top))}
+}
 </style>
 </head>
 <body>
@@ -464,7 +512,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 
 <div id="title" class="screen"><div id="topBar"><span class="resPill" id="topCores">◆ 0</span><span class="resPill" id="topScrap">⚙ 0 SCRAP</span><span class="resPill" id="topProg">CH 1 · NIGHT 1</span></div>
   <div id="logoWrap">
-    <div id="badge">★ V11.0 — OPEN WORLD ★</div>
+    <div id="badge">★ V12.0 — CLEAR VIEW ★</div>
     <div id="logo">LAST <span>NIGHT</span></div>
     <div id="tagline">EXPLORE FAR · LOOT RICH · COME HOME ALIVE</div><div id="ch4line">👑 SURVIVOR → ELDER → MAYOR → GOVERNOR → LEADER</div>
   </div>
@@ -6261,7 +6309,7 @@ function spawnNodes10(){
   spots.forEach((s,i)=>{
     const def=NODES10[i%NODES10.length];
     const nx=s[0]+rand(-70,70),ny=s[1]+rand(-60,60);
-    const tierMul=1+danger11(nx,ny)*0.55; /* farther = richer */
+    const tierMul=0.8+danger11(nx,ny)*0.5; /* v12 near=modest, far=rich */ /* farther = richer */
     const nd={def,x:nx,y:ny,got:false,
       amt:Math.round(randi(def.amt[0],def.amt[1])*tierMul)};
     D.nodes.push(nd);nodeVisual10(nd);
@@ -6271,7 +6319,7 @@ function bagTotal10(){const D=G.day10;if(!D)return 0;
   return Object.values(D.bag).reduce((a,v)=>a+v,0)}
 function setupDay10(){
   seedCity10();
-  G.day10={phase:'exit',bag:{},nodes:[],quota:55,timer:330,spawnT:6,ambushT:0,
+  G.day10={phase:'exit',bag:{},nodes:[],quota:70,timer:360,spawnT:6,ambushT:0,
     alphaSpawned:false,dark:false,day:(META.settle6?META.settle6.day:1),deposits:0,pois:null};
   G.wave=1;G.waveState='active';G.spawnQueue=[];
   P.weapons={axe:2,bow:2};P.timers={};
@@ -6296,7 +6344,7 @@ function collectNode10(nd){
   if(nd.def.id==='ammo')gunAddAmmo11(nd.amt*2,true);
   /* the mainland answers: infected heard you — worse farther out */
   const dg=danger11(nd.x,nd.y);
-  const pack=(bagTotal10()>=D.quota?3:2)+Math.floor(dg);
+  const pack=(bagTotal10()>=D.quota?3:1)+Math.floor(dg*0.9); /* v12 gather answers, not swarm */
   for(let i=0;i<pack;i++){
     const a=rand(0,TAU);
     const roll=Math.random();
@@ -6306,7 +6354,7 @@ function collectNode10(nd){
   }
   if(bagTotal10()>=D.quota&&D.phase==='gather'){
     D.phase='return';
-    hint('🎒 <b>Bag full.</b> Run home through the <b>south gate</b> — deposit and the city grows.',7);
+    hint('🎒 Bag full — run home through the gate',5);
     if(!D.alphaSpawned&&Math.random()<0.4){
       D.alphaSpawned=true;
       spawnZombie('alpha',{alpha:true,x:P.x+rand(-160,160),y:P.y+520});
@@ -6338,11 +6386,11 @@ function depositDay10(){
   dawnTick6(); /* a new day: citizens eat, work, arrive */
   saveMeta();rebuildCampVisuals();
   /* next day starts immediately — you are already home */
-  D.phase='exit';D.timer=330;D.dark=false;D.alphaSpawned=false;
+  D.phase='exit';D.timer=360;D.dark=false;D.alphaSpawned=false;
   resetPois11();resetEvents11();
-  D.day=META.settle6.day;D.quota=55+Math.min(45,D.deposits*7);
+  D.day=META.settle6.day;D.quota=70+Math.min(50,D.deposits*8);
   spawnNodes10();
-  hint('☀ <b>Day '+D.day+'.</b> The gate is open. Gather <b>'+D.quota+'</b> and come home before dark.',7);
+  hint('☀ Day '+D.day+' · gather <b>'+D.quota+'</b> · home before dark',5);
   updateHUD();
 }
 function updateDay10(dt){
@@ -6352,7 +6400,7 @@ function updateDay10(dt){
   if(D.phase==='exit'&&Math.hypot(P.x,P.y)>CAMP_R8+30){
     D.phase='gather';
     banner('🌲 THE OPEN WORLD','GATHER '+D.quota+' · FARTHER = RICHER + DEADLIER');
-    hint('🗺 Landmarks in <b>every direction</b> — follow the minimap. Gold beams = loot.<br>⛽ The gas station SE may hold a <b>Beretta 92</b>.',8);
+    hint('🗺 Gold beams = loot · farther = richer + deadlier',5);
   }
   if(D.timer<=0&&!D.dark){
     D.dark=true;D.phase='return';
@@ -6365,8 +6413,8 @@ function updateDay10(dt){
   if(!inside){
     const dg=danger11(P.x,P.y);
     D.spawnT-=dt;
-    if(D.spawnT<=0&&aliveZombies()<Math.round(7+dg*5)){
-      D.spawnT=(D.dark?rand(3,5.5):rand(7,12))/(1+dg*0.55);
+    if(D.spawnT<=0&&aliveZombies()<Math.round(5+dg*5)){
+      D.spawnT=(D.dark?rand(3.5,6):rand(9,15))/(1+dg*0.6); /* v12 breathing room near, pressure far */
       const n=(D.dark?3:randi(1,2))+Math.floor(dg);
       for(let i=0;i<n;i++){
         const a=rand(0,TAU),roll=Math.random();
@@ -6581,7 +6629,7 @@ function lootPoi11(poi){
     AU.play('gunpickup');
     banner('🔫 '+WEAPONS[poi.weapon].name.toUpperCase()+' FOUND',poi.name.toUpperCase()+' · '+parts.join(' · '));
     gunEquip11(poi.weapon,true);
-    hint('🔫 <b>'+WEAPONS[poi.weapon].name+'</b> equipped — auto-fires at the nearest infected.<br>Tap the weapon chip or press <b>Q / 1–6</b> to switch. Watch the mag.',7);
+    hint('🔫 <b>'+WEAPONS[poi.weapon].name+'</b> equipped · tap chip / Q to switch',5);
   }else{
     if(poi.weapon){gunAddAmmo11(40,true);parts.push('+40 reserve ammo')}
     AU.play('chest');
@@ -6591,7 +6639,7 @@ function lootPoi11(poi){
   poiGuards11(poi);
   if(bagTotal10()>=D.quota&&D.phase==='gather'){
     D.phase='return';
-    hint('🎒 <b>Bag full.</b> Run home through the <b>south gate</b> — deposit and the city grows.',7);
+    hint('🎒 Bag full — run home through the gate',5);
   }
   updateHUD();updateWeaponChip11();
 }
@@ -7193,14 +7241,14 @@ function initThree(){
   renderer=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'});
   renderer.outputEncoding=THREE.sRGBEncoding;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=1.24; /* v11 vivid, not washed */
+  renderer.toneMappingExposure=1.16; /* v12 Diablo dusk: rich contrast, golden highlights */
   renderer.shadowMap.enabled=false; /* blob shadows only — phone perf */
   scene=new THREE.Scene();
-  scene.background=new THREE.Color(0x7fb2d4);
-  scene.fog=new THREE.Fog(0xa8c8dc,980,3300);
+  scene.background=new THREE.Color(0x5d7d94);
+  scene.fog=new THREE.Fog(0x6d8a96,820,3050);
   camera=new THREE.PerspectiveCamera(46,1,8,6800);
-  hemi=new THREE.HemisphereLight(0xbfe0f2,0x3d5230,1.0);scene.add(hemi);
-  sun=new THREE.DirectionalLight(0xffd9a0,1.28);sun.position.set(-900,700,-500);scene.add(sun);
+  hemi=new THREE.HemisphereLight(0x9fc0d8,0x2e4028,0.92);scene.add(hemi);
+  sun=new THREE.DirectionalLight(0xffb45e,1.42);sun.position.set(-1100,520,-650); /* low golden hour */scene.add(sun);
   moonLight=new THREE.DirectionalLight(0x8fb4e8,0);moonLight.position.set(600,900,-700);scene.add(moonLight);
   fireLight=new THREE.PointLight(0xff8c3a,1.55,760,1.7);
   fireLight.position.set(0,95,0);scene.add(fireLight);
@@ -7212,7 +7260,7 @@ let pixRatio=1,pixStep=0;
 function onResize(){
   if(!renderer)return;
   const w=window.innerWidth,h=window.innerHeight;
-  const caps=[2.5,2,1.6,1.25]; /* v11 adaptive, up to 2.5x */
+  const caps=[3,2.5,2,1.5]; /* v12 2K crisp, adaptive only if phone struggles */
   pixRatio=G.pixLock||Math.min(window.devicePixelRatio||1,caps[pixStep]);
   renderer.setPixelRatio(pixRatio);
   renderer.setSize(w,h,false);
@@ -7269,7 +7317,7 @@ function buildRig(modelName,opts){
     o.frustumCulled=false;
     if(o.isMesh&&o.material){
       const src=o.material;
-      if(src.map){src.map.anisotropy=8}
+      if(src.map){src.map.anisotropy=16}
       o.material=new THREE.MeshLambertMaterial({
         map:src.map||null,
         color:src.color?src.color.clone().multiplyScalar(0.96):0xffffff,
@@ -7548,15 +7596,15 @@ function canvasTex(size,draw){
   const c=document.createElement('canvas');c.width=c.height=size;
   draw(c.getContext('2d'),size);
   const t=new THREE.CanvasTexture(c);
-  t.encoding=THREE.sRGBEncoding;t.anisotropy=8;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;
+  t.encoding=THREE.sRGBEncoding;t.anisotropy=16;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;
   return t;
 }
 function groundTexture(){
-  return canvasTex(1536,(x,S)=>{
+  return canvasTex(2048,(x,S)=>{
     const rng=mulberry(4242),SC=S/3600,W=v=>(v/3600+0.5)*S;
     x.fillStyle='#3d5a34';x.fillRect(0,0,S,S);
     const tones=['#46663c','#38522f','#4f7342','#314a28','#5a8048','#405c34'];
-    for(let i=0;i<4200;i++){
+    for(let i=0;i<7000;i++){
       x.fillStyle=tones[i%tones.length];x.globalAlpha=0.2+rng()*0.45;
       const px=rng()*S,py=rng()*S,r=14+rng()*90;
       x.beginPath();x.ellipse(px,py,r,r*0.62,rng()*3,0,TAU);x.fill();
@@ -7587,13 +7635,13 @@ function groundTexture(){
     sc.addColorStop(1,'rgba(20,15,10,0)');
     x.fillStyle=sc;x.beginPath();x.arc(S/2,S/2,95*SC,0,TAU);x.fill();
     /* stones, twigs, grass flecks */
-    for(let i=0;i<2600;i++){
+    for(let i=0;i<5200;i++){
       const px=rng()*S,py=rng()*S;
       x.fillStyle=rng()<0.55?'rgba(16,24,15,.5)':'rgba(150,150,138,.26)';
       x.beginPath();x.ellipse(px,py,2+rng()*11,1.5+rng()*6,rng()*3,0,TAU);x.fill();
     }
     x.strokeStyle='rgba(90,140,70,.5)';x.lineWidth=1.6;
-    for(let i=0;i<1500;i++){
+    for(let i=0;i<3200;i++){
       const px=rng()*S,py=rng()*S;
       x.beginPath();x.moveTo(px,py);x.lineTo(px+(rng()-0.5)*7,py-4-rng()*8);x.stroke();
     }
@@ -7750,9 +7798,9 @@ function buildForest(){
   instancedTrees('autumn',autumns,[0.72,0.92,0.58]);
   /* grass tufts + rocks + stumps inside the arena */
   const tuftGeo=new THREE.ConeGeometry(11,30,6);
-  const tufts=new THREE.InstancedMesh(tuftGeo,lamb(0x2f4728),300);
+  const tufts=new THREE.InstancedMesh(tuftGeo,lamb(0x2f4728),950);
   const dummy=new THREE.Object3D();
-  for(let i=0;i<300;i++){
+  for(let i=0;i<950;i++){
     const a=rng()*TAU,r=400+Math.pow(rng(),0.7)*2100;
     dummy.position.set(Math.cos(a)*r,12,Math.sin(a)*r);
     dummy.rotation.set((rng()-0.5)*0.35,rng()*TAU,(rng()-0.5)*0.35);
@@ -7762,8 +7810,8 @@ function buildForest(){
   tufts.instanceMatrix.needsUpdate=true;tufts.frustumCulled=false;
   worldGroup.add(tufts);
   const rockGeo=new THREE.DodecahedronGeometry(26,0);
-  const rocks=new THREE.InstancedMesh(rockGeo,lamb(0x5c6058),60);
-  for(let i=0;i<60;i++){
+  const rocks=new THREE.InstancedMesh(rockGeo,lamb(0x5c6058),150);
+  for(let i=0;i<150;i++){
     const a=rng()*TAU,r=430+rng()*2000;
     dummy.position.set(Math.cos(a)*r,8,Math.sin(a)*r);
     dummy.rotation.set(rng()*3,rng()*3,rng()*3);
@@ -7772,6 +7820,42 @@ function buildForest(){
   }
   rocks.instanceMatrix.needsUpdate=true;rocks.frustumCulled=false;
   worldGroup.add(rocks);
+
+  /* v12 detail: glowing mushrooms, fallen logs, standing stones */
+  const shroomGeo=new THREE.ConeGeometry(13,17,7);
+  const shrooms=new THREE.InstancedMesh(shroomGeo,
+    new THREE.MeshBasicMaterial({color:0x53e8c8}),130);
+  for(let i=0;i<130;i++){
+    const a=rng()*TAU,r=500+Math.pow(rng(),0.75)*2000;
+    dummy.position.set(Math.cos(a)*r,8,Math.sin(a)*r);
+    dummy.rotation.set(0,rng()*TAU,0);
+    const s=0.6+rng()*1.3;dummy.scale.set(s,s,s);dummy.updateMatrix();
+    shrooms.setMatrixAt(i,dummy.matrix);
+  }
+  shrooms.instanceMatrix.needsUpdate=true;shrooms.frustumCulled=false;
+  worldGroup.add(shrooms);
+  const logGeo=new THREE.CylinderGeometry(15,18,150,7);
+  const logs=new THREE.InstancedMesh(logGeo,lamb(0x4c3823),70);
+  for(let i=0;i<70;i++){
+    const a=rng()*TAU,r=520+rng()*1950;
+    dummy.position.set(Math.cos(a)*r,13,Math.sin(a)*r);
+    dummy.rotation.set(Math.PI/2,0,rng()*TAU);
+    const s=0.7+rng()*0.9;dummy.scale.set(s,s,s);dummy.updateMatrix();
+    logs.setMatrixAt(i,dummy.matrix);
+  }
+  logs.instanceMatrix.needsUpdate=true;logs.frustumCulled=false;
+  worldGroup.add(logs);
+  const stoneGeo=new THREE.BoxGeometry(34,96,20);
+  const stones=new THREE.InstancedMesh(stoneGeo,lamb(0x4e5650),46);
+  for(let i=0;i<46;i++){
+    const a=rng()*TAU,r=700+rng()*1800;
+    dummy.position.set(Math.cos(a)*r,38,Math.sin(a)*r);
+    dummy.rotation.set((rng()-0.5)*0.22,rng()*TAU,(rng()-0.5)*0.22);
+    const s=0.7+rng()*1.1;dummy.scale.set(s,s,s);dummy.updateMatrix();
+    stones.setMatrixAt(i,dummy.matrix);
+  }
+  stones.instanceMatrix.needsUpdate=true;stones.frustumCulled=false;
+  worldGroup.add(stones);
 }
 function prismTent(w,h,d,color){
   const g=new THREE.Group();
@@ -8197,9 +8281,9 @@ function updateHUD(){
     op.classList.remove('hidden');$('minimap').classList.remove('hidden');
     const D=G.day10,inside=Math.hypot(P.x,P.y)<CAMP_R8-40;
     $('objTitle').textContent='🎒 GATHER & COME HOME';
-    $('objText').textContent=D.phase==='exit'?'Exit through the SOUTH GATE':
-      D.phase==='return'?'🏠 Return through the gate · bag '+bagTotal10():
-      'Explore · loot landmarks · bag '+bagTotal10()+' / '+D.quota;
+    $('objText').textContent=D.phase==='exit'?'➤ SOUTH GATE':
+      D.phase==='return'?'🏠 GATE · 🎒 '+bagTotal10():
+      '🎒 '+bagTotal10()+' / '+D.quota+' · explore';
     $('objFill').style.width=clamp(bagTotal10()/D.quota*100,0,100)+'%';
     const tg=objectiveTarget();
     $('objMeta').textContent=(D.dark?'🌒 DARK':'☀ '+fmtTime(Math.max(0,D.timer)))+' · ➤ '+tg.label+' '+
@@ -8209,9 +8293,9 @@ function updateHUD(){
     op.classList.remove('hidden');$('minimap').classList.remove('hidden');
     const H=G.hunt;
     $('objTitle').textContent='🏹 FIRST HUNT · '+initCity9().name;
-    $('objText').textContent=H.phase==='exit'?'Exit through the SOUTH GATE':
+    $('objText').textContent=H.phase==='exit'?'➤ SOUTH GATE':
       H.phase==='pack'?'Hunt the pack · '+Math.min(H.kills,H.need)+' / '+H.need:
-      H.phase==='alpha'?'☠ SLAY THE ALPHA':'Return through the gate!';
+      H.phase==='alpha'?'☠ SLAY THE ALPHA':'🏠 GATE!';
     $('objFill').style.width=clamp(H.phase==='return'||H.phase==='alpha'?100:H.kills/H.need*100,0,100)+'%';
     $('objMeta').textContent='⏳ '+fmtTime(Math.max(0,H.timer))+' · ➤ GATE '+Math.round(Math.hypot(P.x,P.y-430)/10)+'m';
     $('subText').textContent=fmtTime(Math.max(0,H.timer))+' · '+left+' INFECTED NEAR';
@@ -10425,7 +10509,7 @@ function startRun(mode,night){
       nd.obj==='collect'?'Follow the gold beams and minimap marker.':
       nd.obj==='boss'?'It is coming. Be ready.':'Clear '+nd.waves+' waves to see dawn.'),8);
   }else if(G.runMode==='day')
-    hint('🏙 <b>'+initCity9().name+' is alive</b> — exit the <b>south gate</b>, explore <b>every direction</b>,<br>loot landmarks for real guns, and bring it all home before dark.',9);
+    hint('🏙 Exit the <b>south gate</b> · explore · come home before dark',6);
   else if(G.runMode==='hunt')
     hint('🏹 <b>The First Hunt.</b> Exit the south gate, hunt '+G.hunt.need+' infected along the causeway,<br>face the <b>ALPHA</b>, then return through the gate to be named hunter.',9);
   else if(G.runMode==='expedition'&&G.exped)
@@ -10541,8 +10625,8 @@ function syncToggles(){
 }
 
 /* ---------------- environment & camera ---------------- */
-const SKY_DUSK=new THREE.Color(0x7fb2d4),SKY_NIGHT=new THREE.Color(0x0d1a2a);
-const FOG_DUSK=new THREE.Color(0xa8c8dc),FOG_NIGHT=new THREE.Color(0x10202f);
+const SKY_DUSK=new THREE.Color(0x5d7d94),SKY_NIGHT=new THREE.Color(0x0a141f);
+const FOG_DUSK=new THREE.Color(0x6d8a96),FOG_NIGHT=new THREE.Color(0x0d1c26);
 const SUN_DUSK=new THREE.Color(0xffb37a);
 function updateWeather(dt){
   if(G.mode!=='play')return;
@@ -10608,14 +10692,14 @@ function updateWeather(dt){
 function updateEnvironment(dt){
   const t=G.time;
   /* dusk deepens into night across the first ~6 waves */
-  const target=G.runMode==='day'&&G.mode==='play'?(G.day10&&G.day10.dark?0.72:0.04):G.runMode==='hunt'&&G.mode==='play'?0.08:(G.mode==='title'||G.mode==='menu'||G.mode==='victory')?0.35:clamp(0.25+G.wave*0.13,0,1);
+  const target=G.runMode==='day'&&G.mode==='play'?(G.day10&&G.day10.dark?0.78:0.24) /* v12 permanent dusk mood */:G.runMode==='hunt'&&G.mode==='play'?0.08:(G.mode==='title'||G.mode==='menu'||G.mode==='victory')?0.35:clamp(0.25+G.wave*0.13,0,1);
   G.night=lerp(G.night,target,dampF(0.25,dt));
   const n=G.night;
   scene.background.copy(SKY_DUSK).lerp(SKY_NIGHT,n);
   scene.fog.color.copy(FOG_DUSK).lerp(FOG_NIGHT,n);
   const wet=G.weather==='clear'?0:G.weather==='rain'?0.55:G.weather==='fog'?0.35:0.85;
-  scene.fog.near=lerp(980,640,n)-wet*260-(G.weather==='fog'?420:0);
-  scene.fog.far=lerp(3350,2050,n)-wet*620-(G.weather==='fog'?1500:0);
+  scene.fog.near=lerp(820,560,n)-wet*260-(G.weather==='fog'?420:0);
+  scene.fog.far=lerp(3050,1900,n)-wet*620-(G.weather==='fog'?1500:0);
   if(G.runMode==='campaign'&&G.cNight>=16&&G.mode==='play'){
     scene.background.lerp(new THREE.Color(0x0a2028),0.55);
     scene.fog.color.lerp(new THREE.Color(0x123038),0.55);
@@ -10669,7 +10753,7 @@ function updateCamera(dt){
   const tx=P.x+P.vx*lead,ty=P.y+P.vy*lead;
   G.camX=lerp(G.camX,tx,dampF(4.6,dt));
   G.camY=lerp(G.camY,ty,dampF(4.6,dt));
-  const distScale=aspect<0.65?1.42:aspect<0.95?1.22:aspect<1.35?1.08:1;
+  const distScale=aspect<0.65?1.62:aspect<0.95?1.38:aspect<1.35?1.16:1.06; /* v12 see the world */
   const height=800*distScale,back=545*distScale;
   G.shake=Math.max(0,G.shake-dt*34);
   const shx=rand(-1,1)*G.shake,shy=rand(-1,1)*G.shake*0.7;
@@ -10688,7 +10772,7 @@ function frame(now){
   G.fpsAcc+=dt;G.fpsN++;G.fpsT+=dt;
   if(G.fpsT>3){
     const avg=G.fpsN/G.fpsAcc;
-    if(avg<42&&pixStep<3){pixStep++;onResize()}
+    if(avg<38&&pixStep<3){pixStep++;onResize()}
     else if(avg>57&&pixStep>0&&G.mode==='title'){pixStep--;onResize()}
     G.fpsAcc=0;G.fpsN=0;G.fpsT=0;
   }
