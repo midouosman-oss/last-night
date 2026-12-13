@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b1410">
-<title>LAST NIGHT — V13.0 · THE LONG ROAD</title>
+<title>LAST NIGHT — V14.0 · THE LIVING CITY</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;overflow:hidden;background:#0b1410;overscroll-behavior:none;
@@ -512,7 +512,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 
 <div id="title" class="screen"><div id="topBar"><span class="resPill" id="topCores">◆ 0</span><span class="resPill" id="topScrap">⚙ 0 SCRAP</span><span class="resPill" id="topProg">CH 1 · NIGHT 1</span></div>
   <div id="logoWrap">
-    <div id="badge">★ V13.0 — THE LONG ROAD ★</div>
+    <div id="badge">★ V14.0 — THE LIVING CITY ★</div>
     <div id="logo">LAST <span>NIGHT</span></div>
     <div id="tagline">EXPLORE FAR · LOOT RICH · COME HOME ALIVE</div><div id="ch4line">👑 SURVIVOR → ELDER → MAYOR → GOVERNOR → LEADER</div>
   </div>
@@ -5856,9 +5856,9 @@ function buildCity9(parent){
   CITY_VIS9={flags:[],citizens:[],caravan:null,smoke:[]};
   /* ---- causeway: the only road in, south through the gate ---- */
   const mud=new THREE.Mesh(new THREE.PlaneGeometry(760,980),lamb(0x24333a));
-  mud.rotation.x=-Math.PI/2;mud.position.set(0,1.5,920);parent.add(mud);
+  mud.rotation.x=-Math.PI/2;mud.position.set(0,1.5,1110);parent.add(mud);
   for(let i=0;i<8;i++){
-    const z=500+i*118;
+    const z=680+i*118;
     const seg=new THREE.Mesh(boxGeo(178,9,112),lamb(i%2?0x6e5a42:0x7d6850));
     seg.position.set(0,5,z);parent.add(seg);
     if(i%2)continue;
@@ -5869,7 +5869,7 @@ function buildCity9(parent){
       lamp.position.set(sx,126,z);parent.add(lamp);
     }
   }
-  flag9(parent,-128,470,230,0xf08a12);flag9(parent,128,470,230,0x37e8c8);
+  flag9(parent,-128,590,230,0xf08a12);flag9(parent,128,590,230,0x37e8c8);
   /* ---- district plots ---- */
   for(const d of DISTRICTS9){
     const lvl=C.districts[d.id];
@@ -5963,9 +5963,9 @@ function buildCity9(parent){
   }
   /* allied / tributary banners at the gate */
   C.rivals.forEach((r,i)=>{
-    if(r.status==='allied')flag9(parent,-210+i*36,430,190,0x37e8c8);
-    if(r.status==='tributary')flag9(parent,180+i*36,430,190,0xffd23e);
-    if(r.status==='hostile')flag9(parent,-210+i*36,430,170,0xd8342a);
+    if(r.status==='allied')flag9(parent,-210+i*36,560,190,0x37e8c8);
+    if(r.status==='tributary')flag9(parent,180+i*36,560,190,0xffd23e);
+    if(r.status==='hostile')flag9(parent,-210+i*36,560,170,0xd8342a);
   });
 }
 function updateCityAmbient9(dt){
@@ -6378,6 +6378,7 @@ function depositDay10(){
   C.buffHappy=8;C.buffUntilDay=S.day+2;
   let grew='';
   if(C.pop<cityPopCap9()&&S.res.food>20){C.pop++;grew=' · 👥 +1 citizen ('+C.pop+')'}
+  if(typeof V14!=='undefined')V14.depositFx(total);
   cityLog9('🎒 You come home through the gate loaded: '+parts.join(', ')+'. The city eats tonight.');
   P.hp=Math.min(P.maxhp,P.hp+Math.round(P.maxhp*0.45));
   AU.play('waveclear');setTimeout(()=>AU.play('chest'),280);
@@ -6417,10 +6418,15 @@ function updateDay10(dt){
       D.spawnT=(D.dark?rand(3.5,6):rand(9,15))/(1+dg*0.6); /* v12 breathing room near, pressure far */
       const n=(D.dark?3:randi(1,2))+Math.floor(dg);
       for(let i=0;i<n;i++){
-        const a=rand(0,TAU),roll=Math.random();
+        const roll=Math.random();
+        /* v14: infected drift from ruins, highway and spore zones */
+        const lair=pick([[-980,-420],[-1080,80],[1010,rand(-900,900)],[-1050,1180],[1180,-420],[POIS11[3].x,POIS11[3].y]]);
+        const lx=lair[0]+rand(-160,160),ly=lair[1]+rand(-160,160);
+        const nearLair=Math.hypot(lx-P.x,ly-P.y)<1500;
+        const a=rand(0,TAU);
         spawnZombie(dg>1.8&&roll<0.14?'brute':dg>1.1&&roll<0.34?'stalker':
           dg>0.7&&roll<0.48?'spitter':Math.random()<0.5?'runner':'shambler',
-          {x:P.x+Math.cos(a)*rand(560,820),y:P.y+Math.sin(a)*rand(560,820)});
+          nearLair?{x:lx,y:ly}:{x:P.x+Math.cos(a)*rand(560,820),y:P.y+Math.sin(a)*rand(560,820)});
       }
       if(dg>2.1&&!D.alphaSpawned&&Math.random()<0.3){
         D.alphaSpawned=true;
@@ -6779,7 +6785,7 @@ const WILD11={deer:[],bunny:[],birds:null,built:false};
 function buildWildlife11(){
   if(WILD11.built)return;WILD11.built=true;
   const deerMat=lamb(0x9a6a42),darkMat=lamb(0x6e4a2c),creamMat=lamb(0xe8dcc2);
-  for(let i=0;i<5;i++){
+  for(let i=0;i<8;i++){
     const g=new THREE.Group();
     const body=new THREE.Mesh(sphGeo(34,10),deerMat);
     body.scale.set(1.55,0.95,0.8);body.position.y=74;g.add(body);
@@ -6808,7 +6814,7 @@ function buildWildlife11(){
     scene.add(g);
     WILD11.deer.push({mesh:g,legs,x:0,y:0,vx:0,vy:0,a:rand(0,TAU),t:rand(1,4),ph:rand(0,TAU)});
   }
-  for(let i=0;i<7;i++){
+  for(let i=0;i<10;i++){
     const g=new THREE.Group();
     const col=pick([0xb8b0a2,0x9a8a76,0xd8d2c4]);
     const body=new THREE.Mesh(sphGeo(17,9),lamb(col));
@@ -6836,22 +6842,30 @@ function buildWildlife11(){
     flock.add(b);wings.push({wl,wr,ph:rand(0,TAU)});
   }
   scene.add(flock);
-  WILD11.birds={mesh:flock,wings,a:rand(0,TAU),r:1050,h:560,cx:0,cy:700};
+  WILD11.birds={mesh:flock,wings,a:rand(0,TAU),r:820,h:600,cx:-1150,cy:-420}; /* canopy NW */
   resetWildlife11();
 }
-function wildSpot11(){
-  for(let i=0;i<24;i++){
-    const a=rand(0,TAU),r=rand(700,2250);
-    const x=Math.cos(a)*r,y=Math.sin(a)*r;
+function wildSpot11(kind){
+  /* v14 habitats: deer = S/SE meadows + forest edge, rabbits = brush at
+     the forest edge W/NW, never inside the city, away from ruins/road */
+  for(let i=0;i<40;i++){
+    let x,y;
+    if(kind==='bunny'){const a=rand(Math.PI*0.55,Math.PI*1.45),r=rand(780,1500);
+      x=Math.cos(a)*r;y=Math.sin(a)*r;}
+    else{const a=rand(-0.35,Math.PI*0.85),r=rand(850,2050);
+      x=Math.cos(a)*r;y=Math.sin(a)*r;if(y<250&&x>0)continue;}
+    if(Math.hypot(x,y)<720)continue;
+    if(Math.abs(x-1010)<260)continue;
+    if(Math.abs(x)<230&&y>560)continue;
     if(P&&Math.hypot(x-P.x,y-P.y)<620)continue;
     return{x,y};
   }
-  return{x:900,y:1400};
+  return kind==='bunny'?{x:-1050,y:420}:{x:520,y:1500};
 }
 function resetWildlife11(){
   if(!WILD11.built)return;
-  for(const d of WILD11.deer){const s=wildSpot11();d.x=s.x;d.y=s.y;d.vx=d.vy=0}
-  for(const b of WILD11.bunny){const s=wildSpot11();b.x=s.x;b.y=s.y;b.vx=b.vy=0}
+  for(const d of WILD11.deer){const s=wildSpot11('deer');d.x=s.x;d.y=s.y;d.vx=d.vy=0}
+  for(const b of WILD11.bunny){const s=wildSpot11('bunny');b.x=s.x;b.y=s.y;b.vx=b.vy=0}
 }
 function updateWildlife11(dt){
   if(!WILD11.built)return;
@@ -6874,7 +6888,7 @@ function updateWildlife11(dt){
     d.x+=d.vx*dt;d.y+=d.vy*dt;
     const rr=Math.hypot(d.x,d.y);
     if(rr>2450){d.a=Math.atan2(-d.y,-d.x)}
-    if(rr<CAMP_R8+70){d.a=Math.atan2(d.y,d.x)}
+    if(rr<CAMP_R8+110){d.a=Math.atan2(d.y,d.x)} if(d.y<150&&fleeA===null)d.a=Math.atan2(1200-d.y,300-d.x); /* back to meadow */
     const sp=Math.hypot(d.vx,d.vy);
     d.mesh.position.set(d.x,sp>120?Math.abs(Math.sin(G.time*9+d.ph))*13:0,d.y);
     if(sp>8)d.mesh.rotation.y=Math.atan2(d.vx,d.vy)-Math.PI/2;
@@ -6896,7 +6910,7 @@ function updateWildlife11(dt){
     b.x+=b.vx*dt;b.y+=b.vy*dt;
     const rr=Math.hypot(b.x,b.y);
     if(rr>2450)b.a=Math.atan2(-b.y,-b.x);
-    if(rr<CAMP_R8+60)b.a=Math.atan2(b.y,b.x);
+    if(rr<CAMP_R8+90)b.a=Math.atan2(b.y,b.x); if(b.x>-500&&fleeA===null)b.a=Math.atan2(200-b.y,-1150-b.x); /* back to brush */
     b.mesh.position.set(b.x,hop*(fleeA!==null?30:13),b.y);
     if(Math.hypot(b.vx,b.vy)>8)b.mesh.rotation.y=Math.atan2(b.vx,b.vy)-Math.PI/2;
   }
@@ -6904,7 +6918,7 @@ function updateWildlife11(dt){
   if(bd){
     bd.mesh.visible=active;
     bd.a+=dt*0.055;
-    if(P&&G.mode==='play'){bd.cx=lerp(bd.cx,P.x,dampF(0.12,dt));bd.cy=lerp(bd.cy,P.y,dampF(0.12,dt))}
+    bd.cx=lerp(bd.cx,-1150,dampF(0.05,dt));bd.cy=lerp(bd.cy,-420,dampF(0.05,dt)); /* stay over forest */
     bd.mesh.position.set(bd.cx+Math.cos(bd.a)*bd.r,bd.h+Math.sin(G.time*0.6)*36,bd.cy+Math.sin(bd.a)*bd.r);
     bd.mesh.rotation.y=-bd.a;
     for(const w of bd.wings){
@@ -7617,10 +7631,10 @@ function groundTexture(){
     ring.addColorStop(1,'rgba(24,20,14,.92)');
     x.fillStyle=ring;x.fillRect(0,0,S,S);
     /* camp clearing: packed dirt */
-    const grd=x.createRadialGradient(S/2,S/2,30,S/2,S/2,430*SC);
+    const grd=x.createRadialGradient(S/2,S/2,30,S/2,S/2,620*SC);
     grd.addColorStop(0,'#7d6848');grd.addColorStop(0.55,'#6b563a');
     grd.addColorStop(0.85,'rgba(90,72,48,.55)');grd.addColorStop(1,'rgba(90,72,48,0)');
-    x.fillStyle=grd;x.beginPath();x.arc(S/2,S/2,430*SC,0,TAU);x.fill();
+    x.fillStyle=grd;x.beginPath();x.arc(S/2,S/2,620*SC,0,TAU);x.fill();
     /* worn paths from camp to the trees */
     x.strokeStyle='rgba(122,102,74,.5)';x.lineCap='round';
     for(let i=0;i<5;i++){
@@ -7772,15 +7786,21 @@ function buildForest(){
   ring(40,2650,3100,0.9,1.35,birches,ASSET_DEF.birch.s*1.6);
   ring(24,2680,3080,0.9,1.3,autumns,ASSET_DEF.autumn.s*1.55);
   /* scattered groves across the open world (clear of city, roads, landmarks) */
-  for(let i=0;i<135;i++){
-    const a=rng()*TAU,r=600+Math.pow(rng(),0.8)*1950;
+  /* v14 ecology: dense forest NW/W, meadows S/SE clearings, birch by the
+     lake, sparse ruins W, road corridor E clear, NO trees in the city */
+  for(let i=0;i<420;i++){
+    const a=rng()*TAU,r=700+Math.pow(rng(),0.8)*1850;
     const x=Math.cos(a)*r,y=Math.sin(a)*r;
-    if(Math.abs(x)<190&&y>420)continue;
-    if(Math.hypot(x,y)<680)continue;
+    if(Math.abs(x)<210&&y>560)continue;               /* causeway */
+    if(Math.hypot(x,y)<700)continue;                  /* city: zero trees */
+    if(Math.abs(x-1010)<190)continue;                 /* highway corridor */
     let bad=false;
-    for(const poi of POIS11)if(Math.hypot(x-poi.x,y-poi.y)<520){bad=true;break}
+    for(const poi of POIS11)if(Math.hypot(x-poi.x,y-poi.y)<480){bad=true;break}
     if(bad)continue;
-    const arr=rng()<0.72?pines:rng()<0.6?birches:autumns;
+    const forestBias=(x<0&&y<400)?0.95:(y>500&&x>-500)?0.16:0.5; /* NW dense, S meadow */
+    if(rng()>forestBias)continue;
+    const nearLake=Math.hypot(x+1080,y+760)<620;
+    const arr=nearLake?(rng()<0.7?birches:pines):rng()<0.74?pines:rng()<0.6?birches:autumns;
     const def=arr===pines?ASSET_DEF.pine.s*0.92:arr===birches?ASSET_DEF.birch.s*1.05:ASSET_DEF.autumn.s*1.0;
     const sc=def*(0.75+rng()*0.55);
     arr.push({x,y,rot:rng()*TAU,s:sc,sy:sc*(0.92+rng()*0.3)});
@@ -7788,7 +7808,7 @@ function buildForest(){
   }
   impostorForest(rng);
   /* a few brave trees inside the clearing edge (with colliders) */
-  const inner=[[-640,-420],[700,-300],[-520,560],[610,520],[-780,60],[120,-790]];
+  const inner=[[-760,-520],[-840,80],[-700,640],[140,-920],[-980,-180]];
   for(const [x,y] of inner){
     const s=ASSET_DEF.pine.s*1.5*rand(0.85,1.05);
     pines.push({x,y,rot:rand(0,TAU),s,sy:s*1.05});
@@ -7802,7 +7822,7 @@ function buildForest(){
   const tufts=new THREE.InstancedMesh(tuftGeo,lamb(0x2f4728),950);
   const dummy=new THREE.Object3D();
   for(let i=0;i<950;i++){
-    const a=rng()*TAU,r=400+Math.pow(rng(),0.7)*2100;
+    const a=rng()*TAU,r=680+Math.pow(rng(),0.7)*1850; /* grass: meadows outside city */
     dummy.position.set(Math.cos(a)*r,12,Math.sin(a)*r);
     dummy.rotation.set((rng()-0.5)*0.35,rng()*TAU,(rng()-0.5)*0.35);
     const s=0.55+rng()*0.9;dummy.scale.set(s,s*(0.8+rng()*0.7),s);
@@ -7813,7 +7833,7 @@ function buildForest(){
   const rockGeo=new THREE.DodecahedronGeometry(26,0);
   const rocks=new THREE.InstancedMesh(rockGeo,lamb(0x5c6058),150);
   for(let i=0;i<150;i++){
-    const a=rng()*TAU,r=430+rng()*2000;
+    const a=rng()*TAU,r=680+rng()*1800; /* rocks outside city */
     dummy.position.set(Math.cos(a)*r,8,Math.sin(a)*r);
     dummy.rotation.set(rng()*3,rng()*3,rng()*3);
     const s=0.4+rng()*1.1;dummy.scale.set(s,s*0.62,s);
@@ -7827,7 +7847,7 @@ function buildForest(){
   const shrooms=new THREE.InstancedMesh(shroomGeo,
     new THREE.MeshBasicMaterial({color:0x53e8c8}),130);
   for(let i=0;i<130;i++){
-    const a=rng()*TAU,r=500+Math.pow(rng(),0.75)*2000;
+    const a=Math.PI+ (rng()-0.5)*2.4,r=750+Math.pow(rng(),0.75)*1700; /* mushrooms: damp NW forest */
     dummy.position.set(Math.cos(a)*r,8,Math.sin(a)*r);
     dummy.rotation.set(0,rng()*TAU,0);
     const s=0.6+rng()*1.3;dummy.scale.set(s,s,s);dummy.updateMatrix();
@@ -7838,7 +7858,7 @@ function buildForest(){
   const logGeo=new THREE.CylinderGeometry(15,18,150,7);
   const logs=new THREE.InstancedMesh(logGeo,lamb(0x4c3823),70);
   for(let i=0;i<70;i++){
-    const a=rng()*TAU,r=520+rng()*1950;
+    const a=Math.PI+(rng()-0.5)*2.8,r=720+rng()*1750; /* fallen logs: forest */
     dummy.position.set(Math.cos(a)*r,13,Math.sin(a)*r);
     dummy.rotation.set(Math.PI/2,0,rng()*TAU);
     const s=0.7+rng()*0.9;dummy.scale.set(s,s,s);dummy.updateMatrix();
@@ -7849,7 +7869,7 @@ function buildForest(){
   const stoneGeo=new THREE.BoxGeometry(34,96,20);
   const stones=new THREE.InstancedMesh(stoneGeo,lamb(0x4e5650),46);
   for(let i=0;i<46;i++){
-    const a=rng()*TAU,r=700+rng()*1800;
+    const a=rng()*TAU,r=760+rng()*1700;
     dummy.position.set(Math.cos(a)*r,38,Math.sin(a)*r);
     dummy.rotation.set((rng()-0.5)*0.22,rng()*TAU,(rng()-0.5)*0.22);
     const s=0.7+rng()*1.1;dummy.scale.set(s,s,s);dummy.updateMatrix();
@@ -8298,7 +8318,7 @@ function updateHUD(){
       H.phase==='pack'?'Hunt the pack · '+Math.min(H.kills,H.need)+' / '+H.need:
       H.phase==='alpha'?'☠ SLAY THE ALPHA':'🏠 GATE!';
     $('objFill').style.width=clamp(H.phase==='return'||H.phase==='alpha'?100:H.kills/H.need*100,0,100)+'%';
-    $('objMeta').textContent='⏳ '+fmtTime(Math.max(0,H.timer))+' · ➤ GATE '+Math.round(Math.hypot(P.x,P.y-430)/10)+'m';
+    $('objMeta').textContent='⏳ '+fmtTime(Math.max(0,H.timer))+' · ➤ GATE '+Math.round(Math.hypot(P.x,P.y-620)/10)+'m';
     $('subText').textContent=fmtTime(Math.max(0,H.timer))+' · '+left+' INFECTED NEAR';
   }else if(camp){
     op.classList.remove('hidden');$('minimap').classList.remove('hidden');
@@ -9817,7 +9837,7 @@ function objectiveProgress(){
 }
 function objectiveTarget(){
   if(G.runMode==='day'&&G.day10){
-    if(G.day10.phase==='return'||bagTotal10()>=G.day10.quota)return{x:0,y:430,label:'GATE — HOME'};
+    if(G.day10.phase==='return'||bagTotal10()>=G.day10.quota)return{x:0,y:620,label:'GATE — HOME'};
     const nd=nearestNode10();
     const states=poiState11();let bp=null,bd=1e18;
     for(const poi of POIS11){
@@ -9829,9 +9849,9 @@ function objectiveTarget(){
     if(bp&&(bd<ndD*1.6||!nd))
       return{x:bp.x,y:bp.y,label:bp.icon+' '+bp.name.toUpperCase()+' · T'+bp.tier};
     if(nd)return{x:nd.x,y:nd.y,label:nd.def.icon+' '+nd.def.name.toUpperCase()};
-    return{x:0,y:430,label:'GATE'};
+    return{x:0,y:620,label:'GATE'};
   }
-  if(G.runMode==='hunt')return{x:0,y:430,label:'GATE'};
+  if(G.runMode==='hunt')return{x:0,y:620,label:'GATE'};
   if(G.runMode==='expedition'&&G.exped)
     return G.exped.phase==='extract'&&G.extract?{x:G.extract.x,y:G.extract.y,label:'EXTRACTION'}:{x:0,y:0,label:'LOOT ZONE'};
   const nd=nightDef(G.cNight);
@@ -9931,7 +9951,7 @@ function updateObjective(dt){
   const nd=nightDef(G.cNight);
   /* zone name */
   const rr=Math.hypot(P.x,P.y);
-  const zone=rr<430?'⛺ CAMP':rr<760?'🌲 THE CLEARING':
+  const zone=rr<620?'🏙 EMBERFALL':rr<950?'🌲 THE CLEARING':
     chapterOf(G.cNight)===0?'🌲 DEEP PINES':chapterOf(G.cNight)===1?
     (P.x>0?'🛣 OLD HIGHWAY':'🏚 THE RUINS'):chapterOf(G.cNight)===2?
     (P.x<0?'🌊 HOLLOW LAKE':'🌲 DEEP FOREST'):(P.y<0?'📡 SIGNAL TOWER':'🌊 FLOODED RUINS');
@@ -10061,7 +10081,7 @@ function victory(){
    batter it down (gate HP scales with Palisade/Walls levels).
    Cars: Quaternius CC0 GLBs from Poly Pizza (pickup/truck/police).
    ================================================================ */
-const CAMP_R8=430, GATE_A8=Math.PI/2; /* south */
+const CAMP_R8=620, GATE_A8=Math.PI/2; /* v14: much bigger city */ /* south */
 const GATE8={open:0,hp:600,maxhp:600,breached:false,left:null,right:null,shake:0};
 function gatePos8(){return{x:Math.cos(GATE_A8)*CAMP_R8,y:Math.sin(GATE_A8)*CAMP_R8}}
 function resetGate8(){
@@ -10088,6 +10108,7 @@ function updateGate8(dt){
   let want=0;
   if(GATE8.breached)want=1;
   else if(heroD<185||dogD<150)want=1;
+  if(!want&&typeof V14!=='undefined'&&V14.workers)for(const w of V14.workers)if(Math.hypot(w.x-g.x,w.y-g.y)<170){want=1;break}
   GATE8.open+=clamp(want-GATE8.open,-dt*1.5,dt*1.5);
   GATE8.shake=Math.max(0,GATE8.shake-dt*3);
   const ang=GATE8.open*1.85+(GATE8.shake>0?Math.sin(G.time*46)*0.03*GATE8.shake:0);
@@ -10101,7 +10122,7 @@ function collideFence8(e,r,canGate){
   const inBand=Math.abs(d-CAMP_R8)<r+14;
   if(!inBand)return;
   const a=Math.atan2(e.y,e.x);
-  const gateGap=Math.abs(angDiff(a,GATE_A8))<0.21;
+  const gateGap=Math.abs(angDiff(a,GATE_A8))<0.145;
   if(gateGap&&(GATE8.breached||(canGate&&GATE8.open>0.55)))return;
   if(gateGap&&!canGate&&!GATE8.breached){ /* zombie at closed gate: push out */
     const rr=CAMP_R8+r+14;e.x*=rr/d;e.y*=rr/d;return;
@@ -10115,10 +10136,10 @@ function buildFenceGate8(parent){
   const B=META.camp5.build;
   const wood=lamb(0x5e4630),wood2=lamb(0x6e543a),dark=lamb(0x453222);
   const h=150+(B.palisade||0)*26+((META.settle6&&META.settle6.build.walls)||0)*18;
-  const n=64;
+  const n=92;
   for(let i=0;i<n;i++){
     const a=i/n*TAU;
-    if(Math.abs(angDiff(a,GATE_A8))<0.235)continue; /* gate opening */
+    if(Math.abs(angDiff(a,GATE_A8))<0.163)continue; /* gate opening */
     const x=Math.cos(a)*CAMP_R8,y=Math.sin(a)*CAMP_R8;
     const post=new THREE.Mesh(cylGeo(7,10,h,7),i%2?wood:wood2);
     post.position.set(x,h/2,y);
@@ -10128,7 +10149,7 @@ function buildFenceGate8(parent){
     tip.position.set(x,h+15,y);parent.add(tip);
     /* horizontal rails to next post */
     const a2=(i+1)/n*TAU;
-    if(Math.abs(angDiff(a2,GATE_A8))<0.235)continue;
+    if(Math.abs(angDiff(a2,GATE_A8))<0.163)continue;
     const mx=Math.cos((a+a2)/2)*CAMP_R8,my=Math.sin((a+a2)/2)*CAMP_R8;
     for(const ry of[h*0.36,h*0.72]){
       const rail=new THREE.Mesh(boxGeo(46,11,7),wood2);
@@ -10139,7 +10160,7 @@ function buildFenceGate8(parent){
   /* gate towers */
   const g=gatePos8();
   for(const sgn of[-1,1]){
-    const a=GATE_A8+sgn*0.245;
+    const a=GATE_A8+sgn*0.17;
     const x=Math.cos(a)*CAMP_R8,y=Math.sin(a)*CAMP_R8;
     const tw=new THREE.Group();
     for(const[lx,ly]of[[-30,-30],[30,-30],[-30,30],[30,30]]){
@@ -10165,7 +10186,7 @@ function buildFenceGate8(parent){
   /* double doors, hinged at towers, swing inward */
   function door(sgn){
     const hinge=new THREE.Group();
-    const a=GATE_A8+sgn*0.225;
+    const a=GATE_A8+sgn*0.156;
     hinge.position.set(Math.cos(a)*CAMP_R8,0,Math.sin(a)*CAMP_R8);
     const panel=new THREE.Group();
     for(let i=0;i<5;i++){
@@ -10277,7 +10298,7 @@ function rebuildCampVisuals(){
   }
   if(B.lanterns>0){
     for(let i=0;i<8;i++){
-      const a=i/8*TAU+0.4,x=Math.cos(a)*560,y=Math.sin(a)*560;
+      const a=i/8*TAU+0.4,x=Math.cos(a)*565,y=Math.sin(a)*565;
       const post=new THREE.Mesh(cylGeo(5,7,170,8),lamb(0x3d2c1c));
       post.position.set(x,85,y);campBuildGroup.add(post);
       const lamp=new THREE.Mesh(sphGeo(15,10),new THREE.MeshBasicMaterial({color:0xffd98a}));
@@ -10831,6 +10852,7 @@ function frame(now){
   if(G.mode==='play'&&G.hudT<=0){G.hudT=0.08;updateHUD()}
   updateAchToast(dt);
   if(scene)updateCityAmbient9(dt);
+  updateV14(dt);
   updateWildlife11(dt);
   updateParticles(dt);
   updateFxMeshes(dt);
@@ -10949,6 +10971,7 @@ function boot(){
     buildOpenWorld11();
     buildWildlife11();
     buildV13();
+    buildV14();
     rebuildCampVisuals();
     createActors();
     for(const a of allies)a.rig.grp.visible=true;
@@ -11795,7 +11818,7 @@ function buildOvergrowth13(){
   /* ivy + moss on POI ruins and camp structures */
   const spots=[];
   for(const poi of POIS11)spots.push([poi.x,poi.y,190]);
-  spots.push([-330,-260,150],[360,-300,150],[-90,430,140],[0,0,260]);
+  spots.push([-980,-420,200],[-1080,80,200],[1010,300,220]); /* ruins+highway only */
   const ivyGeo=new THREE.ConeGeometry(16,54,5);
   const ivy=new THREE.InstancedMesh(ivyGeo,leafM,420);
   const dummy=new THREE.Object3D();let ii=0;
@@ -11823,7 +11846,7 @@ function buildOvergrowth13(){
   const grassGeo=new THREE.ConeGeometry(9,118,5);
   const grassMat=new THREE.MeshStandardMaterial({color:0x6d8f3a,roughness:1});
   const patches=[[520,760],[-640,820],[900,300],[-980,240],[260,1250],[-420,1420],
-    [1250,980],[-1300,1050],[700,-620],[-760,-700],[150,620],[-210,560]];
+    [1250,980],[-1300,1050],[700,-620],[-760,-700],[240,880],[-300,840]];
   let total=0;for(const p of patches)total+=90;
   const gm=new THREE.InstancedMesh(grassGeo,grassMat,total);let gi=0;
   for(const[px,py]of patches){
@@ -12152,6 +12175,231 @@ function resetV13(){
   if(P&&P.rig)P.rig.grp.scale.y=1;
   refreshButtons13();
 }
+
+
+/* ================================================================
+   v14 — THE LIVING CITY + ECOLOGY
+   Bigger city (fence r=620), NO trees inside. Hospital, school,
+   houses, market, workshop, stables, well, farm plots. Citizens
+   with jobs and a day routine: farmers, hunters, gatherers,
+   guards, teacher+children, medic, smith, trader, builder.
+   Infrastructure produces/consumes; hero's main task stays:
+   gather outside, deposit at the gate, the city grows.
+   Ecology: deer meadows S/SE, rabbits brush W, birds canopy NW,
+   dense forest NW/W, clearings S, infected from ruins/road/spores.
+   ================================================================ */
+const V14={built:false,workers:[],buildings:[],prod:{food:0,wood:0,metal:0,meds:0},prodT:0,chip:null,smoke:[]};
+const CITY14={
+  hospital:{x:-460,y:-350},school:{x:460,y:-360},workshop:{x:510,y:150},
+  stables:{x:-510,y:230},well:{x:180,y:-120},farm:{x:280,y:355},
+  market:{x:255,y:185},gate:{x:0,y:620},fire:{x:0,y:0},
+  homes:[[-520,-80],[-470,90],[520,-90],[480,300],[-300,-500],[300,-510],[90,-540],[-120,-520]]};
+function b14(parent,w,h,d,x,y,z,c,ry){
+  const m=new THREE.Mesh(boxGeo(w,h,d),lamb(c));m.position.set(x,y,z);
+  if(ry)m.rotation.y=ry;parent.add(m);return m;
+}
+function sign14(parent,x,z,col){ /* coloured board = readable landmark */
+  const p=new THREE.Mesh(cylGeo(5,7,120,7),lamb(0x453222));p.position.set(x,60,z);parent.add(p);
+  b14(parent,86,40,7,x,128,z,col);
+}
+function buildV14(){
+  if(V14.built||!worldGroup)return;V14.built=true;
+  const g=new THREE.Group();worldGroup.add(g);
+  const C=CITY14;
+  /* streets: packed-earth cross + ring, city ground not forest floor */
+  const streetM=lamb(0x6b563a);
+  for(const[ w,d,x,z]of[[150,1180,0,0],[1180,150,0,-40]]){
+    const s=new THREE.Mesh(new THREE.PlaneGeometry(w,d),streetM);
+    s.rotation.x=-Math.PI/2;s.position.set(x,3.2,z);g.add(s);
+  }
+  const ring=new THREE.Mesh(new THREE.RingGeometry(505,575,48),streetM);
+  ring.rotation.x=-Math.PI/2;ring.position.y=3;g.add(ring);
+  /* --- HOSPITAL: white block, red cross, beds glow --- */
+  {const{x,y}=C.hospital;
+   b14(g,230,120,170,x,60,y,0xe8e2d2);b14(g,250,18,190,x,129,y,0x8a4a3a);
+   b14(g,64,20,8,x,150,y+88,0xd8342a);b14(g,20,64,8,x,150,y+88,0xd8342a);
+   b14(g,40,72,8,x,36,y+88,0x3a2c1c);
+   for(const dx of[-72,72]){const w=b14(g,34,40,6,x+dx,74,y+88,0xffe2a0);w.material=new THREE.MeshBasicMaterial({color:0xffe2a0})}
+   sign14(g,x+130,y+96,0xd8342a);colliders.push({x,y,r:135});V14.buildings.push('hospital');}
+  /* --- SCHOOL: warm block, bell, yard benches --- */
+  {const{x,y}=C.school;
+   b14(g,210,105,160,x,52,y,0xc8a468);
+   const roof=new THREE.Mesh(new THREE.ConeGeometry(165,72,4),lamb(0x5d7263));
+   roof.position.set(x,140,y);roof.rotation.y=Math.PI/4;g.add(roof);
+   const bell=new THREE.Mesh(new THREE.ConeGeometry(20,34,9),new THREE.MeshBasicMaterial({color:0xffc44d}));
+   bell.position.set(x,196,y);g.add(bell);
+   b14(g,38,66,8,x,33,y+84,0x2c2014);
+   for(const dx of[-64,64]){const w=b14(g,36,42,6,x+dx,64,y+84,0xffe2a0);w.material=new THREE.MeshBasicMaterial({color:0xffe2a0})}
+   for(let i=0;i<3;i++)b14(g,74,12,26,x-80+i*80,18,y+150,0x7a5c38);
+   sign14(g,x-125,y+96,0x2e8a7a);colliders.push({x,y,r:125});V14.buildings.push('school');}
+  /* --- WORKSHOP: forge glow, chimney smoke, anvil yard --- */
+  {const{x,y}=C.workshop;
+   b14(g,190,110,160,x,55,y,0x6e5a4a);b14(g,210,16,180,x,118,y,0x3d2c1c);
+   const glow=b14(g,86,52,8,x-30,44,y+84,0xff7a1e);glow.material=new THREE.MeshBasicMaterial({color:0xff7a1e});
+   const ch=new THREE.Mesh(cylGeo(16,22,190,9),lamb(0x5c5650));ch.position.set(x+62,150,y-40);g.add(ch);
+   V14.smoke.push({x:x+62,y:y-40,h:250});
+   b14(g,70,26,30,x+96,34,y+70,0x8d959e);b14(g,52,44,52,x-110,22,y+60,0x8a6a3e);
+   sign14(g,x-120,y+96,0xd84a3a);colliders.push({x,y,r:120});V14.buildings.push('workshop');}
+  /* --- STABLES: open stalls, hay, fence paddock (horses live here) --- */
+  {const{x,y}=C.stables;
+   b14(g,220,16,150,x,128,y,0x6b3a26);
+   for(const[dx,dz]of[[-104,-68],[104,-68],[-104,68],[104,68]]){
+     const p=new THREE.Mesh(cylGeo(8,10,128,7),lamb(0x4a3826));p.position.set(x+dx,64,y+dz);g.add(p);}
+   b14(g,220,84,12,x,42,y-72,0x7a5c38);
+   for(let i=0;i<3;i++){b14(g,10,84,140,x-70+i*70,42,y,0x8a6a44);
+     const hay=new THREE.Mesh(sphGeo(30,8),lamb(0xd8b45e));hay.scale.y=0.55;
+     hay.position.set(x-38+i*70,16,y+34);g.add(hay);}
+   sign14(g,x+130,y+80,0x8a5a2e);colliders.push({x,y,r:125});V14.buildings.push('stables');
+   /* move camp horses into the stables */
+   V13.horses.slice(0,2).forEach((h,i)=>{if(V13.mounted!==h){h.x=x-38+i*76;h.y=y+6;
+     h.grp.position.set(h.x,0,h.y);h.rot=1.57;h.grp.rotation.y=1.57}});}
+  /* --- WELL: stone ring, posts, bucket --- */
+  {const{x,y}=C.well;
+   const ringW=new THREE.Mesh(cylGeo(46,52,44,12),lamb(0x7a7e76));ringW.position.set(x,22,y);g.add(ringW);
+   const water=new THREE.Mesh(new THREE.CircleGeometry(38,16),new THREE.MeshBasicMaterial({color:0x2e6a8a}));
+   water.rotation.x=-Math.PI/2;water.position.set(x,40,y);g.add(water);
+   for(const s of[-1,1]){const p=new THREE.Mesh(cylGeo(6,8,128,7),lamb(0x4a3826));p.position.set(x+s*52,64,y);g.add(p)}
+   b14(g,132,10,60,x,132,y,0x6b3a26);b14(g,26,30,26,x,66,y,0x5d452a);
+   colliders.push({x,y,r:58});V14.buildings.push('well');}
+  /* --- FARM plots: crop rows farmers work --- */
+  {const{x,y}=C.farm;
+   const soil=new THREE.Mesh(new THREE.PlaneGeometry(260,160),lamb(0x4a3826));
+   soil.rotation.x=-Math.PI/2;soil.position.set(x,3.4,y);g.add(soil);
+   const cropGeo=new THREE.ConeGeometry(13,44,6);
+   const crops=new THREE.InstancedMesh(cropGeo,lamb(0x7ac84a),140);
+   const dummy=new THREE.Object3D();let ci=0;
+   for(let rI=0;rI<7;rI++)for(let cI=0;cI<20;cI++){
+     dummy.position.set(x-118+cI*12.5,20,y-66+rI*22);
+     dummy.rotation.set(0,(rI+cI)*0.7,0);const s=0.8+((rI*7+cI)%5)*0.14;
+     dummy.scale.set(s,s,s);dummy.updateMatrix();crops.setMatrixAt(ci++,dummy.matrix);}
+   crops.instanceMatrix.needsUpdate=true;crops.frustumCulled=false;g.add(crops);
+   sign14(g,x-165,y+70,0x7ac84a);V14.buildings.push('farm');}
+  /* --- extra HOUSES ring (residential streets) --- */
+  C.homes.forEach(([x,y],i)=>{
+    house9(g,x,y,Math.atan2(-x,-y)+Math.PI/2,0.95,[0x9a7a54,0xa8845e,0x8a6a4a,0xb89878][i%4]);
+    colliders.push({x,y,r:72});
+  });
+  V14.buildings.push('houses','market');
+  /* market gets two more stalls so it reads as a market square */
+  stall9(g,150,300,0.4,0xd84a3a);stall9(g,360,300,-0.5,0x2e8a7a);
+  buildWorkers14(g);
+  /* small production chip, bottom-left corner — centre stays free */
+  const chip=document.createElement('div');chip.id='prod14';
+  chip.style.cssText='position:fixed;left:calc(10px + env(safe-area-inset-left));'+
+    'bottom:calc(118px + env(safe-area-inset-bottom));z-index:7;pointer-events:none;'+
+    'background:rgba(8,18,16,.55);border:1px solid rgba(255,217,160,.35);border-radius:10px;'+
+    'color:#ffe9c4;font:700 11px system-ui;padding:4px 8px;display:none';
+  document.body.appendChild(chip);V14.chip=chip;
+}
+function worker14(parent,job,x,y,col,scale){
+  const g=new THREE.Group();
+  const body=new THREE.Mesh(cylGeo(13,17,52,8),lamb(col));body.position.y=34;g.add(body);
+  const head=new THREE.Mesh(sphGeo(13,9),lamb(0xd8a878));head.position.y=72;g.add(head);
+  const hatCol={guard:0x3a4a5a,hunter:0x4a5a34,farmer:0xd8b45e,medic:0xe8e2d2,
+    teacher:0x7a4a9a,child:0xd84a3a,smith:0x3d2c1c,trader:0xd8a02e,gatherer:0x5d7263,builder:0xb06a35}[job]||0x5e4630;
+  const hat=new THREE.Mesh(new THREE.ConeGeometry(17,16,8),lamb(hatCol));hat.position.y=86;g.add(hat);
+  if(job==='guard'||job==='hunter'){const spear=new THREE.Mesh(cylGeo(2.5,2.5,120,5),lamb(0x8d959e));
+    spear.position.set(20,66,0);g.add(spear)}
+  if(job==='farmer'||job==='gatherer'){const basket=new THREE.Mesh(boxGeo(30,24,30),lamb(0x8a6a3e));
+    basket.position.set(0,44,-24);g.add(basket)}
+  g.position.set(x,0,y);if(scale)g.scale.setScalar(scale);
+  parent.add(g);
+  const w={job,g,x,y,tx:x,ty:y,wait:rand(0,3),spd:rand(46,72),ph:rand(0,TAU),home:pick(CITY14.homes)};
+  V14.workers.push(w);return w;
+}
+function buildWorkers14(parent){
+  const C=CITY14;
+  for(let i=0;i<4;i++)worker14(parent,'farmer',C.farm.x+rand(-120,120),C.farm.y+rand(-70,70),0x6a8a3a);
+  for(let i=0;i<3;i++)worker14(parent,'hunter',rand(-60,60),520-i*40,0x4a5a34);
+  for(let i=0;i<3;i++)worker14(parent,'gatherer',rand(-80,80),470-i*36,0x5d7263);
+  for(let i=0;i<4;i++){const a=i/4*TAU+0.7;
+    worker14(parent,'guard',Math.cos(a)*545,Math.sin(a)*545,0x3a4a5a);}
+  worker14(parent,'teacher',C.school.x,C.school.y+150,0x7a4a9a);
+  for(let i=0;i<5;i++)worker14(parent,'child',C.school.x-70+i*36,C.school.y+190,0xd8a02e,0.62);
+  for(let i=0;i<2;i++)worker14(parent,'medic',C.hospital.x-60+i*120,C.hospital.y+130,0xe8e2d2);
+  for(let i=0;i<2;i++)worker14(parent,'smith',C.workshop.x-90,C.workshop.y+110+i*30,0x7a4a2e);
+  for(let i=0;i<2;i++)worker14(parent,'trader',C.market.x-60+i*120,C.market.y+40,0xd8a02e);
+  for(let i=0;i<2;i++)worker14(parent,'builder',C.homes[i][0]+90,C.homes[i][1]+60,0xb06a35);
+  worker14(parent,'gatherer',C.well.x+70,C.well.y+30,0x3a6a8a); /* water carrier */
+}
+function dayPhase14(){
+  /* 0 dawn .. 1 dark, from the day timer; title/menu = morning */
+  if(G.day10&&G.mode==='play')return clamp(1-G.day10.timer/360,0,1);
+  return 0.25+0.1*Math.sin(G.time*0.02);
+}
+function workerTarget14(w,phase){
+  const C=CITY14,rnd=(cx,cy,rx,ry)=>({x:cx+rand(-rx,rx),y:cy+rand(-ry,ry)});
+  if(w.job==='guard'){const a=G.time*0.03+w.ph; /* patrol the fence ring */
+    return{x:Math.cos(a)*545,y:Math.sin(a)*545,wait:0.1}}
+  if(phase>0.82){ /* evening: everyone home / fire */
+    return Math.random()<0.5?rnd(w.home[0],w.home[1]+80,50,40):rnd(0,60,190,150);}
+  if(phase>0.55&&phase<0.7&&(w.job==='farmer'||w.job==='child'||w.job==='builder'))
+    return rnd(C.well.x,C.well.y,90,80); /* midday water + market break */
+  switch(w.job){
+    case 'farmer':return rnd(C.farm.x,C.farm.y,135,80);
+    case 'hunter': /* out the gate to the south meadow, back with game */
+      return phase<0.45?rnd(rand(-420,420),1050,160,220):rnd(0,520,120,60);
+    case 'gatherer':return phase<0.5?rnd(rand(-520,520),980,180,200):rnd(C.market.x,C.market.y,110,90);
+    case 'teacher':return rnd(C.school.x,C.school.y+150,90,36);
+    case 'child':return rnd(C.school.x,C.school.y+185,130,44);
+    case 'medic':return rnd(C.hospital.x,C.hospital.y+135,130,44);
+    case 'smith':return rnd(C.workshop.x-60,C.workshop.y+115,90,44);
+    case 'trader':return rnd(C.market.x,C.market.y+30,140,90);
+    case 'builder':return rnd(w.home[0]+90,w.home[1]+70,70,60);
+    default:return rnd(0,0,300,300);
+  }
+}
+V14.depositFx=function(total){
+  /* the city visibly eats/works with what the hero brought home */
+  for(const w of V14.workers)if(Math.hypot(w.x,w.y-620)<700)w.wait=Math.max(w.wait,0.4);
+  if(P)burst(P.x,90,P.y,30,{color:[0xffd23e,0x7ac84a,0xffc46a],speed:240,up:300,life:0.8,size:12,grav:360});
+};
+function updateV14(dt){
+  if(!V14.built)return;
+  const phase=dayPhase14(),t=G.time;
+  for(const w of V14.workers){
+    if(w.wait>0){w.wait-=dt;
+      w.g.position.y=Math.abs(Math.sin(t*2.6+w.ph))*3;
+      w.g.rotation.y+=Math.sin(t*0.6+w.ph)*dt*0.8;
+      continue;}
+    const dx=w.tx-w.x,dy=w.ty-w.y,d=Math.hypot(dx,dy);
+    if(d<16){const tg=workerTarget14(w,phase);w.tx=tg.x;w.ty=tg.y;
+      w.wait=tg.wait!==undefined?tg.wait:rand(1.2,4.5);}
+    else{
+      const sp=w.job==='child'?w.spd*1.5:w.spd;
+      w.x+=dx/d*sp*dt;w.y+=dy/d*sp*dt;
+      collideFence8(w,22,true); /* hunters/gatherers use the gate */
+      w.g.position.set(w.x,Math.abs(Math.sin(t*7.5+w.ph))*5,w.y);
+      w.g.rotation.y=Math.atan2(dx,dy);
+    }
+  }
+  /* infrastructure: farms+hunters feed, workshop makes metal, hospital meds;
+     population eats. Small honest trickle, shown in the corner chip. */
+  V14.prodT-=dt;
+  if(V14.prodT<=0&&G.mode==='play'){
+    V14.prodT=20;
+    const S=initSettle6(),C=initCity9();
+    const foodIn=3+Math.floor(C.pop/12),foodOut=Math.max(1,Math.round(C.pop/14));
+    S.res.food=Math.max(0,S.res.food+foodIn-foodOut);
+    S.res.wood+=2;S.res.metal+=1;if(Math.random()<0.5)S.res.meds+=1;
+    V14.prod={food:foodIn-foodOut,wood:2,metal:1,meds:1};
+  }
+  if(V14.chip){
+    const show=G.mode==='play'&&G.runMode==='day';
+    V14.chip.style.display=show?'block':'none';
+    if(show){const S=initSettle6(),C=initCity9();
+      const bag=G.day10?bagTotal10():0,quota=G.day10?G.day10.quota:70;
+      V14.chip.textContent='🏙 '+C.pop+' 👥 · 🍞'+S.res.food+' 🪵'+S.res.wood+
+        ' 🔩'+S.res.metal+' 💊'+S.res.meds+' · 🎒 '+bag+'/'+quota;}
+  }
+  if(V14.smoke.length&&Math.random()<dt*6){
+    const s=pick(V14.smoke);
+    spawnP(s.x+rand(-8,8),s.h,s.y+rand(-8,8),
+      {vx:rand(-12,18),vz:rand(-8,8),vy:rand(50,90),life:rand(1.4,2.4),grav:-26,drag:0.5,
+       color:0x9aa2a8,size:rand(13,22),alpha:0.32});
+  }
+}
+
 
 </script>
 </body>
