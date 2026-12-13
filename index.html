@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b1410">
-<title>LAST NIGHT — V17.0 · ORDERED WORLD</title>
+<title>LAST NIGHT — V18.0 · LIVING CITY OPS</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;overflow:hidden;background:#0b1410;overscroll-behavior:none;
@@ -512,7 +512,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 
 <div id="title" class="screen"><div id="topBar"><span class="resPill" id="topCores">◆ 0</span><span class="resPill" id="topScrap">⚙ 0 SCRAP</span><span class="resPill" id="topProg">CH 1 · NIGHT 1</span></div>
   <div id="logoWrap">
-    <div id="badge">★ V17.0 — ORDERED WORLD ★</div>
+    <div id="badge">★ V18.0 — LIVING CITY OPS ★</div>
     <div id="logo">LAST <span>NIGHT</span></div>
     <div id="tagline">EXPLORE FAR · LOOT RICH · COME HOME ALIVE</div><div id="ch4line">👑 SURVIVOR → ELDER → MAYOR → GOVERNOR → LEADER</div>
   </div>
@@ -13262,6 +13262,573 @@ function updateV17(dt){
   updateTrees17(dt);
   updateStrip17(dt);
 }
+
+/* ================================================================
+   v18 — LIVING CITY OPS (strict protocol stage 1+2)
+   Modi plan priority: living city/population first, then
+   expeditions/squads, then territorial war (later stage).
+   Real logic, no mockups:
+   - Utilities power/water/food/medicine: supply vs demand from
+     buildings + professions + population. Shortages bite daily.
+   - City projects: housing, defense towers (they shoot, need
+     power), power grid, water plant, clinic, granary. Built
+     projects appear in the 3D city and change the simulation.
+   - Professions Guard/Scout/Engineer/Medic/Farmer/Scavenger
+     with real daily effects.
+   - Autonomous squads: team leaves through the gate, returns
+     after N days with loot/XP/injuries — or does not return.
+   - Survivors: story, specialisation, XP/levels, bonds, fallen.
+   Saves: only additive META.city18 + survivor fields. No music.
+   ================================================================ */
+const V18={built:false,group:null,towers:[],actors:[],chipT:0};
+const PROJECTS18=[
+ {id:'housing',name:'🏘 Housing Block',max:3,
+  desc:l=>'Residential quarter. +'+(l*12)+' housing, +'+(l*14)+' population cap.',
+  cost:[{wood:60,metal:20},{wood:120,metal:45},{wood:220,metal:90}]},
+ {id:'towers',name:'🗼 Defense Tower',max:4,
+  desc:l=>l+' tower'+(l>1?'s':'')+' on the fence. Auto-fire at infected in range. Needs ⚡ power.',
+  cost:[{wood:50,metal:35},{wood:80,metal:55},{wood:120,metal:85},{wood:170,metal:125}]},
+ {id:'power',name:'⚡ Power Grid',max:3,
+  desc:l=>'+'+(l*40)+' power supply. Towers, clinic and workshop eat power.',
+  cost:[{metal:55,wood:20},{metal:110,wood:40},{metal:200,wood:80}]},
+ {id:'water',name:'💧 Water Plant',max:3,
+  desc:l=>'+'+(l*45)+' water supply for homes, farm and clinic.',
+  cost:[{metal:40,wood:30},{metal:85,wood:60},{metal:160,wood:110}]},
+ {id:'clinic',name:'🏥 Clinic Wing',max:3,
+  desc:l=>'+'+(l*15)+' medicine capacity. Sick and wounded recover; shortages spread illness.',
+  cost:[{wood:45,meds:15},{wood:90,meds:35},{wood:170,meds:70}]},
+ {id:'granary',name:'🌾 Granary',max:3,
+  desc:l=>'Food production +'+(l*6)+'/day, spoilage and hunger pressure down.',
+  cost:[{wood:55,metal:15},{wood:110,metal:35},{wood:200,metal:75}]}];
+const MISSIONS18=[
+ {id:'forage',name:'🌲 Forage the Timberline',days:1,risk:1,
+  loot:{food:16,wood:26},desc:'Berries, game trails, fallen timber. Close and quiet.'},
+ {id:'scavenge',name:'🏚 Scavenge the District',days:2,risk:2,
+  loot:{food:24,wood:20,metal:18},desc:'Empty houses beyond the causeway. Someone lived there once.'},
+ {id:'pharmacy',name:'💊 Raid the Pharmacy',days:2,risk:3,
+  loot:{meds:30,food:12},desc:'Shelves behind a ward of the dead. Medicine is worth it.'},
+ {id:'depot',name:'🚚 Army Depot Run',days:3,risk:4,
+  loot:{ammo:48,metal:36,meds:14},desc:'Locked crates, tripwires, and whatever guards them now.'},
+ {id:'convoy',name:'🛣 Convoy Salvage',days:3,risk:5,
+  loot:{metal:55,ammo:40,food:30,water:24},desc:'A dead convoy on the highway. Rich — and watched.'}];
+const STORIES18={
+ LIS:'Drove an ambulance through the first night and never stopped driving people home.',
+ MATT:'Kept the old power plant alive for a winter with wire, prayer and spite.',
+ SAM:'Won shooting medals before the world ended. Still counts every bullet.',
+ NORA:'Was a village nurse. Buried her clinic, carried the medicine out on her back.',
+ IVAN:'Dockworker. Can carry a door, a crate and a wounded friend at the same time.',
+ MIA:'Seed keeper. Her coat pockets are a garden waiting for safe ground.',
+ VERA:'Border guard sniper. Left her post only when there was no border left.',
+ BORIS:'Boxer, then bouncer, then the wall between the horde and the kids.',
+ ANA:'Field medic from a rescue team that ran out of people to rescue.',
+ KAI:'Ran rooftops as a courier. The infected never learned to look up.',
+ RUTH:'Bridge engineer. Sees every wall as a problem with a solution.',
+ OMAR:'Hunter who tracked boar in these woods long before the dead walked them.',
+ LENA:'Botanist. Knows which green things heal and which ones kill.',
+ DANTE:'Demolitions. Misses loud noises; the city gives him quieter work.',
+ YUKI:'Night courier, ghost-quiet. Nobody has seen her sleep.',
+ PETRA:'Survived the Drowned City. Came back with a map and a grudge.'};
+const SPEC18={Guard:'🛡 Warden',Scout:'🧭 Pathfinder',Engineer:'🔧 Engineer',
+  Medic:'✚ Medic',Farmer:'🌾 Grower',Scavenger:'🎒 Scavenger',Rest:'🌙 Resting'};
+
+function init18(){
+  if(!META.city18||typeof META.city18!=='object')META.city18={};
+  const M=META.city18;
+  if(!M.projects||typeof M.projects!=='object')M.projects={};
+  for(const p of PROJECTS18)if(typeof M.projects[p.id]!=='number')M.projects[p.id]=0;
+  if(!Array.isArray(M.squads))M.squads=[];
+  if(!Array.isArray(M.fallen))M.fallen=[];
+  if(!Array.isArray(M.log))M.log=[];
+  if(typeof M.squadSeq!=='number')M.squadSeq=0;
+  if(typeof M.squadsDone!=='number')M.squadsDone=0;
+  /* survivor enrichment: story / level / xp / bonds (additive) */
+  const S=initSettle6();
+  for(const s of S.surv)enrichSurv18(s);
+  return M;
+}
+function enrichSurv18(s){
+  if(!s.story)s.story=STORIES18[s.name]||
+    'Came in from the road with a pack, a skill and a reason to stay.';
+  if(typeof s.level!=='number')s.level=1;
+  if(typeof s.xp!=='number')s.xp=0;
+  if(!s.bonds||typeof s.bonds!=='object')s.bonds={};
+  return s;
+}
+function log18(msg){
+  const M=init18();M.log.unshift(msg);M.log=M.log.slice(0,9);
+  if(typeof cityLog9==='function')cityLog9(msg);
+}
+function proj18(id){return init18().projects[id]||0}
+function jobCount18(job){
+  return initSettle6().surv.filter(s=>!s.away&&s.job===job).length;
+}
+/* ---- utilities: real supply vs demand ---- */
+function util18(){
+  const S=initSettle6(),C=initCity9(),B=S.build,pop=C.pop;
+  const engineers=jobCount18('Engineer'),medics=jobCount18('Medic'),
+        farmers=jobCount18('Farmer'),scouts=jobCount18('Scout');
+  const wounded=S.surv.filter(s=>s.hp<70).length;
+  const power={supply:20+(B.generator||0)*35+proj18('power')*40+engineers*6,
+    demand:Math.round(pop*1.1+proj18('towers')*14+proj18('clinic')*8+(B.workshop||0)*6+(B.radio||0)*5)};
+  const water={supply:30+(B.well||0)*30+proj18('water')*45+engineers*4,
+    demand:Math.round(pop*1.4+(B.farm||0)*8+proj18('clinic')*6)};
+  const foodProd=6*(B.farm||0)+proj18('granary')*6+farmers*5+8;
+  const foodUse=Math.max(1,Math.round(pop*0.45));
+  const food={supply:foodProd,demand:foodUse,stock:S.res.food,
+    days:Math.floor(S.res.food/Math.max(1,foodUse))};
+  const med={supply:(B.medbay||0)*10+proj18('clinic')*15+medics*8,
+    demand:Math.round(pop*0.25)+wounded*6};
+  for(const u of[power,water,med]){u.ratio=u.demand>0?u.supply/u.demand:2;u.ok=u.ratio>=1}
+  food.ratio=food.supply/food.demand;food.ok=food.stock>foodUse*2||food.ratio>=1;
+  return{power,water,food,med,pop,engineers,medics,farmers,scouts,wounded,
+    allOk:power.ok&&water.ok&&food.ok&&med.ok};
+}
+/* housing / cap include Housing Block project */
+const _cityHousing9v18=cityHousing9;
+cityHousing9=function(){return _cityHousing9v18()+proj18('housing')*12};
+const _cityPopCap9v18=cityPopCap9;
+cityPopCap9=function(){return _cityPopCap9v18()+proj18('housing')*14};
+/* happiness reacts to utility shortages */
+const _cityHappiness9v18=cityHappiness9;
+cityHappiness9=function(){
+  let h=_cityHappiness9v18();
+  try{const u=util18();
+    if(!u.power.ok)h-=6;if(!u.water.ok)h-=10;
+    if(!u.food.ok)h-=8;if(!u.med.ok)h-=5;
+    if(u.allOk)h+=4;
+  }catch(e){}
+  return clamp(Math.round(h),0,100);
+};
+/* ---- projects ---- */
+function buildProject18(id){
+  const M=init18(),p=PROJECTS18.find(x=>x.id===id);
+  if(!p)return false;
+  const lvl=M.projects[id];
+  if(lvl>=p.max)return false;
+  const cost=p.cost[lvl];
+  if(!canAfford6(cost)){AU.play('deny');return false}
+  for(const k in cost)META.settle6.res[k]-=cost[k];
+  M.projects[id]=lvl+1;
+  log18('🏗 '+p.name.replace(/^\S+ /,'')+' built — level '+(lvl+1)+'. The city changes shape.');
+  gainPrestige9(10+lvl*6);
+  AU.init();AU.play('buy');
+  saveMeta();buildV18(true);renderSettlement6('ops18');updateTitle();
+  return true;
+}
+/* ---- survivor XP / levels ---- */
+function gainXp18(s,amt,why){
+  enrichSurv18(s);s.xp+=amt;
+  const need=s.level*40;
+  if(s.xp>=need&&s.level<10){
+    s.xp-=need;s.level++;
+    const key=s.job==='Medic'?'med':s.job==='Engineer'?'eng':
+      s.job==='Scavenger'||s.job==='Scout'||s.job==='Farmer'?'scav':'combat';
+    s[key]=Math.min(14,(s[key]||0)+1);
+    s.morale=clamp(s.morale+8,5,100);
+    log18('⭐ '+s.name+' reaches level '+s.level+' ('+(SPEC18[s.job]||s.job)+').');
+  }
+}
+/* ---- autonomous squads ---- */
+function squadTeam18(){
+  return initSettle6().surv.filter(s=>!s.away)
+    .sort((a,b)=>(b.combat*gearW7(b).dmg+b.scav+b.level*2)-
+                 (a.combat*gearW7(a).dmg+a.scav+a.level*2)).slice(0,3);
+}
+function squadOdds18(mission,team){
+  const power=team.reduce((a,s)=>a+s.combat*gearW7(s).dmg+s.scav*0.6+s.level*1.5,0);
+  const scoutBonus=team.some(s=>s.job==='Scout')?10:0;
+  return clamp(Math.round(52+power*1.6-mission.risk*13+scoutBonus),8,96);
+}
+function sendSquad18(missionId){
+  const M=init18(),S=initSettle6();
+  const mission=MISSIONS18.find(m=>m.id===missionId);
+  if(!mission)return false;
+  if(M.squads.length>=2){AU.play('deny');return false}
+  const team=squadTeam18();
+  if(team.length<2)return false;
+  const odds=squadOdds18(mission,team);
+  for(const s of team){s.away=true;s.fatigue=clamp(s.fatigue+10,0,100)}
+  const sq={id:++M.squadSeq,mission:mission.id,names:team.map(s=>s.name),
+    sentDay:S.day,etaDay:S.day+mission.days,odds};
+  M.squads.push(sq);
+  log18('🧭 Squad out: '+sq.names.join(', ')+' → '+mission.name.replace(/^\S+ /,'')+
+    ' (back day '+sq.etaDay+', odds '+odds+'%).');
+  AU.init();AU.play('horn',0.7);
+  spawnSquadActors18(team.length,1);
+  saveMeta();renderSettlement6('ops18');
+  return sq;
+}
+function resolveSquad18(sq){
+  const M=init18(),S=initSettle6();
+  const mission=MISSIONS18.find(m=>m.id===sq.mission)||MISSIONS18[0];
+  const team=sq.names.map(n=>findSurv7(n)).filter(Boolean);
+  const roll=Math.random()*100,ok=roll<sq.odds;
+  const loot={};
+  if(ok||roll<sq.odds+25){ /* success, or partial haul on a bad day */
+    const mul=(ok?1:0.45)*(1+0.08*team.reduce((a,s)=>a+s.scav,0)/10);
+    for(const[k,v]of Object.entries(mission.loot)){
+      loot[k]=Math.max(1,Math.round(v*mul*rand(0.85,1.2)));
+      S.res[k]=(S.res[k]||0)+loot[k];
+    }
+  }
+  let hurt=0,dead=null;
+  for(const s of team){
+    s.away=false;s.fatigue=clamp(s.fatigue+22,0,100);
+    s.hunger=clamp(s.hunger+18,0,100);
+    const hurtChance=ok?0.18:0.55;
+    if(Math.random()<hurtChance){
+      const dmg=randi(12,ok?30:55);s.hp-=dmg;hurt++;
+      if(s.hp<=0&&!dead)dead=s;
+    }
+    gainXp18(s,ok?26:12,'squad');
+  }
+  if(dead){
+    S.surv=S.surv.filter(s=>s!==dead);
+    S.guards=(S.guards||[]).map(g=>g===dead.name?null:g);
+    M.fallen.push({name:dead.name,day:S.day,mission:mission.id,level:dead.level});
+    for(const s of S.surv){
+      const bond=(s.bonds&&s.bonds[dead.name])||0;
+      s.morale=clamp(s.morale-(bond>30?26:14),5,100);
+    }
+    log18('🕯 '+dead.name+' did not come home from '+mission.name.replace(/^\S+ /,'')+
+      '. The city mourns. Level '+dead.level+' lost forever.');
+    AU.play('roar',0.5);
+  }
+  /* bonds grow between squadmates */
+  for(const a of team)for(const b of team)if(a!==b&&S.surv.includes(a)){
+    a.bonds[b.name]=clamp((a.bonds[b.name]||0)+12,0,100);
+  }
+  M.squadsDone++;
+  const lootTxt=Object.entries(loot).map(([k,v])=>'+'+v+' '+k).join(', ')||'empty packs';
+  log18((ok?'✅':'⚠')+' Squad home from '+mission.name.replace(/^\S+ /,'')+': '+lootTxt+
+    (hurt?' · '+hurt+' wounded':'')+(dead?' · one did not return':'')+'.');
+  if(ok)gainPrestige9(6+mission.risk*2);
+  spawnSquadActors18(Math.max(1,team.length-(dead?1:0)),-1);
+  AU.play(ok?'chest':'deny',0.8);
+  return{ok,loot,hurt,dead:dead?dead.name:null};
+}
+/* squad members visibly walk out / in through the south gate */
+function spawnSquadActors18(n,dir){
+  if(!worldGroup||typeof makePerson15!=='function')return;
+  for(let i=0;i<n;i++){
+    const p=makePerson15(dir>0?'hunter':'gatherer',1);
+    const x=(i-(n-1)/2)*70;
+    const a={g:p.g,rig:p.rig,x,y:dir>0?430:900,dir,spd:120,life:14};
+    p.g.position.set(x,0,a.y);
+    V18.actors.push(a);
+  }
+}
+function updateSquadActors18(dt){
+  for(let i=V18.actors.length-1;i>=0;i--){
+    const a=V18.actors[i];
+    a.life-=dt;a.y+=a.dir*a.spd*dt;
+    a.g.position.set(a.x,0,a.y);
+    if(typeof animatePerson15==='function')
+      animatePerson15(a,dt,true,a.spd,Math.atan2(0,a.dir));
+    if(a.life<=0||(a.dir>0&&a.y>980)||(a.dir<0&&a.y<380)){
+      scene.remove(a.g);V18.actors.splice(i,1);
+    }
+  }
+}
+/* ---- daily simulation: utilities, professions, squads ---- */
+function dawn18(){
+  const M=init18(),S=initSettle6(),C=initCity9();
+  /* squads due home */
+  const due=M.squads.filter(sq=>S.day>=sq.etaDay);
+  M.squads=M.squads.filter(sq=>S.day<sq.etaDay);
+  for(const sq of due)resolveSquad18(sq);
+  const u=util18();
+  /* profession daily effects */
+  for(const s of S.surv){
+    if(s.away)continue;
+    enrichSurv18(s);
+    if(s.job==='Scout'){
+      if(Math.random()<0.5){S.res.food+=4;S.res.wood+=3}
+      gainXp18(s,6);
+    }else if(s.job==='Engineer'){
+      S.res.metal+=2;gainXp18(s,6);
+    }else if(s.job==='Medic'){
+      const patient=S.surv.filter(x=>x!==s&&x.hp<100)
+        .sort((a,b)=>a.hp-b.hp)[0];
+      if(patient)patient.hp=Math.min(100,patient.hp+6+s.med);
+      gainXp18(s,6);
+    }else if(s.job==='Guard'){gainXp18(s,5)}
+    else if(s.job==='Farmer'||s.job==='Scavenger'){gainXp18(s,5)}
+  }
+  /* granary food */
+  if(proj18('granary')>0)S.res.food+=proj18('granary')*6;
+  /* utility consequences */
+  if(!u.water.ok){
+    for(const s of S.surv)s.morale=clamp(s.morale-6,5,100);
+    log18('💧 Water shortage ('+u.water.supply+'/'+u.water.demand+'). Queues at the well, tempers short.');
+  }
+  if(!u.med.ok&&Math.random()<0.6){
+    const sick=pick(S.surv.filter(s=>!s.away));
+    if(sick){sick.hp=Math.max(15,sick.hp-14);
+      log18('🤒 Sickness spreads — clinic capacity '+u.med.supply+'/'+u.med.demand+'. '+sick.name+' is ill.');}
+  }
+  if(!u.power.ok)
+    log18('⚡ Power short ('+u.power.supply+'/'+u.power.demand+'). Towers dark, workshop slow.');
+  if(u.allOk&&C.pop<cityPopCap9()&&Math.random()<0.5){
+    C.pop++;log18('🏠 Utilities hold, word spreads — +1 citizen ('+C.pop+').');
+  }
+  if(u.allOk)gainPrestige9(2);
+  saveMeta();
+}
+const _dawnTick6v18=dawnTick6;
+dawnTick6=function(){_dawnTick6v18();dawn18()};
+/* training also grants XP */
+const _trainSurvivor7v18=trainSurvivor7;
+trainSurvivor7=function(s){const r=_trainSurvivor7v18(s);if(s)gainXp18(s,10);return r};
+
+/* ---- 3D city projects + defense towers ---- */
+function buildV18(force){
+  if(!worldGroup)return;
+  if(V18.group){worldGroup.remove(V18.group)}
+  V18.group=new THREE.Group();worldGroup.add(V18.group);
+  V18.towers=[];V18.built=true;
+  const g=V18.group,M=init18();
+  /* defense towers on the fence ring */
+  const towerSpots=[[0,-600],[600,0],[0,600],[-600,0]];
+  for(let i=0;i<proj18('towers');i++){
+    const[x,y]=towerSpots[i%4];
+    const t=new THREE.Group();
+    for(const[dx,dy]of[[-36,-36],[36,-36],[-36,36],[36,36]]){
+      const leg=new THREE.Mesh(cylGeo(8,11,240,7),lamb(0x4a3826));
+      leg.position.set(dx,120,dy);t.add(leg);
+    }
+    const deck=new THREE.Mesh(boxGeo(132,16,132),lamb(0x6b4e33));
+    deck.position.y=246;t.add(deck);
+    const rail=new THREE.Mesh(boxGeo(132,36,8),lamb(0x5e4630));
+    rail.position.set(0,270,-62);t.add(rail);
+    const roof=new THREE.Mesh(new THREE.ConeGeometry(104,58,4),lamb(0x37474a));
+    roof.position.y=330;roof.rotation.y=Math.PI/4;t.add(roof);
+    const lampMat=new THREE.MeshBasicMaterial({color:0xffd98a});
+    const lamp=new THREE.Mesh(sphGeo(13,9),lampMat);
+    lamp.position.y=292;t.add(lamp);
+    const gun=new THREE.Mesh(boxGeo(16,16,86),lamb(0x2c2f33));
+    gun.position.set(0,262,-40);t.add(gun);
+    t.position.set(x,0,y);
+    t.rotation.y=Math.atan2(-x,-y)+Math.PI;
+    g.add(t);
+    V18.towers.push({x,y,shootT:rand(0.2,0.8),lampMat,gun,grp:t});
+  }
+  /* housing blocks */
+  for(let i=0;i<proj18('housing');i++){
+    const x=-330+i*330,y=-430;
+    if(typeof house9==='function')house9(g,x,y,0,1.15,[0xa8845e,0x9a7a54,0xb89878][i%3]);
+    const annex=new THREE.Mesh(boxGeo(120,64,100),lamb(0x8a6a4a));
+    annex.position.set(x+120,32,y+40);g.add(annex);
+  }
+  /* power grid plant */
+  if(proj18('power')>0){
+    const x=-560,y=-300,lvl=proj18('power');
+    const hall=new THREE.Mesh(boxGeo(150,84,120),lamb(0x5c5650));
+    hall.position.set(x,42,y);g.add(hall);
+    for(let i=0;i<lvl;i++){
+      const ch=new THREE.Mesh(cylGeo(13,18,170+i*36,8),lamb(0x6e6258));
+      ch.position.set(x-44+i*44,110+i*18,y-30);g.add(ch);
+      const glow=new THREE.Mesh(sphGeo(9,8),
+        new THREE.MeshBasicMaterial({color:0xffc44d}));
+      glow.position.set(x-44+i*44,198+i*36,y-30);g.add(glow);
+    }
+  }
+  /* water plant tower */
+  if(proj18('water')>0){
+    const x=560,y=-300;
+    for(const[dx,dy]of[[-34,-34],[34,-34],[-34,34],[34,34]]){
+      const leg=new THREE.Mesh(cylGeo(6,8,210,6),lamb(0x4a5a5e));
+      leg.position.set(x+dx,105,y+dy);g.add(leg);
+    }
+    const tank=new THREE.Mesh(cylGeo(74,74,92,14),lamb(0x3a6a8a));
+    tank.position.set(x,256,y);g.add(tank);
+    const cap=new THREE.Mesh(new THREE.ConeGeometry(82,44,14),lamb(0x2c4a5e));
+    cap.position.set(x,324,y);g.add(cap);
+  }
+  /* clinic wing next to hospital */
+  if(proj18('clinic')>0){
+    const x=-460,y=-170;
+    const wing=new THREE.Mesh(boxGeo(190,78,120),lamb(0xe8e2d2));
+    wing.position.set(x,39,y);g.add(wing);
+    const c1=new THREE.Mesh(boxGeo(52,16,8),lamb(0xd8342a));
+    c1.position.set(x,96,y+64);g.add(c1);
+    const c2=new THREE.Mesh(boxGeo(16,52,8),lamb(0xd8342a));
+    c2.position.set(x,96,y+64);g.add(c2);
+  }
+  /* granary silos near farm */
+  for(let i=0;i<proj18('granary');i++){
+    const x=470+i*86,y=470;
+    const silo=new THREE.Mesh(cylGeo(38,38,150,12),lamb(0xb8a888));
+    silo.position.set(x,75,y);g.add(silo);
+    const cap=new THREE.Mesh(new THREE.ConeGeometry(44,40,12),lamb(0x7a5c38));
+    cap.position.set(x,170,y);g.add(cap);
+  }
+}
+function updateTowers18(dt){
+  if(!V18.towers.length)return;
+  const powered=util18().power.ok;
+  for(const t of V18.towers){
+    t.lampMat.color.setHex(powered?0xffd98a:0x554a38);
+    if(G.mode!=='play'||!powered)continue;
+    t.shootT-=dt;
+    const z=nearestZombie(t.x,t.y,760);
+    if(z){
+      const aimA=Math.atan2(z.y-t.y,z.x-t.x);
+      t.grp.rotation.y=Math.atan2(-(z.x-t.x),-(z.y-t.y));
+      if(t.shootT<=0){
+        t.shootT=0.85;
+        AU.play('shot',0.35);
+        if(typeof muzzle==='function')muzzle(t.x,t.y,aimA,0xffd98a);
+        fireProj('bullet',t.x,t.y,aimA,
+          {spd:1350,dmg:16+4*proj18('towers'),kb:130,life:0.65,z:255});
+      }
+    }
+  }
+}
+function updateV18(dt){
+  if(!V18.built&&worldGroup)buildV18();
+  updateTowers18(dt);
+  updateSquadActors18(dt);
+  /* corner chip: append utility status (centre stays free) */
+  V18.chipT-=dt;
+  if(V18.chipT<=0){
+    V18.chipT=0.5;
+    const chip=document.getElementById('prod14');
+    if(chip&&chip.style.display!=='none'&&G.mode==='play'){
+      const u=util18();
+      const mark=ok=>ok?'✓':'✗';
+      chip.textContent+=' · ⚡'+mark(u.power.ok)+' 💧'+mark(u.water.ok)+
+        ' 🍞'+mark(u.food.ok)+' 💊'+mark(u.med.ok);
+    }
+  }
+}
+const _updateV17v18=updateV17;
+updateV17=function(dt){_updateV17v18(dt);updateV18(dt)};
+const _buildV17v18=buildV17;
+buildV17=function(){_buildV17v18();buildV18()};
+
+/* ---- CITY OPS tab ---- */
+function utilCard18(icon,name,u,extra){
+  const pct=clamp(Math.round(u.ratio*100),0,160);
+  return '<div class="survCard"><div class="nm">'+icon+' '+name+' '+
+    (u.ok?'✅':'⚠ SHORTAGE')+'</div><div class="ds">Supply '+u.supply+
+    ' / Demand '+u.demand+' ('+pct+'%)'+(extra?'<br>'+extra:'')+'</div>'+
+    '<div class="meter"><i style="width:'+Math.min(100,pct)+'%;background:'+
+    (u.ok?'#7ac84a':'#d84a3a')+'"></i></div></div>';
+}
+function renderOps18(body,S){
+  init18();
+  const M=META.city18,u=util18(),C=initCity9();
+  const grid=document.createElement('div');grid.className='buildGrid';
+  grid.appendChild(secHead7('🏙 CITY OPS · '+C.name+' · POP '+C.pop+
+    ' / HOUSING '+cityHousing9()+' · CAP '+cityPopCap9()+
+    '<small>Utilities are real: buildings + professions supply power, water, food and medicine; population consumes them. Shortages bite every dawn. Squads leave through the gate and come home days later — or not.</small>'));
+  grid.insertAdjacentHTML('beforeend',
+    utilCard18('⚡','POWER',u.power,'Generator, Power Grid and Engineers supply it. Towers need power to fire.')+
+    utilCard18('💧','WATER',u.water,'Well, Water Plant and Engineers. Shortage = morale falls.')+
+    utilCard18('🍞','FOOD',u.food,'Stock '+u.food.stock+' · about '+u.food.days+' days at current use. Farm, Granary, Farmers, hunters.')+
+    utilCard18('💊','MEDICINE',u.med,'Medbay, Clinic Wing and Medics. '+u.wounded+' wounded. Shortage spreads sickness.'));
+  /* projects */
+  grid.appendChild(secHead7('🏗 CITY PROJECTS<small>Built projects appear in the city and change the simulation.</small>'));
+  for(const p of PROJECTS18){
+    const lvl=M.projects[p.id],maxed=lvl>=p.max,cost=maxed?null:p.cost[lvl];
+    const card=document.createElement('div');card.className='buildCard';
+    card.innerHTML='<div class="nm">'+p.name+' '+'●'.repeat(lvl)+'○'.repeat(p.max-lvl)+
+      '</div><div class="ds">'+(lvl?p.desc(lvl)+'<br>':'')+
+      (maxed?'Fully built.':'Next: '+p.desc(lvl+1))+'</div>';
+    const btn=document.createElement('button');
+    btn.textContent=maxed?'MAX LEVEL':'BUILD · '+costText6(cost);
+    btn.disabled=maxed||!canAfford6(cost);
+    btn.addEventListener('click',()=>buildProject18(p.id));
+    card.appendChild(btn);grid.appendChild(card);
+  }
+  /* squads */
+  grid.appendChild(secHead7('🧭 AUTONOMOUS SQUADS · '+M.squadsDone+' RETURNED'+
+    '<small>Send 3 survivors out on their own. They walk through the gate, are gone for days, and return with loot and XP — wounded, or not at all. A Scout on the team raises the odds. Max 2 squads out.</small>'));
+  if(M.squads.length){
+    for(const sq of M.squads){
+      const mission=MISSIONS18.find(m=>m.id===sq.mission);
+      const card=document.createElement('div');card.className='survCard';
+      card.innerHTML='<div class="nm">🧭 OUT: '+sq.names.join(', ')+'</div>'+
+        '<div class="ds">'+mission.name+' · sent day '+sq.sentDay+
+        ' · due home day '+sq.etaDay+' · odds '+sq.odds+'%</div>';
+      grid.appendChild(card);
+    }
+  }
+  const team=squadTeam18();
+  for(const mission of MISSIONS18){
+    const odds=team.length>=2?squadOdds18(mission,team):0;
+    const card=document.createElement('div');card.className='buildCard';
+    card.innerHTML='<div class="nm">'+mission.name+'</div><div class="ds">'+
+      mission.desc+'<br>⏳ '+mission.days+' day'+(mission.days>1?'s':'')+
+      ' · ⚠ Risk '+'☠'.repeat(mission.risk)+'<br>Loot: '+costText6(mission.loot)+
+      '<br>Team: '+(team.map(s=>s.name).join(' + ')||'nobody available')+
+      (odds?' · odds '+odds+'%':'')+'</div>';
+    const btn=document.createElement('button');
+    btn.textContent=M.squads.length>=2?'2 SQUADS ALREADY OUT':
+      team.length<2?'NOT ENOUGH SURVIVORS':'▶ SEND SQUAD';
+    btn.disabled=M.squads.length>=2||team.length<2;
+    btn.addEventListener('click',()=>sendSquad18(mission.id));
+    card.appendChild(btn);grid.appendChild(card);
+  }
+  /* roster with stories / levels / bonds */
+  grid.appendChild(secHead7('👥 PEOPLE OF '+C.name+
+    '<small>Stories, levels and bonds. Losing someone is permanent.</small>'));
+  for(const s of S.surv){
+    enrichSurv18(s);
+    const bondTxt=Object.entries(s.bonds).filter(([,v])=>v>=24)
+      .map(([n,v])=>n+' ♥'+v).join(' · ');
+    const card=document.createElement('div');card.className='survCard';
+    card.innerHTML='<div class="nm">'+s.name+' · Lv '+s.level+' '+
+      (SPEC18[s.job]||s.job)+(s.away?' · 🧭 ON SQUAD':'')+'</div>'+
+      '<div class="ds"><i>'+s.story+'</i></div>'+
+      '<div class="ds">⚔'+s.combat+' 🎒'+s.scav+' ✚'+s.med+' 🔧'+s.eng+
+      ' · XP '+s.xp+'/'+(s.level*40)+' · HP '+Math.round(s.hp)+
+      ' · Morale '+Math.round(s.morale)+'</div>'+
+      (bondTxt?'<div class="ds">Bonds: '+bondTxt+'</div>':'');
+    grid.appendChild(card);
+  }
+  if(M.fallen.length){
+    const card=document.createElement('div');card.className='survCard';
+    card.innerHTML='<div class="nm">🕯 THE FALLEN</div><div class="ds">'+
+      M.fallen.map(f=>f.name+' (Lv '+f.level+', day '+f.day+')').join(' · ')+
+      '<br>The city remembers.</div>';
+    grid.appendChild(card);
+  }
+  if(M.log.length){
+    const card=document.createElement('div');card.className='survCard';
+    card.innerHTML='<div class="nm">📜 CITY LOG</div><div class="ds">'+
+      M.log.join('<br>')+'</div>';
+    grid.appendChild(card);
+  }
+  body.appendChild(grid);
+}
+const _renderSettlement6v18=renderSettlement6;
+renderSettlement6=function(tab){
+  if(tab==='ops18'||settleTab6==='ops18'&&tab===undefined){
+    settleTab6='ops18';initSettle6();init18();resBar6();
+    document.querySelectorAll('.tabBtn').forEach(b=>
+      b.classList.toggle('sel',b.dataset.tab==='ops18'));
+    const body=$('settleBody');body.innerHTML='';
+    renderOps18(body,META.settle6);
+    showScreen('settlementScreen');
+    return;
+  }
+  _renderSettlement6v18(tab);
+};
+/* add CITY OPS tab button + Scout profession */
+(function(){
+  if(!JOBS6.includes('Scout'))JOBS6.splice(1,0,'Scout');
+  const row=document.querySelector('#settlementScreen .tabRow');
+  if(row&&!row.querySelector('[data-tab="ops18"]')){
+    const b=document.createElement('button');
+    b.className='tabBtn';b.dataset.tab='ops18';b.textContent='🏙 CITY OPS';
+    b.addEventListener('click',()=>{AU.init();AU.play('click');renderSettlement6('ops18')});
+    row.appendChild(b);
+  }
+  init18();
+})();
+/* debug hooks stripped in production build */
 
 </script>
 </body>
